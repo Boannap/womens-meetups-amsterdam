@@ -59,6 +59,13 @@ const whenNl = (iso?: string) =>
   new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ }).format(iso ? new Date(iso) : new Date());
 const ordinal = (n: number) => (n === 1 ? "Eerste" : n === 2 ? "Tweede" : n === 3 ? "Derde" : `${n}e`);
 
+function seatChips(plan: PlanTable[], paid: number) {
+  const counts = Array.from({ length: MAX_TABLES }, (_, i) => plan.length ? (plan[i]?.guests.length ?? 0) : Math.max(0, Math.min(SEATS, paid - i * SEATS)));
+  return `<div style="margin:8px 0 2px">${counts.map((n, i) => n
+    ? `<span style="display:inline-block;margin:0 6px 6px 0;background:#5A0F14;color:#F9D9DF;border-radius:10px;padding:6px 10px;font:bold 13px Arial,sans-serif;white-space:nowrap">Tafel ${i + 1} · ${n}/${SEATS}</span>`
+    : `<span style="display:inline-block;margin:0 6px 6px 0;background:#EDE6E1;color:#A89A96;border-radius:10px;padding:6px 10px;font:13px Arial,sans-serif;white-space:nowrap">Tafel ${i + 1} · 0/${SEATS}</span>`).join("")}</div>`;
+}
+
 export function planHtml(tables: PlanTable[]) {
   return tables.map((tb, ti) => {
     const dots = Array.from({ length: SEATS }, (_, i) =>
@@ -141,6 +148,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
       <div style="font:bold 15px Arial,sans-serif;color:#5A0F14;margin-bottom:6px">${esc(dateNl(e.event_id))}${e.event_id === eventId ? " ✨" : ""}</div>
       <div style="font:14px Arial,sans-serif;color:#4a2a2d;margin-bottom:4px">${e.paid} van ${MAX_TABLES * SEATS} plekken bezet · nog <b>${MAX_TABLES * SEATS - e.paid}</b> vrij</div>
       <div style="display:inline-block;font:bold 13px Arial,sans-serif;color:#5A0F14;background:#F9D9DF;border-radius:999px;padding:3px 10px;margin-bottom:4px">⏳ Wachtlijst: ${e.waitlist}</div>
+      ${seatChips(planFor(e.event_id), e.paid)}
       ${e.paid ? `<div style="font:12px Arial,sans-serif;color:#8a6466;margin-top:6px">Voorstel tafelindeling (taal, leeftijd en een mix van praters en luisteraars):</div>${planHtml(planFor(e.event_id))}` : ""}
     </div>`).join("");
   const banner = tableFull ? `<div style="background:#F3A9B8;color:#5A0F14;border-radius:12px;padding:12px 16px;font:bold 15px Arial,sans-serif;margin:0 0 16px">🎉 Tafel ${tableFull.paid / SEATS} is nu vol!</div>` : "";

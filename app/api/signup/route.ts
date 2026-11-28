@@ -78,6 +78,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, stored: false });
   }
 
+  // Same e-mail already on the waitlist for this date (double tap, or signing up again): don't save or mail twice.
+  if (row.waitlist) {
+    const dup = await fetch(`${url}/rest/v1/rpc/is_duplicate_waitlist`, { method: "POST", headers: { apikey: key, ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json" }, body: JSON.stringify({ p_email: row.email, p_event: row.event_id }) }).then((r) => r.json()).catch(() => false);
+    if (dup === true) return NextResponse.json({ ok: true, stored: true, duplicate: true });
+  }
+
   const res = await fetch(`${url}/rest/v1/signups`, {
     method: "POST",
     // New-style keys (sb_...) go in the apikey header only; legacy JWT keys also as Bearer.
