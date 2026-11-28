@@ -4,6 +4,7 @@
 import events from "./events.json";
 import { quizTraits } from "./quiz";
 import content from "./content.json";
+import { planTables, toGuest, LANG_NL, type PlanTable } from "./tables";
 
 const TYPES: Record<string, string> = { chatter: "Kletskous", connector: "Verbinder", explorer: "Ontdekker", listener: "Luisteraar" };
 const LETTERS: Record<string, string> = { E: "Extravert", I: "Introvert", N: "Intuïtief", S: "Praktisch", F: "Gevoel", T: "Denker", P: "Spontaan", J: "Planner" };
@@ -31,6 +32,18 @@ async function summary(): Promise<Ev[]> {
   return d?.ok ? (d.events as Ev[]) : [];
 }
 
+type PlanRow = { waitlist: number; open: number; guests: Parameters<typeof toGuest>[0][] };
+async function plans(): Promise<Record<string, PlanRow>> {
+  const today = new Date().toISOString().slice(0, 10);
+  const r = await fetch(`${process.env.SUPABASE_URL}/rest/v1/rpc/table_plan`, {
+    method: "POST",
+    headers: { apikey: process.env.SUPABASE_PUBLISHABLE_KEY!, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_today: today }),
+  }).catch(() => null);
+  const d = r && r.ok ? await r.json().catch(() => null) : null;
+  return d && typeof d === "object" ? d : {};
+}
+
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const dateNl = (id: string) => {
   const d = new Date(`${id}T12:00:00`);
@@ -46,21 +59,23 @@ const whenNl = (iso?: string) =>
   new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ }).format(iso ? new Date(iso) : new Date());
 const ordinal = (n: number) => (n === 1 ? "Eerste" : n === 2 ? "Tweede" : n === 3 ? "Derde" : `${n}e`);
 
-function tableBars(paid: number) {
-  const cells = [];
-  for (let t = 0; t < MAX_TABLES; t++) {
-    const n = Math.max(0, Math.min(SEATS, paid - t * SEATS));
+export function planHtml(tables: PlanTable[]) {
+  return tables.map((tb, ti) => {
     const dots = Array.from({ length: SEATS }, (_, i) =>
-      `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:3px;background:${i < n ? "#5A0F14" : "#F3D3DA"}"></span>`).join("");
-    cells.push(`<td style="padding:6px 10px 6px 0;font:13px Arial,sans-serif;color:#5A0F14;white-space:nowrap">Tafel ${t + 1} <b>${n}/${SEATS}</b><br>${dots}</td>`);
-  }
-  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr>${cells.slice(0, 2).join("")}</tr><tr>${cells.slice(2).join("")}</tr></table>`;
+      `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;background:${i < tb.guests.length ? "#5A0F14" : "#F3D3DA"}"></span>`).join("");
+    const people = tb.guests.map((g) => `<div style="font:13px Arial,sans-serif;color:#2A1416;margin:3px 0">• <b>${esc(g.name)}</b>${g.age ? `, ${g.age}` : ""}${g.code ? ` · ${esc(g.code)}` : ""} · ${g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}${g.wish ? `<br><span style="color:#8a6466;font-style:italic">&ldquo;${esc(g.wish.slice(0, 120))}&rdquo;</span>` : ""}</div>`).join("");
+    const notes = tb.notes.length ? `<div style="font:12px Arial,sans-serif;color:#C0392B;margin-top:4px">Let op: ${esc(tb.notes.join(" · "))}</div>` : "";
+    return `<div style="background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0 0">
+      <div style="font:bold 13px Arial,sans-serif;color:#5A0F14">Tafel ${ti + 1} · ${LANG_NL[tb.lang]}${tb.ages ? ` · ${tb.ages} jaar` : ""} · ${tb.guests.length}/${SEATS}</div>
+      <div style="margin:5px 0 4px">${dots}</div>${people}${notes}</div>`;
+  }).join("");
 }
 
 export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: string, p: Person, tableFull?: { paid: number; open: number }, seatOverride?: number) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
-  const evs = await summary();
+  const [evs, pl] = await Promise.all([summary(), plans()]);
+  const planFor = (id: string) => { const r = pl[id]; return r && r.guests.length ? planTables(r.guests.map(toGuest)) : []; };
   const ev = evs.find((e) => e.event_id === eventId);
   const paidNow = ev?.paid ?? (kind === "paid" ? 1 : 0);
   const name = p.name || "Iemand";
@@ -110,7 +125,10 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   if (tableFull) lines.push(``, `Tafel ${tableFull.paid / SEATS} is nu vol!`);
   if (evs.length) {
     lines.push(``, `Stand per datum:`);
-    for (const e of evs) lines.push(`• ${dateNl(e.event_id)}: ${e.paid} van ${MAX_TABLES * SEATS} plekken bezet, nog ${MAX_TABLES * SEATS - e.paid} vrij${e.waitlist ? `, ${e.waitlist} op de wachtlijst` : ""}`);
+    for (const e of evs) {
+      lines.push(`• ${dateNl(e.event_id)}: ${e.paid} van ${MAX_TABLES * SEATS} plekken bezet, nog ${MAX_TABLES * SEATS - e.paid} vrij · wachtlijst: ${e.waitlist}`);
+      planFor(e.event_id).forEach((tb, i) => lines.push(`   Tafel ${i + 1} (${LANG_NL[tb.lang]}${tb.ages ? `, ${tb.ages} jaar` : ""}): ${tb.guests.map((g) => g.name).join(", ")}${tb.notes.length ? ` [let op: ${tb.notes.join(", ")}]` : ""}`));
+    }
   }
   lines.push(``, `Dashboard: https://womensmeetupsinamsterdam.com/dashboard`);
 
@@ -121,8 +139,9 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   const stand = evs.map((e) => `
     <div style="background:#FCF8F1;border-radius:14px;padding:14px 16px;margin:0 0 10px">
       <div style="font:bold 15px Arial,sans-serif;color:#5A0F14;margin-bottom:6px">${esc(dateNl(e.event_id))}${e.event_id === eventId ? " ✨" : ""}</div>
-      <div style="font:14px Arial,sans-serif;color:#4a2a2d;margin-bottom:8px">${e.paid} van ${MAX_TABLES * SEATS} plekken bezet · nog <b>${MAX_TABLES * SEATS - e.paid}</b> vrij${e.waitlist ? ` · ${e.waitlist} op de wachtlijst` : ""}</div>
-      ${tableBars(e.paid)}
+      <div style="font:14px Arial,sans-serif;color:#4a2a2d;margin-bottom:4px">${e.paid} van ${MAX_TABLES * SEATS} plekken bezet · nog <b>${MAX_TABLES * SEATS - e.paid}</b> vrij</div>
+      <div style="display:inline-block;font:bold 13px Arial,sans-serif;color:#5A0F14;background:#F9D9DF;border-radius:999px;padding:3px 10px;margin-bottom:4px">⏳ Wachtlijst: ${e.waitlist}</div>
+      ${e.paid ? `<div style="font:12px Arial,sans-serif;color:#8a6466;margin-top:6px">Voorstel tafelindeling (taal, leeftijd en een mix van praters en luisteraars):</div>${planHtml(planFor(e.event_id))}` : ""}
     </div>`).join("");
   const banner = tableFull ? `<div style="background:#F3A9B8;color:#5A0F14;border-radius:12px;padding:12px 16px;font:bold 15px Arial,sans-serif;margin:0 0 16px">🎉 Tafel ${tableFull.paid / SEATS} is nu vol!</div>` : "";
 

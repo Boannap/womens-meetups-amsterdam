@@ -583,3 +583,7 @@ footer .ft-k{display:block;opacity:.8}
 .partner .pt-packs-sec .pt-packs{margin-top:16px}
 .nav-partner{border:1.5px solid var(--wine);color:var(--wine)!important;font-weight:500}
 .nav-partner:hover{background:var(--wine);color:var(--pink)!important}
+.db-plan{margin:8px 0}.db-plan summary{cursor:pointer;font-weight:700;color:var(--wine)}
+.db-plan-t{background:var(--cream);border-radius:14px;padding:10px 14px;margin-top:8px}
+.db-plan-t ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}.db-plan-t em{color:#8a6466;display:block;font-size:.85rem}
+.db-plan-n{color:#C0392B;font-size:.85rem;margin:6px 0 0}

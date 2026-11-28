@@ -1,5 +1,6 @@
 "use client";
 import { EVENTS } from "@/lib/site";
+import { planTables, toGuest, LANG_NL } from "@/lib/tables";
 
 import { useEffect, useState } from "react";
 import { partnerMail, partnerMailText } from "@/lib/partnerMail";
@@ -271,6 +272,24 @@ export default function Dashboard() {
                       );
                     })}
                   </div>
+                  {(() => {
+                    const pr = ((data as unknown as { plan?: Record<string, { guests: Parameters<typeof toGuest>[0][] }> }).plan ?? {})[e.id];
+                    if (!pr || !pr.guests.length) return null;
+                    const plan = planTables(pr.guests.map(toGuest));
+                    return (
+                      <details className="db-plan">
+                        <summary>🪑 Voorstel tafelindeling ({plan.length} {plan.length === 1 ? "tafel" : "tafels"})</summary>
+                        <p className="db-hint">Op taal, leeftijd (max. ±5 jaar) en een mix van praters en luisteraars. Lees de tafelwensen en schuif zelf als iets beter past.</p>
+                        {plan.map((tb, ti) => (
+                          <div className="db-plan-t" key={ti}>
+                            <b>Tafel {ti + 1} · {LANG_NL[tb.lang]}{tb.ages ? ` · ${tb.ages} jaar` : ""} · {tb.guests.length}/6</b>
+                            <ul>{tb.guests.map((g, gi) => <li key={gi}><b>{g.name}</b>{g.age ? `, ${g.age}` : ""}{g.code ? ` · ${g.code}` : ""} · {g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}{g.wish && <em> “{g.wish}”</em>}</li>)}</ul>
+                            {tb.notes.length > 0 && <p className="db-plan-n">Let op: {tb.notes.join(" · ")}</p>}
+                          </div>
+                        ))}
+                      </details>
+                    );
+                  })()}
                   {!e.soldOut && <div className="db-ev-btns">{open} {open === 1 ? "tafel" : "tafels"} open
                     <button className="db-toggle" disabled={open >= Math.min(4, e.tables.length)} onClick={() => setTables(e.id, open + 1)}>+1 tafel</button>
                     <button className="db-toggle" disabled={open <= 1 || tb.paid > (open - 1) * 6} onClick={() => setTables(e.id, open - 1)}>−1 tafel</button></div>}
