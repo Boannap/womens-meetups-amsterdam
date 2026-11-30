@@ -311,6 +311,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         <div className="r t"><span>{t.pr_total}</span><span>€{PRICE.total}</span></div>
         {(invite || ref) && <div className="r promo-row"><span>{lang === "nl" ? "Vriendinnenkorting" : "Friends discount"}</span><span>{invite ? `-${invite.pct}%` : (lang === "nl" ? "10% of 15%" : "10% or 15%")}</span></div>}
         <small>{t.pr_note}</small>
+        <p className="pay-hint">{lang === "nl" ? <>💳 Het makkelijkst betaal je met <b>iDEAL | Wero</b>, direct via je eigen bank.</> : <>💳 Pay with <b>iDEAL | Wero</b> if you have a Dutch bank account, or with your card or Apple Pay.</>}</p>
       </div>}
       {ref && !waitlist && <div className="full field friends-box" style={{ background: "#fff", border: "2px dashed var(--pink)", borderRadius: 16, padding: "16px 18px" }}>
         <b>{lang === "nl" ? `Hoi ${ref.name}! Tot 15% korting: vertel het aan 1 of 2 nieuwe vriendinnen 👯` : `Hi ${ref.name}! Up to 15% off: tell 1 or 2 new friends 👯`}</b>

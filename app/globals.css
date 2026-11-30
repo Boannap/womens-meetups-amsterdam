@@ -587,3 +587,4 @@ footer .ft-k{display:block;opacity:.8}
 .db-plan-t{background:var(--cream);border-radius:14px;padding:10px 14px;margin-top:8px}
 .db-plan-t ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}.db-plan-t em{color:#8a6466;display:block;font-size:.85rem}
 .db-plan-n{color:#C0392B;font-size:.85rem;margin:6px 0 0}
+.pay-hint{margin:10px 0 0;font-size:.9rem;color:var(--wine);background:#fff;border-radius:12px;padding:8px 12px}

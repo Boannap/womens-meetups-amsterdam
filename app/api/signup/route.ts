@@ -104,11 +104,13 @@ export async function POST(req: Request) {
   const l = row.site_lang === "nl" ? "nl" : "en";
   const home = absUrl(l, ROUTES.home[l]);
   try {
-    const session = await stripe<{ url: string }>("checkout/sessions", {
+    const params: Record<string, unknown> = {
       mode: "payment",
       client_reference_id: row.id,
       customer_email: row.email,
       locale: l,
+      // iDEAL | Wero first (cheapest for us and most familiar for Dutch girls); cards and Apple/Google Pay stay available for internationals.
+      payment_method_types: { 0: "ideal", 1: "card" },
       line_items: { 0: { quantity: 1, price_data: { currency: "eur", unit_amount: Math.round(Number(PRICE_EUR) * 100 * (100 - discount) / 100),
         product_data: { name: l === "nl" ? `Plek aan een tafel van zes (${row.event_id})` : `Seat at a Table of Six (${row.event_id})`,
           description: (l === "nl" ? "Inclusief je eerste koffie, host en vragenkaartjes" : "Includes your first coffee, a host and question cards") + (discount ? (l === "nl" ? ` · ${discount}% vriendinnenkorting` : ` · ${discount}% friends discount`) : "") } } } },
@@ -117,6 +119,12 @@ export async function POST(req: Request) {
       success_url: `${home}?paid=1${refGroup ? `&g=${refGroup}` : ""}#join`,
       cancel_url: `${home}?cancelled=1#join`,
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
+    };
+    // If Stripe ever refuses the fixed list (e.g. iDEAL switched off), fall back to the dashboard's own payment methods, so booking never breaks.
+    const session = await stripe<{ url: string }>("checkout/sessions", params).catch((e) => {
+      console.error("[signup] Stripe with iDEAL-first failed, retrying without", e);
+      const { payment_method_types: _drop, ...rest } = params; void _drop;
+      return stripe<{ url: string }>("checkout/sessions", rest);
     });
     return NextResponse.json({ ok: true, stored: true, checkout_url: session.url });
   } catch (e) {
