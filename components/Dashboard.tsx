@@ -31,6 +31,7 @@ function sourceName(r: string): string {
   if (x.includes("google")) return "Google";
   if (x.includes("whatsapp") || x.includes("wa.me")) return "WhatsApp";
   if (x.includes("tiktok")) return "TikTok";
+  if (x.includes("linkedin") || x.includes("lnkd.in")) return "LinkedIn";
   if (x.includes("facebook") || x.includes("fb.")) return "Facebook";
   if (x.includes("bing") || x.includes("duckduckgo") || x.includes("ecosia")) return "Andere zoekmachine";
   if (x.includes("chatgpt") || x.includes("openai") || x.includes("perplexity") || x.includes("claude")) return "AI (ChatGPT e.d.)";
@@ -108,7 +109,7 @@ function advice(data: any): Tip[] {
   const refs = ((x.conv_ref || []) as { r: string; visitors: number; submitted: number }[]).filter((q) => q.visitors >= 10);
   const best = [...refs].sort((a, b) => r(b.submitted, b.visitors) - r(a.submitted, a.visitors))[0];
   if (best && best.submitted > 0) tips.push({ level: "go", text: <>Bezoekers via <b>{best.r}</b> melden zich het best aan ({pct(best.submitted, best.visitors)}%). Daar loont het om meer te posten.</> });
-  if (!Object.keys(x.utm || {}).length) tips.push({ level: "info", text: <>Tip: zet in je Instagram-bio de link <code>womensmeetupsinamsterdam.nl/?utm_source=instagram&amp;utm_campaign=bio</code>. Dan zie je precies hoeveel aanmeldingen uit je bio komen.</> });
+  if (!Object.keys(x.utm || {}).length) tips.push({ level: "info", text: <>Tip: zet in je Instagram-bio de link <code>womensmeetupsinamsterdam.nl/ig</code>. Dan zie je precies hoeveel aanmeldingen uit je bio komen.</> });
   const exp = (data.experiment || []) as { variant: string; visitors: number; submitted: number }[];
   if (exp.length === 2 && exp.every((e) => e.visitors >= 100)) {
     const [a, b] = exp.map((e) => r(e.submitted, e.visitors)); const win = a > b ? exp[0] : exp[1]; const lo = Math.min(a, b), hi = Math.max(a, b);

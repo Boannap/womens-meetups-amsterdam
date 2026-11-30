@@ -49,6 +49,8 @@ export default function Tracker() {
     try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch {}
     if (ref === location.hostname.replace(/^www\./, "") || /womensmeetupsinamsterdam\.(nl|com)$|stripe\.com$/.test(ref)) ref = ""; // own domains and coming back from paying are not a source
     const q = new URLSearchParams(location.search);
+    // Apps like Instagram and WhatsApp often send no referrer: then the utm_source of the link tells where she came from.
+    if (!ref && q.get("utm_source")) ref = q.get("utm_source")!.toLowerCase();
     ctx = {
       sid: sid(), path: location.pathname,
       lang: (document.querySelector("[lang]:not(html)")?.getAttribute("lang") || document.documentElement.lang) === "nl" ? "nl" : "en",

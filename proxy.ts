@@ -13,6 +13,14 @@ export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const nlPath = pathname === "/nl" || pathname.startsWith("/nl/");
 
+  // Short links for bios and stories, so every visit from there is counted under the right source: /ig, /li, /wa.
+  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share" };
+  if (SHORT[pathname.replace(/\/$/, "")]) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/"; url.search = `?${SHORT[pathname.replace(/\/$/, "")]}`;
+    return NextResponse.redirect(url, 307);
+  }
+
   const nlHeaders = () => { const h = new Headers(req.headers); h.set("x-wma-lang", "nl"); return { request: { headers: h } }; };
 
   if (NL_HOST.test(host)) {
