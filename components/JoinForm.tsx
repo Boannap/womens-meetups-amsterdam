@@ -288,7 +288,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       <PhoneInput lang={lang} label={t.j_phone} />
       <small className="hint" style={{ marginTop: -6, gridColumn: "1 / -1" }}>{t.j_contact_note}</small>
       <div className="field full"><label className="l" htmlFor="fw">{t.j_wish}</label><textarea id="fw" name="table_wish" rows={3} maxLength={500} placeholder={t.j_wish_ph} /></div>
-      <fieldset className="field full"><legend>{t.j_found}</legend><div onChange={(e) => { const el = e.target as HTMLInputElement; if (el.name === "found_via") setFoundOther(el.value === t.j_found_opts[t.j_found_opts.length - 1]); }}>{pills("found_via", t.j_found_opts, "radio", false)}</div>
+      <fieldset className="field full"><legend>{t.j_found}</legend><div onChange={(e) => { const el = e.target as HTMLInputElement; if (el.name === "found_via") setFoundOther(el.value === t.j_found_opts[t.j_found_opts.length - 1]); }}>{pills("found_via", t.j_found_opts, "radio")}</div>
         {foundOther && <input name="found_other" type="text" maxLength={120} placeholder={lang === "nl" ? "Vertel, hoe dan?" : "Tell us, how?"} style={{ marginTop: 8 }} />}</fieldset>
       <div className="field full"><label className="l" htmlFor="fi">{t.j_insta}</label><div className="at-input"><span aria-hidden="true">@</span><input id="fi" name="instagram" type="text" placeholder={lang === "nl" ? "jouwnaam" : "yourname"} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={(e) => { const el = e.currentTarget; if (el.value.startsWith("@")) el.value = el.value.replace(/^@+/, ""); }} /></div></div>
       <fieldset className="field full"><legend>{t.j_hoping}</legend>

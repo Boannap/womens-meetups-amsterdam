@@ -239,7 +239,7 @@ export default function Dashboard() {
         const paidTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.paid ?? 0), 0);
         const waitTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.waitlist ?? 0), 0);
         const sources = group((data.referrers || []).map((x: any) => [x.r, Number(x.n)] as [string, number]), sourceName);
-        const found = group(Object.entries((s.found_via || {}) as Record<string, number>).map(([k, v]) => [k, Number(v)] as [string, number]), (k) => k.split(":")[0].trim() || "Onbekend");
+        const found = group(Object.entries((s.found_via || {}) as Record<string, number>).map(([k, v]) => [k, Number(v)] as [string, number]), (k) => ({ "Through a friend": "Via een vriendin", "Something else": "Anders" } as Record<string, string>)[k.split(":")[0].trim()] ?? ((k.split(":")[0].trim().replace(/^\?$/, "")) || "Niet ingevuld"));
         return (<>
           <div className="db-kpis db-kpis-color">
             <div className="k1"><small>👀 Bezoekers</small><b>{data.visitors}</b><em>laatste {days} dagen</em></div>
