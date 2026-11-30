@@ -2,7 +2,7 @@
  * Short notes to Boanna's own inbox only (hello@). Never to anyone else.
  */
 import events from "./events.json";
-import { quizTraits } from "./quiz";
+import { quizTraits, LEGACY_QUIZ_NL } from "./quiz";
 import content from "./content.json";
 import { planTables, toGuest, LANG_NL, type PlanTable } from "./tables";
 
@@ -122,7 +122,8 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
     ["Formulier", p.form_ease ?? ""],
     ["Vriendinnenlink", p.referral_group ? "ja, via een vriendin" : ""],
   ].filter(([, v]) => v) as [string, string][];
-  const QUIZ = (content as unknown as { nl: { quiz: [string, string[]][] } }).nl.quiz;
+  const CUR = (content as unknown as { nl: { quiz: [string, string[]][] } }).nl.quiz;
+  const QUIZ = Array.isArray(p.quiz) && p.quiz.length === LEGACY_QUIZ_NL.length ? LEGACY_QUIZ_NL : CUR;
   const quizRows: [string, string][] = Array.isArray(p.quiz)
     ? p.quiz.map((a, i) => [QUIZ[i]?.[0] ?? `Vraag ${i + 1}`, a === null || a === undefined ? "-" : (QUIZ[i]?.[1]?.[a] ?? String(a))] as [string, string])
     : [];

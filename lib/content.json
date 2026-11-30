@@ -342,34 +342,34 @@
     "j_wa_consent": "I'm fine with receiving WhatsApp messages about my table.",
     "q_kicker": "Quick quiz",
     "q_title": "Which tablemate are you?",
-    "q_intro": "Ten quick questions, no wrong answers. We use your type to match your table.",
+    "q_intro": "Eight quick questions, no wrong answers. We use your type to match your table.",
     "q_result": "This is how we see you now",
     "quiz": [
       [
-        "At a party you're usually…",
+        "At a new table you're usually the one who…",
         [
-          "right in the middle of the group",
-          "deep in a chat with one person",
-          "looking around first, then joining in",
-          "by the snacks with the funniest stories"
+          "starts the conversation",
+          "listens first, then joins in",
+          "asks the others questions",
+          "lightens the mood with a joke"
         ]
       ],
       [
-        "After a busy week you recharge with…",
+        "After a social morning you feel…",
         [
-          "a night out with friends",
-          "a quiet evening on the couch",
-          "something new: a museum, a walk, a market",
-          "a long catch-up with one friend"
+          "energised, what's next?",
+          "happy, but ready for some quiet",
+          "it depends on how deep the talks were",
+          "tired but content"
         ]
       ],
       [
-        "Your favourite kind of conversation…",
+        "The conversation that really makes you happy is about…",
         [
-          "dreams, feelings and life",
-          "funny stories and what's new in the city",
-          "a bit of everything",
-          "ideas, plans and learning new things"
+          "dreams, plans and who you want to be",
+          "what's going on in your life and how you feel",
+          "travel, places and new things",
+          "light and fun: funny stories from the city"
         ]
       ],
       [
@@ -382,57 +382,39 @@
         ]
       ],
       [
-        "Your perfect Sunday in Amsterdam…",
+        "To you, a good friend is mostly someone who…",
         [
-          "brunch with a big group",
-          "a book and coffee in a quiet café",
-          "cycling somewhere I've never been",
-          "a long walk with good conversations"
+          "is honest, even when it's hard",
+          "is always up for something fun",
+          "really gets you without many words",
+          "challenges you to try new things"
         ]
       ],
       [
-        "Meeting new people feels…",
+        "What are you looking for most right now?",
         [
-          "easy, I talk to anyone",
-          "fun, once I've warmed up",
-          "exciting, but I do it anyway",
-          "best with a friend by my side"
+          "one or two close friends",
+          "a fun group to do things with",
+          "someone to explore the city with",
+          "simply meeting more people"
         ]
       ],
       [
-        "Your friends describe you as…",
+        "Making plans with friends, you prefer…",
         [
-          "the life of the party",
-          "the listener",
-          "the adventurer",
-          "the sweet connector"
+          "well ahead, in the calendar",
+          "spontaneous, on the day itself",
+          "a fixed moment, every week or month",
+          "doesn't matter, as long as it happens"
         ]
       ],
       [
-        "A good plan for Friday night…",
+        "Your ideal weekend in Amsterdam…",
         [
-          "dancing until late",
-          "dinner with good conversations",
-          "a film or series on the couch",
-          "spontaneous, see what happens"
-        ]
-      ],
-      [
-        "In a conversation you're more often the one who…",
-        [
-          "asks questions",
-          "tells stories",
-          "makes jokes",
-          "a bit of everything"
-        ]
-      ],
-      [
-        "What makes you happy in a friendship?",
-        [
-          "doing silly things together",
-          "being able to share everything",
-          "discovering new places together",
-          "just being there for each other"
+          "brunch and drinks afterwards",
+          "a quiet café with a book or a good talk",
+          "exploring a new neighbourhood, market or museum",
+          "sports, a walk or a bike ride outside the city"
         ]
       ]
     ],
@@ -874,38 +856,38 @@
     "j_wa_consent": "Ik vind het goed om WhatsAppjes te krijgen over mijn tafel.",
     "q_kicker": "Snelle quiz",
     "q_title": "Welke tafelgenoot ben jij?",
-    "q_intro": "Tien snelle vragen, er zijn geen foute antwoorden. Met jouw type matchen we je tafel.",
+    "q_intro": "Acht snelle vragen, er zijn geen foute antwoorden. Met jouw type matchen we je tafel.",
     "q_result": "Zo zien we jou nu",
     "quiz": [
       [
-        "Op een feestje ben jij meestal…",
+        "Aan een nieuwe tafel ben jij meestal degene die…",
         [
-          "midden in de groep",
-          "diep in gesprek met één persoon",
-          "eerst even rondkijken, dan aanhaken",
-          "bij de snacks met de grappigste verhalen"
+          "het gesprek begint",
+          "eerst luistert en dan aanhaakt",
+          "vragen stelt aan de anderen",
+          "de sfeer lichter maakt met een grapje"
         ]
       ],
       [
-        "Na een drukke week laad jij op met…",
+        "Na een sociale ochtend voel jij je…",
         [
-          "een avondje uit met vriendinnen",
-          "een rustige avond op de bank",
-          "iets nieuws: een museum, een wandeling, een markt",
-          "lang bijkletsen met één vriendin"
+          "opgeladen, wat gaan we nu doen?",
+          "blij, maar ook toe aan rust",
+          "afhankelijk van hoe diep de gesprekken waren",
+          "moe maar voldaan"
         ]
       ],
       [
-        "Jouw favoriete soort gesprek…",
+        "Het gesprek waar je echt blij van wordt gaat over…",
         [
-          "dromen, gevoelens en het leven",
-          "grappige verhalen en wat er nieuw is in de stad",
-          "van alles een beetje",
-          "ideeën, plannen en nieuwe dingen leren"
+          "dromen, plannen en wie je wil worden",
+          "wat er speelt in je leven en hoe je je voelt",
+          "reizen, plekken en nieuwe dingen",
+          "lekker luchtig: grappige verhalen uit de stad"
         ]
       ],
       [
-        "Een stilte aan tafel voelt…",
+        "Een stilte aan tafel voelt voor jou…",
         [
           "ongemakkelijk, ik vul hem op",
           "prima, even ademhalen",
@@ -914,57 +896,39 @@
         ]
       ],
       [
-        "Jouw perfecte zondag in Amsterdam…",
+        "Een goede vriendin is voor jou vooral iemand die…",
         [
-          "brunchen met een grote groep",
-          "een boek en koffie in een rustig café",
-          "fietsen naar een plek waar ik nog nooit was",
-          "een lange wandeling met goede gesprekken"
+          "eerlijk is, ook als het moeilijk is",
+          "altijd in is voor iets leuks",
+          "je echt begrijpt zonder veel woorden",
+          "je uitdaagt om nieuwe dingen te doen"
         ]
       ],
       [
-        "Nieuwe mensen ontmoeten vind jij…",
+        "Wat zoek je nu het meest?",
         [
-          "makkelijk, ik praat met iedereen",
-          "leuk, als ik eenmaal warm ben",
-          "spannend, maar ik doe het toch",
-          "het fijnst met een vriendin erbij"
+          "één of twee hechte vriendinnen",
+          "een gezellige groep om dingen mee te doen",
+          "iemand om de stad mee te ontdekken",
+          "gewoon meer mensen leren kennen"
         ]
       ],
       [
-        "Je vriendinnen omschrijven jou als…",
+        "Plannen maken met vriendinnen doe je het liefst…",
         [
-          "de gangmaker",
-          "de luisteraar",
-          "de avonturier",
-          "de lieve verbinder"
+          "ruim van tevoren in de agenda",
+          "spontaan, op de dag zelf",
+          "een vast moment, elke week of maand",
+          "maakt niet uit, als het maar gebeurt"
         ]
       ],
       [
-        "Een goed plan voor vrijdagavond…",
+        "Jouw ideale weekend in Amsterdam…",
         [
-          "dansen tot laat",
-          "uit eten met goede gesprekken",
-          "een film of serie op de bank",
-          "spontaan, zien wat er gebeurt"
-        ]
-      ],
-      [
-        "In een gesprek ben jij vaker degene die…",
-        [
-          "vragen stelt",
-          "verhalen vertelt",
-          "grapjes maakt",
-          "een beetje van alles"
-        ]
-      ],
-      [
-        "Waar word jij blij van in een vriendschap?",
-        [
-          "samen gekke dingen doen",
-          "alles met elkaar kunnen delen",
-          "samen nieuwe plekken ontdekken",
-          "er gewoon voor elkaar zijn"
+          "brunchen en daarna borrelen",
+          "een rustig café met een boek of een goed gesprek",
+          "een nieuwe wijk, markt of museum ontdekken",
+          "sporten, wandelen of fietsen buiten de stad"
         ]
       ]
     ],
