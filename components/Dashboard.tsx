@@ -173,28 +173,38 @@ export default function Dashboard() {
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
 
   const reqId = useRef(0);
-  async function load(p = pw, d = days) {
+  const cache = useRef<Record<number, Data>>({});
+  async function fetchPeriod(p: string, d: number) {
+    const r = await fetch("/api/dashboard", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: p, days: d }) }).catch(() => null);
+    return r && r.ok ? ((await r.json()) as Data) : null;
+  }
+  async function load(p = pw, d = days, fresh = false) {
     const my = ++reqId.current; // only the newest click may update the screen, so a slow older answer can't overwrite it
-    setBusy(true); setErr("");
+    if (!fresh && cache.current[d]) { setData(cache.current[d]); setErr(""); } // instant from memory, then refresh quietly
+    else setBusy(true);
+    setErr("");
     const r = await fetch("/api/dashboard", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: p, days: d }) }).catch(() => null);
     if (my !== reqId.current) return;
     setBusy(false);
     if (!r || !r.ok) { setErr("Dat wachtwoord klopt niet."); setData(null); return; }
     const j = await r.json();
+    cache.current[d] = j;
     if (my !== reqId.current) return;
     setData(j);
+    // Fetch the other periods in the background, so switching is instant.
+    for (const other of [7, 30, 90, 365]) if (other !== d && !cache.current[other]) fetchPeriod(p, other).then((x) => { if (x) cache.current[other] = x; });
     try { sessionStorage.setItem("wma-db", p); localStorage.setItem("wma-owner", "1"); } catch {}
   }
   useEffect(() => { try { const s = sessionStorage.getItem("wma-db"); if (s) { setPw(s); load(s, days); } } catch {} }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function setTables(event: string, open: number) {
     await fetch("/api/dashboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, days, tables: { event, open } }) });
-    load();
+    cache.current = {}; load(pw, days, true);
   }
 
   async function approve(id: string, approved: boolean) {
     await fetch("/api/dashboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, approve: { id, approved } }) });
-    load();
+    cache.current = {}; load(pw, days, true);
   }
 
   if (!data) {
@@ -218,6 +228,11 @@ export default function Dashboard() {
   const sections = (data.sections || []).map((x: any) => [SECTION_NAMES[x.label] ?? x.label, Number(x.secs)] as [string, number]);
   const topSection = sections[0];
   const exp = (data.experiment || []) as { variant: string; visitors: number; submitted: number }[];
+  const sinceStr = (data as unknown as { since?: string }).since;
+  const sinceDate = sinceStr ? new Date(`${sinceStr}T12:00:00`) : null;
+  const periodStart = new Date(Date.now() - days * 86400000);
+  const sinceNl = sinceDate ? new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(sinceDate) : "";
+  const periodLabel = sinceDate && sinceDate > periodStart ? `sinds de start op ${sinceNl}` : `laatste ${days} dagen`;
   const byDay = (data.by_day || []) as { d: string; v: number }[]; const maxDay = Math.max(1, ...byDay.map((x) => x.v));
 
   return (
@@ -225,7 +240,7 @@ export default function Dashboard() {
       <header className="db-head">
         <div>
           <h1 className="display">Dashboard</h1>
-          <p>Women&apos;s Meetups in Amsterdam · eigen statistieken, zonder cookies</p>
+          <p>Women&apos;s Meetups in Amsterdam · eigen statistieken, zonder cookies{sinceNl ? ` · we tellen sinds ${sinceNl}` : ""}</p>
         </div>
         <div className={`db-days${busy ? " busy" : ""}`}>
           {([[7, "Afgelopen week"], [30, "Afgelopen maand"], [90, "3 maanden"], [365, "Afgelopen jaar"]] as const).map(([d, l]) => <button key={d} aria-pressed={days === d} onClick={() => { setDays(d); load(pw, d); }}>{l}</button>)}
@@ -242,8 +257,8 @@ export default function Dashboard() {
         const found = group(Object.entries((s.found_via || {}) as Record<string, number>).map(([k, v]) => [k, Number(v)] as [string, number]), (k) => ({ "Through a friend": "Via een vriendin", "Something else": "Anders" } as Record<string, string>)[k.split(":")[0].trim()] ?? ((k.split(":")[0].trim().replace(/^\?$/, "")) || "Niet ingevuld"));
         return (<>
           <div className="db-kpis db-kpis-color">
-            <div className="k1"><small>👀 Bezoekers</small><b>{data.visitors}</b><em>laatste {days} dagen</em></div>
-            <div className="k2"><small>📝 Aanmeldingen</small><b>{f.submitted ?? 0}</b><em>via de site, laatste {days} dagen</em></div>
+            <div className="k1"><small>👀 Bezoekers</small><b>{data.visitors}</b><em>{periodLabel}</em></div>
+            <div className="k2"><small>📝 Aanmeldingen</small><b>{f.submitted ?? 0}</b><em>via de site, {periodLabel}</em></div>
             <div className="k3"><small>🎯 Conversie</small><b>{pct(f.submitted, f.visit)}%</b><em>van bezoeker naar aanmelding</em></div>
             <div className="k4"><small>💳 Betaalde plekken</small><b>{paidTot}</b><em>{waitTot} op de wachtlijst · komende meetups</em></div>
           </div>
