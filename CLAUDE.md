@@ -23,3 +23,10 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 ## Instagram-beelden
 - Reels/stories 1080x1920: geen tekst in de bovenste ~250 px en onderste ~420 px, rechts ~120 px vrij, belangrijke tekst tussen y=300 en 1350, midden vrij (play-knop).
 - Nooit slidenummers (1/4) op carrousels. Niet te veel wijnrood; afwisselen met crème en zachtroze.
+
+## Nieuw domein (altijd standaard doen)
+Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vragen:
+1. **FortiGuard** (fortiguard.com/webfilter): elk adres apart laten (her)beoordelen, dus kaal en www, voor .nl en .com. Categorie meestal "Society and Lifestyles". Nieuwe domeinen staan daar eerst als "Newly Registered Domain" en worden dan op o.a. KPN "Extra Veilig" geblokkeerd.
+2. **SSL Labs** (ssllabs.com/ssltest): check alle varianten. Liefst A+; RSA-certificaat (of RSA + ECDSA) zodat oudere telefoons geen foutmelding krijgen; HSTS ook op www.
+3. **Google Search Console**: domein-eigendom (DNS), sitemap indienen, na een paar dagen de indexering checken. "Pagina met omleiding" voor http:// of www is normaal (dat zijn doorverwijzingen naar de echte pagina). "Gevonden, nog niet geïndexeerd" heeft tijd nodig; belangrijkste pagina's eventueel via URL-inspectie aanvragen.
+4. Test op mobiele data (met "Extra Veilig" aan) of de site gewoon opent.
