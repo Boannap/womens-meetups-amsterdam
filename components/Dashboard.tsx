@@ -2,7 +2,7 @@
 import { EVENTS } from "@/lib/site";
 import { planTables, toGuest, LANG_NL } from "@/lib/tables";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { partnerMail, partnerMailText } from "@/lib/partnerMail";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -171,12 +171,17 @@ export default function Dashboard() {
   const [pw, setPw] = useState(""); const [days, setDays] = useState(30);
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
 
+  const reqId = useRef(0);
   async function load(p = pw, d = days) {
+    const my = ++reqId.current; // only the newest click may update the screen, so a slow older answer can't overwrite it
     setBusy(true); setErr("");
-    const r = await fetch("/api/dashboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: p, days: d }) }).catch(() => null);
+    const r = await fetch("/api/dashboard", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: p, days: d }) }).catch(() => null);
+    if (my !== reqId.current) return;
     setBusy(false);
     if (!r || !r.ok) { setErr("Dat wachtwoord klopt niet."); setData(null); return; }
-    setData(await r.json());
+    const j = await r.json();
+    if (my !== reqId.current) return;
+    setData(j);
     try { sessionStorage.setItem("wma-db", p); localStorage.setItem("wma-owner", "1"); } catch {}
   }
   useEffect(() => { try { const s = sessionStorage.getItem("wma-db"); if (s) { setPw(s); load(s, days); } } catch {} }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -221,8 +226,9 @@ export default function Dashboard() {
           <h1 className="display">Dashboard</h1>
           <p>Women&apos;s Meetups in Amsterdam · eigen statistieken, zonder cookies</p>
         </div>
-        <div className="db-days">
+        <div className={`db-days${busy ? " busy" : ""}`}>
           {([[7, "Afgelopen week"], [30, "Afgelopen maand"], [90, "3 maanden"], [365, "Afgelopen jaar"]] as const).map(([d, l]) => <button key={d} aria-pressed={days === d} onClick={() => { setDays(d); load(pw, d); }}>{l}</button>)}
+          {busy && <span className="db-loading">⏳ even laden…</span>}
         </div>
       </header>
 
@@ -252,7 +258,7 @@ export default function Dashboard() {
 
           <div className="db-advice db-partners">
             <h3>Komende meetups 🪑</h3>
-            <p className="db-hint">Per datum zie je elke tafel met 6 stoelen. Donker = betaald, roze = bezig met betalen. Klik +1 om een tafel erbij te openen (max. 4).</p>
+            <p className="db-hint">Per datum zie je elke tafel met 6 stoelen. Donker = betaald, oranje = genodigd, roze = bezig met betalen. Klik +1 om een tafel erbij te openen (max. 4).</p>
             {upcoming.map((e) => {
               const tb = tbs[e.id] ?? { open: 1, paid: 0, pending: 0, waitlist: 0 };
               const open = e.soldOut ? e.tables.length : Math.min(tb.open ?? 1, e.tables.length);
@@ -262,16 +268,18 @@ export default function Dashboard() {
                     <span>{tb.paid} betaald{tb.pending ? ` · ${tb.pending} bezig met betalen` : ""}{tb.waitlist ? ` · ${tb.waitlist} wachtlijst` : ""}{e.soldOut ? " · uitverkocht (lancering)" : ""}</span></div>
                   <div className="db-tables">
                     {Array.from({ length: open }, (_, ti) => {
-                      const paidHere = Math.max(0, Math.min(6, tb.paid - ti * 6));
-                      const pendHere = Math.max(0, Math.min(6 - paidHere, tb.paid + tb.pending - ti * 6 - paidHere));
+                      const invited = e.tables[ti]?.taken ?? 0; // seats filled by hand (e.g. invited girls at the launch)
+                      const paidHere = Math.max(0, Math.min(6 - invited, tb.paid - ti * 6));
+                      const pendHere = Math.max(0, Math.min(6 - invited - paidHere, tb.paid + tb.pending - ti * 6 - paidHere));
                       return (
                         <div className="db-table" key={ti}>
-                          <div className="db-table-h">Tafel {ti + 1} <b>{paidHere}/6</b></div>
-                          <div className="db-seats">{Array.from({ length: 6 }, (_, si) => <i key={si} className={si < paidHere ? "paid" : si < paidHere + pendHere ? "pend" : ""} />)}</div>
+                          <div className="db-table-h">Tafel {ti + 1} <b>{invited + paidHere}/6</b>{invited > 0 && <em> · {invited} genodigd</em>}</div>
+                          <div className="db-seats">{Array.from({ length: 6 }, (_, si) => <i key={si} className={si < invited ? "inv" : si < invited + paidHere ? "paid" : si < invited + paidHere + pendHere ? "pend" : ""} />)}</div>
                         </div>
                       );
                     })}
                   </div>
+                  <div className="db-wait">⏳ Wachtlijst: <b>{tb.waitlist ?? 0}</b></div>
                   {(() => {
                     const pr = ((data as unknown as { plan?: Record<string, { guests: Parameters<typeof toGuest>[0][] }> }).plan ?? {})[e.id];
                     if (!pr || !pr.guests.length) return null;
