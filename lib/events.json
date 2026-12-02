@@ -14,7 +14,8 @@
         "taken": 6
       }
     ],
-    "soldOut": true
+    "soldOut": true,
+    "waitlistClosed": true
   },
   {
     "id": "2027-01-10",

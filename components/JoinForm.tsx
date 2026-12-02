@@ -57,7 +57,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
   useEffect(() => { if (type) track("form", "quiz_done", undefined, type); }, [type]);
   // The browser's own autofill (Bo… → Boanna) fills name, e-mail and phone. We no longer keep our own copy on the device.
   useEffect(() => { try { localStorage.removeItem("wma-me"); } catch {} }, []);
-  const upcoming = EVENTS.filter((e) => new Date(e.end) > new Date());
+  const upcoming = EVENTS.filter((e) => new Date(e.end) > new Date() && !e.waitlistClosed);
   const seats = useSeats();
   const isFull = (id: string) => { const e = upcoming.find((x) => x.id === id); return !!e && isEventFull(e, seats); };
   const [eventId, setEventId] = useState<string>(() => (upcoming.find((e) => !isFull(e.id)) ?? upcoming[0])?.id ?? "");

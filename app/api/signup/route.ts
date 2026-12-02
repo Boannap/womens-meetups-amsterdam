@@ -1,3 +1,4 @@
+import EVENTS from "@/lib/events.json";
 import { NextResponse } from "next/server";
 import { quizType, QUIZ_LENGTH } from "@/lib/quiz";
 import { notifySignup } from "@/lib/notify";
@@ -42,6 +43,7 @@ export async function POST(req: Request) {
     if (!v?.ok) return NextResponse.json({ error: "promo", reason: v?.reason || "unknown" }, { status: 409 });
     discount = v.pct ?? 0;
   }
+  if ((EVENTS as { id: string; waitlistClosed?: boolean }[]).some((e) => e.id === body.event_id && e.waitlistClosed)) return NextResponse.json({ error: "closed" }, { status: 410 });
   const payNow = !!process.env.STRIPE_SECRET_KEY && body.waitlist !== true;
   const row = {
     id: crypto.randomUUID(),
