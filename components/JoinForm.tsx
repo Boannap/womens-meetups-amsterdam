@@ -31,10 +31,12 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
   const [invite, setInvite] = useState<{ group: string; pct: number; event: string; from: string } | null>(null);
   const [shareGroup, setShareGroup] = useState<string | null>(null);
   const [refErr, setRefErr] = useState("");
+  const [promo, setPromo] = useState<string | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get("paid") === "1") { setState("ok"); setPaidBack(true); if (q.get("g")) setShareGroup(q.get("g")); }
     if (q.get("cancelled") === "1") setCancelled(true);
+    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) setPromo(pc.toUpperCase());
     const tk = q.get("ref"), gr = q.get("vriendin");
     if (tk) fetch(`/api/referral?token=${encodeURIComponent(tk)}`).then((r) => r.json()).then((d) => { if (d?.ok) setRef({ token: tk, name: d.first_name || "" }); }).catch(() => {});
     if (gr) fetch(`/api/referral?group=${encodeURIComponent(gr)}`).then((r) => r.json()).then((d) => { if (d?.ok) { setInvite({ group: gr, pct: d.pct, event: d.event_id, from: d.from || "" }); setEventId(d.event_id); } }).catch(() => {});
@@ -107,7 +109,18 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       refGroup = r.group;
     }
     try {
-      const res = await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ref_group: refGroup }) });
+      const res = await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ref_group: refGroup, promo }) });
+      if (res.status === 409) {
+        const d = await res.json().catch(() => ({}));
+        const m: Record<string, [string, string]> = {
+          email: ["Deze kortingscode is persoonlijk en hoort bij een ander e-mailadres. Gebruik het e-mailadres waarop je de code kreeg.", "This discount code is personal and belongs to another e-mail address. Use the address you received the code on."],
+          event: ["Deze kortingscode geldt alleen voor 10 januari of 7 februari.", "This discount code is only valid for 10 January or 7 February."],
+          expired: ["Deze kortingscode was geldig tot en met 31 december.", "This discount code was valid until 31 December."],
+          used: ["Deze kortingscode is al gebruikt.", "This discount code has already been used."],
+          unknown: ["Deze kortingscode kennen we niet.", "We don't recognise this discount code."],
+        };
+        setRefErr((m[d.reason] || m.unknown)[lang === "nl" ? 0 : 1]); setState("idle"); return;
+      }
       const data = res.ok ? await res.json().catch(() => ({})) : null;
       if (data?.checkout_url) { window.location.href = data.checkout_url; return; }
       setState(res.ok ? "ok" : "error");
@@ -309,6 +322,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         <div className="r"><span>{t.pr_service}</span><span>€{PRICE.service}</span></div>
         <div className="r"><span>{t.pr_vat}</span><span>€{PRICE.vat}</span></div>
         <div className="r t"><span>{t.pr_total}</span><span>€{PRICE.total}</span></div>
+        {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? `Kortingscode ${promo}` : `Discount code ${promo}`}</span><span>-10%</span></div>}
         {(invite || ref) && <div className="r promo-row"><span>{lang === "nl" ? "Vriendinnenkorting" : "Friends discount"}</span><span>{invite ? `-${invite.pct}%` : (lang === "nl" ? "10% of 15%" : "10% or 15%")}</span></div>}
         <small>{t.pr_note}</small>
         <p className="pay-hint">{lang === "nl" ? <>💳 Het makkelijkst betaal je met <b>iDEAL | Wero</b>, direct via je eigen bank.</> : <>💳 Pay with <b>iDEAL | Wero</b> if you have a Dutch bank account, or with your card or Apple Pay.</>}</p>

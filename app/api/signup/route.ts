@@ -35,6 +35,13 @@ export async function POST(req: Request) {
     const v = await rpc<{ ok: boolean; pct?: number; event_id?: string }>("referral_validate", { p_group: g, p_email: str(body.email, 160) });
     if (v?.ok) { discount = v.pct ?? 0; refGroup = g; } // any date: friends may also pick another table or date
   }
+  // Personal promo code (e.g. waitlist gift): only for its own e-mail, allowed dates, before the deadline, once (unless unpaid).
+  const promo = typeof body.promo === "string" && /^[A-Z0-9-]{4,30}$/i.test(body.promo) ? body.promo.toUpperCase() : null;
+  if (promo && body.waitlist !== true && !discount) {
+    const v = await rpc<{ ok: boolean; pct?: number; reason?: string }>("promo_validate", { p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) });
+    if (!v?.ok) return NextResponse.json({ error: "promo", reason: v?.reason || "unknown" }, { status: 409 });
+    discount = v.pct ?? 0;
+  }
   const payNow = !!process.env.STRIPE_SECRET_KEY && body.waitlist !== true;
   const row = {
     id: crypto.randomUUID(),
@@ -94,6 +101,7 @@ export async function POST(req: Request) {
     console.error("[signup] Supabase error", res.status, await res.text());
     return NextResponse.json({ error: "could not save" }, { status: 502 });
   }
+  if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id });
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : "free", row.event_id, row);
     if (row.waitlist) await sendDue("waitlist", row.event_id).catch((e) => console.error("[waitlist mail]", e));
@@ -113,7 +121,7 @@ export async function POST(req: Request) {
       payment_method_types: { 0: "ideal", 1: "card" },
       line_items: { 0: { quantity: 1, price_data: { currency: "eur", unit_amount: Math.round(Number(PRICE_EUR) * 100 * (100 - discount) / 100),
         product_data: { name: l === "nl" ? `Plek aan een tafel van zes (${row.event_id})` : `Seat at a Table of Six (${row.event_id})`,
-          description: (l === "nl" ? "Inclusief je eerste koffie, host en vragenkaartjes" : "Includes your first coffee, a host and question cards") + (discount ? (l === "nl" ? ` · ${discount}% vriendinnenkorting` : ` · ${discount}% friends discount`) : "") } } } },
+          description: (l === "nl" ? "Inclusief je eerste koffie, host en vragenkaartjes" : "Includes your first coffee, a host and question cards") + (discount ? (promo && !refGroup ? (l === "nl" ? ` · ${discount}% korting (${promo})` : ` · ${discount}% discount (${promo})`) : (l === "nl" ? ` · ${discount}% vriendinnenkorting` : ` · ${discount}% friends discount`)) : "") } } } },
       metadata: { signup_id: row.id, event_id: row.event_id },
       payment_intent_data: { metadata: { signup_id: row.id, event_id: row.event_id } },
       success_url: `${home}?paid=1${refGroup ? `&g=${refGroup}` : ""}#join`,

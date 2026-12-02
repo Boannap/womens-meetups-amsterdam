@@ -37,6 +37,7 @@ export function signature(lang: Lang = "nl") {
 <img src="${MAIL_BASE}/mail/handtekening.png" width="150" height="50" alt="Boanna" style="display:block;margin:0 0 2px -4px">
 <div style="${sans};font-size:13px;color:${C.soft}">${role} · Women's Meetups in Amsterdam</div>
 <div style="${sans};font-size:13px;margin-top:4px"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a> · <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
+<div style="${sans};font-size:13px;margin-top:2px;color:${C.soft}">${lang === "nl" ? "Mijn eigen Instagram" : "My own Instagram"}: <a href="https://www.instagram.com/boannap" style="color:${C.tomato};text-decoration:none">@boannap</a></div>
 </td></tr></table>`;
 }
 
@@ -67,7 +68,7 @@ ${body}
 ${signature(lang)}
 ${withIg ? ig(lang) : ""}
 </td></tr>
-<tr><td align="center" style="${sans};font-size:12px;color:${C.soft};padding:18px 10px">${lang === "nl" ? "Je krijgt deze mail omdat je je hebt aangemeld voor een Table of Six." : "You're getting this e-mail because you signed up for a Table of Six."}</td></tr>
+<tr><td align="center" style="${sans};font-size:12px;color:${C.soft};padding:18px 10px">${lang === "nl" ? "Je krijgt deze mail omdat je je hebt aangemeld bij Women's Meetups in Amsterdam." : "You're getting this e-mail because you signed up with Women's Meetups in Amsterdam."}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -250,4 +251,37 @@ export function mailReview(lang: Lang, d: MailData) {
       `<p style="margin:0 0 14px;font-size:13px;color:#8a6f6f">Okay to share it on the website? <a href="${MAIL_BASE}/review?r=${encodeURIComponent(d.token || "")}&l=${lang}" style="color:#8a6f6f">Write it here instead</a>.</p>` +
       photos("en", d.token) + `<div style="margin:20px 0;padding:16px 18px;border:2px dashed #F3A9B8;border-radius:16px"><p style="margin:0 0 8px;font-weight:700;color:${C.wine}">Up to 15% off: tell 1 or 2 new friends 👯</p><p style="margin:0 0 12px">With 1 friend you both get 10% off, with 2 friends all three of you get 15%. Your link is valid for 2 months and works once.</p><a href="https://womensmeetupsinamsterdam.com/?ref=${encodeURIComponent(d.token || "")}#join" style="display:inline-block;background:${C.wine};color:#F6EEE3;border-radius:999px;padding:10px 18px;${sans};font-weight:700;text-decoration:none">Get your discount</a></div>` + p("Love,");
   return { subject: nl ? "Hoe was het? (20 seconden) 🤍" : "How was it? (20 seconds) 🤍", html: layout(lang, nl ? "Tik je antwoord aan, meer hoeft niet." : "Just tap your answer, that's all.", body) };
+}
+
+// One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
+export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; base: string }) {
+  const nl = lang === "nl";
+  const first = (d.name || "").split(" ")[0];
+  const book = `${d.base}/?code=${encodeURIComponent(d.code)}#join`;
+  const body = (nl ? [
+    h1(`Een klein cadeautje voor jou, ${first} 💕`),
+    p("Wat fijn dat je je hebt aangemeld voor onze allereerste tafel op 20 december! De reacties waren overweldigend: de launch zit helemaal vol, dus we sluiten de wachtlijst."),
+    p("We zien je heel graag aan tafel, want je hoort eigenlijk al bij de Women&rsquo;s Meetups-community. Daarom krijg je van ons <b>10% korting</b> op je plek op zondag 10 januari of zondag 7 februari."),
+    p(`<b style="color:${C.wine}">Boek vóór eind december 💕</b>`),
+    `<p style="margin:6px 0 10px">${btn(book, "Pak je 10% korting")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">De knop opent ons boekformulier met je korting er al in. Je persoonlijke code is <b>${d.code}</b> en werkt alleen met jouw e-mailadres.</span>`),
+    `<div style="height:1px;background:#ead9cc;margin:22px 0 18px"></div>`,
+    `<div style="${font};font-size:28px;font-weight:700;color:${C.wine};line-height:1.15;margin:0 0 10px">Nieuw: onze Facebook-groep! 🎉</div>`,
+    p("We hebben nu onze eigen community! Een besloten Facebook-groep, alleen voor vrouwen in Amsterdam. Leer elkaar kennen voor en na de tafels, spreek samen een koffie af en hoor als eerste over nieuwe data."),
+    `<p style="margin:6px 0 10px">${btn(d.base + "/community", "Word lid van de community")}</p>`,
+    p("Hopelijk tot snel aan een van onze tafels ☕"),
+  ] : [
+    h1(`A little gift for you, ${first} 💕`),
+    p("Thank you so much for signing up for our very first table on 20 December! The response was overwhelming: the launch is now completely full, so we&rsquo;re closing the waitlist."),
+    p("We&rsquo;d love to see you at the table, because we appreciate that you&rsquo;re already part of the Women&rsquo;s Meetups community. That&rsquo;s why you get <b>10% off</b> your seat on Sunday 10 January or Sunday 7 February."),
+    p(`<b style="color:${C.wine}">Book before the end of December 💕</b>`),
+    `<p style="margin:6px 0 10px">${btn(book, "Claim your 10% discount")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">The button opens our booking form with your discount already applied. Your personal code is <b>${d.code}</b> and only works with your e-mail address.</span>`),
+    `<div style="height:1px;background:#ead9cc;margin:22px 0 18px"></div>`,
+    `<div style="${font};font-size:28px;font-weight:700;color:${C.wine};line-height:1.15;margin:0 0 10px">New: our Facebook group! 🎉</div>`,
+    p("We now have our own community! A private Facebook group just for women in Amsterdam. Meet each other before and after the tables, plan a coffee together and be the first to hear about new dates."),
+    `<p style="margin:6px 0 10px">${btn(d.base + "/community", "Join the community")}</p>`,
+    p("Hope to see you soon at one of our tables ☕"),
+  ]).join("\n");
+  return layout(lang, nl ? "Een klein cadeautje: 10% korting op je plek aan tafel" : "A little gift: 10% off your seat at the table", body);
 }
