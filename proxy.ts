@@ -21,6 +21,13 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 307);
   }
 
+  // Mediakit voor cafés (NL en EN in één pdf): womensmeetupsinamsterdam.nl/mediakit en .com/mediakit.
+  if (/^\/(nl\/)?(mediakit|media-kit)\/?$/.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/mediakit.pdf"; url.search = "";
+    return NextResponse.redirect(url, 307);
+  }
+
   const nlHeaders = () => { const h = new Headers(req.headers); h.set("x-wma-lang", "nl"); return { request: { headers: h } }; };
 
   if (NL_HOST.test(host)) {
