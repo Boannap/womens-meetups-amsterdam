@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TopLink from "./TopLink";
-import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, type Lang } from "@/lib/site";
+import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, COMMUNITY, type Lang } from "@/lib/site";
 import { Icon } from "./SvgDefs";
 import { LANDINGS, LANDING_ROUTES, type LandingKey } from "@/lib/landings";
 import { pubPath } from "@/lib/site";
@@ -44,11 +44,13 @@ export default function Footer({ lang }: { lang: Lang }) {
             <h4>{t.ft_follow}</h4>
             <ul>
               <li><span className="ft-k">Instagram:</span><a className="handle" href={`https://www.instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener">{splitAmsterdam(`@${INSTAGRAM}`)}</a></li>
+              <li><span className="ft-k">Community:</span><a className="handle" href={COMMUNITY} target="_blank" rel="noopener">{lang === "nl" ? "Facebook-groep voor vrouwen" : "Facebook group for women"}</a></li>
               <li><span className="ft-k">{t.ft_contact}:</span><Link className="handle" href={contactPath(lang)}>{splitAmsterdam(EMAIL)}</Link></li>
             </ul>
             <div className="ft-icons">
               <a href={`https://www.instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
               <TopLink href={contactPath(lang)} aria-label={lang === "nl" ? "Contactformulier" : "Contact form"}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></TopLink>
+              <a href={COMMUNITY} target="_blank" rel="noopener" aria-label={lang === "nl" ? "Facebook-community" : "Facebook community"}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 7.5h-1.7c-1.3 0-2 .8-2 2V21M9.5 13h5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></a>
               <a href="https://www.linkedin.com/company/147034006/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.4 1 2.4 2.7V17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></a>
             </div>
           </div>

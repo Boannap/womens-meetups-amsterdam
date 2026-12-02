@@ -21,6 +21,9 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 307);
   }
 
+  // Community (Facebook-groep): womensmeetupsinamsterdam.nl/community
+  if (/^\/(nl\/)?community\/?$/.test(pathname)) return NextResponse.redirect("https://www.facebook.com/groups/womensmeetupsamsterdam", 307);
+
   // Mediakit voor cafés (NL en EN in één pdf): womensmeetupsinamsterdam.nl/mediakit en .com/mediakit.
   if (/^\/(nl\/)?(mediakit|media-kit)\/?$/.test(pathname)) {
     const url = req.nextUrl.clone();
