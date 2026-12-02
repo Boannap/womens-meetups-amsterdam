@@ -256,7 +256,7 @@ export function mailReview(lang: Lang, d: MailData) {
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
 export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; base: string }) {
   const nl = lang === "nl";
-  const first = (d.name || "").split(" ")[0];
+  const first = firstName(d.name);
   const book = `${d.base}/?code=${encodeURIComponent(d.code)}#join`;
   const body = (nl ? [
     h1(`Een klein cadeautje voor jou, ${first} 💕`),

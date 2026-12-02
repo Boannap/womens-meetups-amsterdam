@@ -5,7 +5,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, type MailData } from "./emails";
 import type { Lang } from "./site";
 
 const FROM = "Boanna · Women's Meetups <hello@womensmeetupsinamsterdam.com>";
@@ -85,4 +85,23 @@ export async function runMailSchedule() {
     }).catch(() => null);
   }
   return out;
+}
+
+/** One-off gift mails (personal promo codes), only rows Boanna approved (send = true); each sent once, copy to hello@. */
+export async function sendPromoGifts() {
+  const list = (await rpc<{ code: string; email: string; name: string; lang: string }[]>("promo_outbox", { p_token: token() })) ?? [];
+  const key = process.env.RESEND_API_KEY;
+  let sent = 0;
+  for (const g of list) {
+    const lang: Lang = g.lang === "nl" ? "nl" : "en";
+    const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+    const subject = lang === "nl" ? "Een klein cadeautje voor jou 💕" : "A little gift for you 💕";
+    const r = key ? await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [g.email], bcc: [INBOX], reply_to: INBOX, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
+    }).catch(() => null) : null;
+    if (r?.ok) { await rpc("promo_mailed", { p_token: token(), p_code: g.code }); sent++; } else console.error("[gift]", g.code, r?.status);
+  }
+  return sent;
 }
