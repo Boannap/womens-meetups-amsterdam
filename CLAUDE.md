@@ -30,3 +30,8 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 2. **SSL Labs** (ssllabs.com/ssltest): check alle varianten. Liefst A+; RSA-certificaat (of RSA + ECDSA) zodat oudere telefoons geen foutmelding krijgen; HSTS ook op www.
 3. **Google Search Console**: domein-eigendom (DNS), sitemap indienen, na een paar dagen de indexering checken. "Pagina met omleiding" voor http:// of www is normaal (dat zijn doorverwijzingen naar de echte pagina). "Gevonden, nog niet geïndexeerd" heeft tijd nodig; belangrijkste pagina's eventueel via URL-inspectie aanvragen.
 4. Test op mobiele data (met "Extra Veilig" aan) of de site gewoon opent.
+
+## Social-teksten (posts, captions, reels)
+- Altijd eerst Nederlands, dan Engels (met 🇬🇧 ervoor), met daartussen precies deze lijn: `________________________` (24 underscores), met een lege regel erboven en eronder.
+- Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
+- Instagram: "🔗 Link in bio". Facebook en LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
