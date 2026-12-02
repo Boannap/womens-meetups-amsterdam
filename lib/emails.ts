@@ -37,7 +37,7 @@ export function signature(lang: Lang = "nl") {
 <img src="${MAIL_BASE}/mail/handtekening.png" width="150" height="50" alt="Boanna" style="display:block;margin:0 0 2px -4px">
 <div style="${sans};font-size:13px;color:${C.soft}">${role} · Women's Meetups in Amsterdam</div>
 <div style="${sans};font-size:13px;margin-top:4px"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a> · <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
-<div style="${sans};font-size:13px;margin-top:2px;color:${C.soft}">${lang === "nl" ? "Mijn eigen Instagram" : "My own Instagram"}: <a href="https://www.instagram.com/boannap" style="color:${C.tomato};text-decoration:none">@boannap</a></div>
+<div style="${sans};font-size:13px;margin-top:2px;color:${C.soft}">${lang === "nl" ? "Blijf in contact met de founder" : "Stay in touch with the founder"}: <a href="https://www.instagram.com/boannap" style="color:${C.tomato};text-decoration:none">@boannap</a></div>
 </td></tr></table>`;
 }
 
@@ -50,9 +50,9 @@ const day = (iso: string, lang: Lang) => fmt(iso, lang, { weekday: "long", day: 
 const time = (iso: string, lang: Lang) => fmt(iso, lang, { hour: "2-digit", minute: "2-digit" });
 
 const ig = (lang: Lang) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.wine};border-radius:16px;margin:22px 0 4px"><tr><td style="padding:20px 22px" align="center">
-<div style="${font};font-size:26px;font-weight:700;color:${C.pink};margin-bottom:6px">${lang === "nl" ? "Volg ons op Instagram 👇" : "Follow us on Instagram 👇"}</div>
-<div style="${sans};font-size:15px;line-height:1.45;color:${C.cream};margin-bottom:16px">${lang === "nl" ? "Zie nieuwe vriendschappen ontstaan en mis geen update! ✨" : "See new friendships happen and catch the latest updates! ✨"}</div>
-<a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:16px;text-decoration:none;padding:14px 28px;border-radius:999px">→ @womensmeetupsinamsterdam</a>
+<div style="${font};font-size:22px;font-weight:700;color:${C.pink};margin-bottom:6px">${lang === "nl" ? "Volg ons op Instagram" : "Follow us on Instagram"}</div>
+<div style="${sans};font-size:14px;line-height:1.45;color:${C.cream};margin-bottom:14px">${lang === "nl" ? "Zie nieuwe vriendschappen ontstaan ✨" : "See new friendships happen ✨"}</div>
+<a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:12px 18px;border-radius:999px;white-space:nowrap">@womensmeetupsinamsterdam</a>
 </td></tr></table>`;
 
 function layout(lang: Lang, preheader: string, body: string, withIg = true) {
