@@ -99,7 +99,7 @@ export async function sendPromoGifts() {
     const r = key ? await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [g.email], bcc: [INBOX], reply_to: INBOX, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
     }).catch(() => null) : null;
     if (r?.ok) { await rpc("promo_mailed", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[gift]", g.code, r?.status);
   }
