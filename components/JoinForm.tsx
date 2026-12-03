@@ -36,7 +36,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     const q = new URLSearchParams(window.location.search);
     if (q.get("paid") === "1") { setState("ok"); setPaidBack(true); if (q.get("g")) setShareGroup(q.get("g")); }
     if (q.get("cancelled") === "1") setCancelled(true);
-    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) setPromo(pc.toUpperCase());
+    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase()); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); }
     const tk = q.get("ref"), gr = q.get("vriendin");
     if (tk) fetch(`/api/referral?token=${encodeURIComponent(tk)}`).then((r) => r.json()).then((d) => { if (d?.ok) setRef({ token: tk, name: d.first_name || "" }); }).catch(() => {});
     if (gr) fetch(`/api/referral?group=${encodeURIComponent(gr)}`).then((r) => r.json()).then((d) => { if (d?.ok) { setInvite({ group: gr, pct: d.pct, event: d.event_id, from: d.from || "" }); setEventId(d.event_id); } }).catch(() => {});
@@ -91,6 +91,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     };
     setState("sending"); setRefErr("");
     track("form", "submit", undefined, waitlist ? "waitlist" : "seat");
+    if (promo && !waitlist) track("promo", "used", undefined, promo.slice(0, 20));
     // Inviter with friends: first create the group, so her own ticket gets the discount too.
     let refGroup: string | null = invite?.group ?? null;
     const friends = [fd.get("friend1"), fd.get("friend2")].filter((x): x is string => typeof x === "string" && !!x.trim());
@@ -322,7 +323,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         <div className="r"><span>{t.pr_service}</span><span>€{PRICE.service}</span></div>
         <div className="r"><span>{t.pr_vat}</span><span>€{PRICE.vat}</span></div>
         <div className="r t"><span>{t.pr_total}</span><span>€{PRICE.total}</span></div>
-        {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? `Kortingscode ${promo}` : `Discount code ${promo}`}</span><span>-10%</span></div>}
+        {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? "Kortingscode " : "Discount code "}<button type="button" onClick={() => { navigator.clipboard?.writeText(promo).catch(() => {}); track("promo", "copied", undefined, promo.slice(0, 20)); }} title={lang === "nl" ? "Kopieer code" : "Copy code"} style={{ font: "inherit", fontWeight: 700, background: "none", border: "1px dashed currentColor", borderRadius: 8, padding: "0 6px", cursor: "pointer", color: "inherit" }}>{promo} ⧉</button></span><span>-10%</span></div>}
         {(invite || ref) && <div className="r promo-row"><span>{lang === "nl" ? "Vriendinnenkorting" : "Friends discount"}</span><span>{invite ? `-${invite.pct}%` : (lang === "nl" ? "10% of 15%" : "10% or 15%")}</span></div>}
         <small>{t.pr_note}</small>
         <p className="pay-hint">{lang === "nl" ? <>💳 Het makkelijkst betaal je met <b>iDEAL | Wero</b>, direct via je eigen bank.</> : <>💳 Pay with <b>iDEAL | Wero</b> if you have a Dutch bank account, or with your card or Apple Pay.</>}</p>

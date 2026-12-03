@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { insert } from "@/lib/supa";
 
 /** Receives batched, cookie-free page events from components/Tracker.tsx and stores them in site_events. */
-const TYPES = new Set(["view", "scroll", "section", "click", "time", "form", "exp"]);
+const TYPES = new Set(["view", "scroll", "section", "click", "time", "form", "exp", "promo"]);
 const s = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : null);
 
 export async function POST(req: Request) {

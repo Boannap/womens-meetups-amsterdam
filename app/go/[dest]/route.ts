@@ -1,0 +1,28 @@
+import { NextResponse } from "next/server";
+import { insert } from "@/lib/supa";
+import { COMMUNITY } from "@/lib/site";
+
+/** Tracked mail links: /go/<dest>?m=<mail>&c=<code>. Logs one site_events row (type "mail"), then redirects. */
+const DEST: Record<string, (base: string, c: string | null) => string> = {
+  community: () => COMMUNITY,
+  instagram: () => "https://www.instagram.com/womensmeetupsinamsterdam",
+  founder: () => "https://www.instagram.com/boannap",
+  book: (b, c) => `${b}/${c ? `?code=${encodeURIComponent(c)}` : ""}#join`,
+  home: (b) => b,
+};
+
+export async function GET(req: Request, { params }: { params: Promise<{ dest: string }> }) {
+  const { dest } = await params;
+  const u = new URL(req.url);
+  const nl = (req.headers.get("host") || "").endsWith(".nl");
+  const base = nl ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+  const c = (u.searchParams.get("c") || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 30) || null;
+  const m = (u.searchParams.get("m") || "mail").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
+  const to = (DEST[dest] ?? DEST.home)(base, c);
+  const ua = req.headers.get("user-agent") || "";
+  if (!/bot|crawl|spider|preview|scan|proofpoint|mimecast|barracuda|googleimageproxy/i.test(ua)) {
+    await insert("site_events", [{ type: "mail", label: `${m}:${DEST[dest] ? dest : "home"}`, variant: c, path: `/go/${dest}`, lang: nl ? "nl" : "en",
+      device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: "mail", utm: `mail_${m}` }]).catch(() => null);
+  }
+  return NextResponse.redirect(to, 302);
+}

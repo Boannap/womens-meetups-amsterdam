@@ -55,8 +55,8 @@ const ig = (lang: Lang) => `<table width="100%" cellpadding="0" cellspacing="0" 
 <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:12px 18px;border-radius:999px;white-space:nowrap">@womensmeetupsinamsterdam</a>
 </td></tr></table>`;
 
-function layout(lang: Lang, preheader: string, body: string, withIg = true) {
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
+function layout(lang: Lang, preheader: string, body: string, withIg = true, m = "mail", c?: string) {
+  return trackLinks(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;background:${C.cream}">
 <div style="display:none;max-height:0;overflow:hidden">${preheader}</div>
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.cream}"><tr><td align="center" style="padding:28px 14px">
@@ -69,7 +69,7 @@ ${signature(lang)}
 ${withIg ? ig(lang) : ""}
 </td></tr>
 <tr><td align="center" style="${sans};font-size:12px;color:${C.soft};padding:18px 10px">${lang === "nl" ? "Je krijgt deze mail omdat je je hebt aangemeld bij Women's Meetups in Amsterdam." : "You're getting this e-mail because you signed up with Women's Meetups in Amsterdam."}</td></tr>
-</table></td></tr></table></body></html>`;
+</table></td></tr></table></body></html>`, lang, m, c);
 }
 
 const h1 = (t: string) => `<h1 style="${font};font-size:30px;line-height:1.1;color:${C.wine};margin:0 0 16px">${t}</h1>`;
@@ -253,11 +253,24 @@ export function mailReview(lang: Lang, d: MailData) {
   return { subject: nl ? "Hoe was het? (20 seconden) 🤍" : "How was it? (20 seconds) 🤍", html: layout(lang, nl ? "Tik je antwoord aan, meer hoeft niet." : "Just tap your answer, that's all.", body) };
 }
 
+// Click tracking: links to our own /go/<dest> (logs the click, then redirects). Own domain keeps spam filters happy.
+const GO: [RegExp, string][] = [
+  [/https:\/\/www\.instagram\.com\/womensmeetupsinamsterdam/g, "instagram"],
+  [/https:\/\/www\.instagram\.com\/boannap/g, "founder"],
+];
+export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
+  const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+  const q = `?m=${encodeURIComponent(m)}${c ? `&c=${encodeURIComponent(c)}` : ""}`;
+  for (const [re, d] of GO) html = html.replace(re, `${base}/go/${d}${q}`);
+  return html;
+}
+
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
 export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; base: string }) {
   const nl = lang === "nl";
   const first = firstName(d.name);
-  const book = `${d.base}/?code=${encodeURIComponent(d.code)}#join`;
+  const tq = `?m=gift&c=${encodeURIComponent(d.code)}`;
+  const book = `${d.base}/go/book${tq}`;
   const body = (nl ? [
     h1(`Een klein cadeautje voor jou, ${first} 💕`),
     p("Wat fijn dat je je hebt aangemeld voor onze allereerste tafel op 20 december! De reacties waren overweldigend: de launch zit helemaal vol, dus we sluiten de wachtlijst."),
@@ -268,7 +281,7 @@ export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; ba
     `<div style="height:1px;background:#ead9cc;margin:22px 0 18px"></div>`,
     `<div style="${font};font-size:28px;font-weight:700;color:${C.wine};line-height:1.15;margin:0 0 10px">Nieuw: onze Facebook-groep! 🎉</div>`,
     p("We hebben nu onze eigen community! Een besloten Facebook-groep, alleen voor vrouwen in Amsterdam. Leer elkaar kennen voor en na de tafels, spreek samen een koffie af en hoor als eerste over nieuwe data."),
-    `<p style="margin:6px 0 10px">${btn(d.base + "/community", "Word lid van de community")}</p>`,
+    `<p style="margin:6px 0 10px">${btn(`${d.base}/go/community${tq}`, "Word lid van de community")}</p>`,
     p("Hopelijk tot snel aan een van onze tafels ☕"),
   ] : [
     h1(`A little gift for you, ${first} 💕`),
@@ -280,8 +293,8 @@ export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; ba
     `<div style="height:1px;background:#ead9cc;margin:22px 0 18px"></div>`,
     `<div style="${font};font-size:28px;font-weight:700;color:${C.wine};line-height:1.15;margin:0 0 10px">New: our Facebook group! 🎉</div>`,
     p("We now have our own community! A private Facebook group just for women in Amsterdam. Meet each other before and after the tables, plan a coffee together and be the first to hear about new dates."),
-    `<p style="margin:6px 0 10px">${btn(d.base + "/community", "Join the community")}</p>`,
+    `<p style="margin:6px 0 10px">${btn(`${d.base}/go/community${tq}`, "Join the community")}</p>`,
     p("Hope to see you soon at one of our tables ☕"),
   ]).join("\n");
-  return layout(lang, nl ? "Een klein cadeautje: 10% korting op je plek aan tafel" : "A little gift: 10% off your seat at the table", body);
+  return layout(lang, nl ? "Een klein cadeautje: 10% korting op je plek aan tafel" : "A little gift: 10% off your seat at the table", body, true, "gift", d.code);
 }
