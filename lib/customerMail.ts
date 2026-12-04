@@ -175,10 +175,10 @@ export async function sendLeadNudges() {
   return sent;
 }
 
-/** 0 rustig, 1 loopt hard (12+), 2 bijna vol (18+ of 24). Same honest rule as the website. */
+/** 0 rustig, 1 loopt hard (6+), 2 bijna vol (18+ of 24). Same honest rule as the website. */
 async function heat(): Promise<Record<string, number>> {
   const d = await rpc<{ seats: Record<string, number> }>("public_seats", {}).catch(() => null);
   const out: Record<string, number> = {};
-  for (const e of events as { id: string; tables?: unknown[] }[]) { const cap = (e.tables?.length ?? 4) * 6, n = d?.seats?.[e.id] ?? 0; out[e.id] = n >= cap - 6 ? 2 : n >= cap / 2 ? 1 : 0; }
+  for (const e of events as { id: string; tables?: unknown[] }[]) { const cap = (e.tables?.length ?? 4) * 6, n = d?.seats?.[e.id] ?? 0; out[e.id] = n >= cap - 6 ? 2 : n >= 6 ? 1 : 0; }
   return out;
 }

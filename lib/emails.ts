@@ -309,14 +309,14 @@ export function mailPayNudge(lang: Lang, d: { name: string; event_id: string; li
     h1(`${first}, nog één stap naar nieuwe vriendinnen 💕`),
     p(`Je hebt je match al ingevuld, wat leuk! Alleen je betaling voor <b>${day}</b> is nog niet rond. Geen zorgen, je gegevens hebben we bewaard.`),
     p("Er staat een stoel voor je klaar. Dit is de laatste stap naar vijf nieuwe vriendinnen ☕"),
-    ...(d.hot ? [p(`<b style="color:${C.wine}">${d.hot >= 2 ? "Bijna een volle tafel: nog maar een paar plekken. Binnenkort een wachtlijst, wees er nu nog snel bij!" : "De vriendinnenplekjes gaan hard, wees er snel bij!"}</b>`)] : []),
+    ...([p(`<b style="color:${C.wine}">${(d.hot ?? 0) >= 2 ? "Bijna een volle tafel: nog maar een paar plekken. Binnenkort een wachtlijst, wees er nu nog snel bij!" : (d.hot ?? 0) >= 1 ? "De vriendinnenplekjes gaan hard, wees er snel bij!" : "Zorg dat je nog een plekje hebt, wees er op tijd bij!"}</b>`)]),
     `<p style="margin:6px 0 10px">${btn(d.link, "Neem plaats aan tafel!")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Twijfel je nog of heb je een vraag? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
   ] : [
     h1(`${first}, one last step to new friends 💕`),
     p(`You already did your match, how fun! Only your payment for <b>${day}</b> isn't done yet. No worries, we saved your details.`),
     p("There's a chair waiting for you. This is the last step to five new friends ☕"),
-    ...(d.hot ? [p(`<b style="color:${C.wine}">${d.hot >= 2 ? "Almost a full table: just a few seats left. Soon a waitlist, be quick!" : "The seats are going fast, be quick!"}</b>`)] : []),
+    ...([p(`<b style="color:${C.wine}">${(d.hot ?? 0) >= 2 ? "Almost a full table: just a few seats left. Soon a waitlist, be quick!" : (d.hot ?? 0) >= 1 ? "The seats are going fast, be quick!" : "Make sure you grab your seat in time!"}</b>`)]),
     `<p style="margin:6px 0 10px">${btn(d.link, "Take your seat at the table!")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Still doubting or have a question? Just reply to this e-mail, I read everything myself.</span>`),
   ]).join("\n");
@@ -331,14 +331,14 @@ export function mailQuizNudge(lang: Lang, d: { name: string; link: string; hot?:
     h1(`${first}, je bent begonnen aan je match, geweldig! 💕`),
     p("Je was al lekker op weg met je aanmelding. Nog een paar vragen en we kunnen je matchen aan een tafel met vijf meiden die bij je passen."),
     p("Er staat een stoel voor je klaar. Dit is de laatste stap naar nieuwe vriendinnen ☕"),
-    ...(d.hot ? [p(`<b style="color:${C.wine}">${d.hot >= 2 ? "Bijna een volle tafel: nog maar een paar plekken. Binnenkort een wachtlijst, wees er nu nog snel bij!" : "De vriendinnenplekjes gaan hard, wees er snel bij!"}</b>`)] : []),
+    ...([p(`<b style="color:${C.wine}">${(d.hot ?? 0) >= 2 ? "Bijna een volle tafel: nog maar een paar plekken. Binnenkort een wachtlijst, wees er nu nog snel bij!" : (d.hot ?? 0) >= 1 ? "De vriendinnenplekjes gaan hard, wees er snel bij!" : "Zorg dat je nog een plekje hebt, wees er op tijd bij!"}</b>`)]),
     `<p style="margin:6px 0 10px">${btn(d.link, "Maak je match af")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Twijfel je nog of heb je een vraag? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
   ] : [
     h1(`${first}, you started your match, amazing! 💕`),
     p("You were well on your way with your sign-up. Just a few more questions and we can match you to a table with five women who fit you."),
     p("There's a chair waiting for you. This is the last step to new friends ☕"),
-    ...(d.hot ? [p(`<b style="color:${C.wine}">${d.hot >= 2 ? "Almost a full table: just a few seats left. Soon a waitlist, be quick!" : "The seats are going fast, be quick!"}</b>`)] : []),
+    ...([p(`<b style="color:${C.wine}">${(d.hot ?? 0) >= 2 ? "Almost a full table: just a few seats left. Soon a waitlist, be quick!" : (d.hot ?? 0) >= 1 ? "The seats are going fast, be quick!" : "Make sure you grab your seat in time!"}</b>`)]),
     `<p style="margin:6px 0 10px">${btn(d.link, "Finish your match")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Still doubting or have a question? Just reply to this e-mail, I read everything myself.</span>`),
   ]).join("\n");
