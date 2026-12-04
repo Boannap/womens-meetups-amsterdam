@@ -142,7 +142,7 @@ export async function sendPayNudges() {
     const lang: Lang = s.site_lang === "nl" ? "nl" : "en";
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, subject: lang === "nl" ? "Oeps, je betaling is niet doorgekomen ☕" : "Oops, your payment didn't come through ☕",
+      body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
         html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang) }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }

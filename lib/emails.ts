@@ -306,17 +306,17 @@ export function mailPayNudge(lang: Lang, d: { name: string; event_id: string; li
   const dt = new Date(d.event_id + "T12:00:00+01:00");
   const day = new Intl.DateTimeFormat(nl ? "nl-NL" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Amsterdam" }).format(dt);
   const body = (nl ? [
-    h1(`Oeps, ${first}! Je betaling is niet doorgekomen`),
-    p(`Je was er bijna: je hebt de match al ingevuld, maar je betaling voor <b>${day}</b> is niet afgerond. Geen zorgen, je gegevens hebben we nog.`),
-    p("We kijken er echt naar uit om je aan tafel te zien. Je bent nog maar <b>1 klik verwijderd</b> van vijf nieuwe vriendinnen ☕"),
-    `<p style="margin:6px 0 10px">${btn(d.link, "Rond mijn plek af")}</p>`,
+    h1(`${first}, nog één stap naar nieuwe vriendinnen 💕`),
+    p(`Je hebt je match al ingevuld, wat leuk! Alleen je betaling voor <b>${day}</b> is nog niet rond. Geen zorgen, je gegevens hebben we bewaard.`),
+    p("Er staat een stoel voor je klaar. Dit is de laatste stap naar vijf nieuwe vriendinnen ☕"),
+    `<p style="margin:6px 0 10px">${btn(d.link, "Neem plaats aan tafel!")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Twijfel je nog of heb je een vraag? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
   ] : [
-    h1(`Oops, ${first}! Your payment didn't come through`),
-    p(`You were almost there: you already did the match, but your payment for <b>${day}</b> wasn't completed. No worries, we still have your details.`),
-    p("We're really looking forward to seeing you at the table. You're just <b>1 click away</b> from five new friends ☕"),
-    `<p style="margin:6px 0 10px">${btn(d.link, "Finish my booking")}</p>`,
+    h1(`${first}, one last step to new friends 💕`),
+    p(`You already did your match, how fun! Only your payment for <b>${day}</b> isn't done yet. No worries, we saved your details.`),
+    p("There's a chair waiting for you. This is the last step to five new friends ☕"),
+    `<p style="margin:6px 0 10px">${btn(d.link, "Take your seat at the table!")}</p>`,
     p(`<span style="font-size:14px;color:${C.soft}">Still doubting or have a question? Just reply to this e-mail, I read everything myself.</span>`),
   ]).join("\n");
-  return layout(lang, nl ? "Je bent 1 klik verwijderd van je plek aan tafel" : "You're 1 click away from your seat at the table", body, true, "paynudge");
+  return layout(lang, nl ? "Er staat een stoel voor je klaar aan tafel" : "There's a chair waiting for you at the table", body, true, "paynudge");
 }
