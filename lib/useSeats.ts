@@ -16,6 +16,7 @@ export function useSeats(): SeatData {
   return data;
 }
 export const openTables = (e: MeetupEvent, d: SeatData) => Math.max(1, Math.min(e.tables.length, d.open[e.id] ?? 1));
-export const capacity = (e: MeetupEvent, d: SeatData) => (e.soldOut ? e.tables.length : openTables(e, d)) * 6;
+// Boanna takes signups up to the max (all tables x 6) and divides them over tables herself.
+export const capacity = (e: MeetupEvent, _d: SeatData) => e.tables.length * 6;
 export const takenTotal = (e: MeetupEvent, d: SeatData) => Math.max(e.tables.reduce((n, tb) => n + tb.taken, 0), d.seats[e.id] ?? 0);
 export const isEventFull = (e: MeetupEvent, d: SeatData) => !!e.soldOut || takenTotal(e, d) >= capacity(e, d);
