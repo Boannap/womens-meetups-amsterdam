@@ -104,6 +104,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "could not save" }, { status: 502 });
   }
   if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id });
+  await rpc("lead_done", { p_email: row.email }).catch(() => null);
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : "free", row.event_id, row);
     if (row.waitlist) await sendDue("waitlist", row.event_id).catch((e) => console.error("[waitlist mail]", e));

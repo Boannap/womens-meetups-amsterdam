@@ -180,6 +180,13 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     }
     if (page === 2 && !type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); return; }
     track("form", `page:${page + 2}`);
+    // Save how far she got (from page 1 on, once her e-mail is filled in), so we can send one friendly "finish your match" reminder.
+    try {
+      const fd = new FormData(formRef.current!);
+      const em = String(fd.get("email") || "");
+      if (em.includes("@") && localStorage.getItem("wma-owner") !== "1")
+        fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, name: fd.get("name") || "", event_id: eventId || "", lang, page: page + 1 }) }).catch(() => {});
+    } catch {}
     setPage((n) => Math.min(PAGES - 1, n + 1));
     toTop();
   }
@@ -229,7 +236,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         </fieldset>
       )}
       <div className="field"><label className="l" htmlFor="fn">{t.j_name}</label><input id="fn" name="name" type="text" autoComplete="given-name" required /></div>
-      <div className="field"><label className="l" htmlFor="fe">{t.j_email}</label><input id="fe" name="email" type="email" autoComplete="email" required /></div>
+      <div className="field"><label className="l" htmlFor="fe">{t.j_email}</label><input id="fe" name="email" type="email" autoComplete="email" required /><small style={{ display: "block", marginTop: 4, fontSize: 12, opacity: 0.7 }}>{lang === "nl" ? "Maak je je aanmelding niet af? Dan sturen we je één keer een herinnering." : "Don't finish your sign-up? We'll send you one reminder."}</small></div>
       {nav()}
       </div>
       <div className="fstep" data-page="1" hidden={page !== 1}>

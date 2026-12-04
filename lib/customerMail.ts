@@ -5,7 +5,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -123,11 +123,16 @@ ${sec("Aangemeld maar niet betaald", "Begonnen met boeken maar rondden de betali
 ${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doet veel.", d.waitlist.map((p) => `${who(p)} · ${esc(p.event)}`))}
 ${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${esc(p.event)} · ${p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
 <p style="margin-top:24px;color:#999;font-size:12px">Automatisch elke maandagochtend. Telefoonnummers openen WhatsApp.</p></div>`;
+  const ld = await rpc<{ started: number; finished: number; nudged: number; came_back: number; open: { name: string; email: string; page: number; event: string; nudged: boolean }[] } | null>("lead_digest", { p_token: token() }).catch(() => null);
+  const PAGES = ["Jouw meetup", "Over jou", "Quiz", "Contact", "Afronden"];
+  const leadHtml = ld ? `<h3 style="margin:22px 0 4px;color:#5A0F14">Aanmeldformulier deze week</h3><p style="margin:0 0 8px">${ld.started} begonnen · ${ld.finished} afgemaakt · ${ld.nudged} herinnering gekregen · <b>${ld.came_back} kwamen daarna toch terug</b></p>`
+    + sec("Begonnen maar niet afgemaakt", "Lieten hun e-mail achter maar stopten halverwege. Ze krijgen automatisch 1 herinnering.", ld.open.map((l) => `${who({ name: l.name || "(geen naam)", email: l.email })} · gestopt bij ${PAGES[Math.min(l.page, 4)] ?? "?"}${l.event ? ` · ${esc(l.event)}` : ""}${l.nudged ? " · herinnering gestuurd" : ""}`)) : "";
+  const html2 = html.replace("<p style=\"margin-top:24px", leadHtml + "<p style=\"margin-top:24px");
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekoverzicht: wie je niet wilt verliezen ☕", html }),
+    body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekoverzicht: wie je niet wilt verliezen ☕", html: html2 }),
   }).catch(() => null);
   return r?.ok ? 1 : 0;
 }
@@ -146,6 +151,24 @@ export async function sendPayNudges() {
         html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang) }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+  }
+  return sent;
+}
+
+/** Automatic, once: left her e-mail in the form but didn't finish (1 hour after her last step, daytime only). */
+export async function sendLeadNudges() {
+  const list = (await rpc<{ id: string; email: string; name: string; lang: string }[]>("lead_nudge_due", { p_token: token() })) ?? [];
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  let sent = 0;
+  for (const l of list) {
+    const lang: Lang = l.lang === "nl" ? "nl" : "en";
+    const link = `${lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com"}/go/book?m=quiznudge`;
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link }) }),
+    }).catch(() => null);
+    if (r?.ok) { await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
 }

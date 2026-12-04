@@ -320,3 +320,23 @@ export function mailPayNudge(lang: Lang, d: { name: string; event_id: string; li
   ]).join("\n");
   return layout(lang, nl ? "Er staat een stoel voor je klaar aan tafel" : "There's a chair waiting for you at the table", body, true, "paynudge");
 }
+
+// Automatic, once: started the sign-up (left her e-mail) but didn't finish.
+export function mailQuizNudge(lang: Lang, d: { name: string; link: string }) {
+  const nl = lang === "nl";
+  const first = firstName(d.name) || (nl ? "Hoi" : "Hi");
+  const body = (nl ? [
+    h1(`${first}, je bent begonnen aan je match, geweldig! 💕`),
+    p("Je was al lekker op weg met je aanmelding. Nog een paar vragen en we kunnen je matchen aan een tafel met vijf meiden die bij je passen."),
+    p("Er staat een stoel voor je klaar. Dit is de laatste stap naar nieuwe vriendinnen ☕"),
+    `<p style="margin:6px 0 10px">${btn(d.link, "Maak je match af")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Twijfel je nog of heb je een vraag? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
+  ] : [
+    h1(`${first}, you started your match, amazing! 💕`),
+    p("You were well on your way with your sign-up. Just a few more questions and we can match you to a table with five women who fit you."),
+    p("There's a chair waiting for you. This is the last step to new friends ☕"),
+    `<p style="margin:6px 0 10px">${btn(d.link, "Finish your match")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Still doubting or have a question? Just reply to this e-mail, I read everything myself.</span>`),
+  ]).join("\n");
+  return layout(lang, nl ? "Nog een paar vragen en je zit aan tafel" : "A few more questions and you're at the table", body, true, "quiznudge");
+}
