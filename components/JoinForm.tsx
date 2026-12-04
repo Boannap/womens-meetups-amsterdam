@@ -234,7 +234,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       </div>
       <div className="fstep" data-page="1" hidden={page !== 1}>
       <div className="field"><label className="l" htmlFor="fa">{t.j_age}</label><input id="fa" name="age" type="number" inputMode="numeric" min={18} max={99} placeholder={t.j_age_ph} required /></div>
-      <fieldset className="field full"><legend>{t.j_lang}</legend>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
+      <fieldset className="field full"><legend>{t.j_lang}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Niet welke taal je spreekt, maar aan wat voor tafel je graag zit." : "Not which language you speak, but which table you'd like to sit at."}</p>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
       <div className="field full">
         <label className="l" htmlFor="ff">{t.j_field}</label>
         <select id="ff" name="field" required defaultValue="" onChange={(e) => setFieldOther(e.currentTarget.value === t.j_fields[t.j_fields.length - 1])}>

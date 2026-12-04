@@ -110,7 +110,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
     ["WhatsApp", p.contact_pref === "whatsapp_email" ? (p.phone ?? "") : ""],
     ["Instagram", p.instagram ? `@${p.instagram.replace(/^@/, "")}` : ""],
     ["Type", typeTxt],
-    ["Taal", p.language ?? ""],
+    ["Zit graag aan een", (() => { const l = (p.language ?? "").toLowerCase(); return !l ? "" : /dutch|nederland/.test(l) ? "Nederlandstalige tafel" : /^english|^engels/.test(l) ? "Engelstalige tafel" : "maakt niet uit welke tafel"; })()],
     ["Werk", p.field ?? ""],
     ["Hoopt op", (p.hoping ?? []).join(", ")],
     ["Hobby's", p.hobbies ?? ""],
