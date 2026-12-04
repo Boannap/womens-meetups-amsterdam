@@ -13,8 +13,8 @@ export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const nlPath = pathname === "/nl" || pathname.startsWith("/nl/");
 
-  // Short links for bios and stories, so every visit from there is counted under the right source: /ig, /li, /wa.
-  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share" };
+  // Short links for bios, posts and stories, so every visit is counted under the right source: /ig, /ig-story, /ig-dm, /li, /li-post, /fb, /fb-post, /fbg, /wa.
+  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share", "/fb": "utm_source=facebook&utm_campaign=page", "/fbg": "utm_source=facebook&utm_campaign=group", "/ig-story": "utm_source=instagram&utm_campaign=story", "/ig-dm": "utm_source=instagram&utm_campaign=dm", "/li-post": "utm_source=linkedin&utm_campaign=post", "/fb-post": "utm_source=facebook&utm_campaign=post" };
   if (SHORT[pathname.replace(/\/$/, "")]) {
     const url = req.nextUrl.clone();
     url.pathname = "/"; url.search = `?${SHORT[pathname.replace(/\/$/, "")]}`;
