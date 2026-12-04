@@ -83,5 +83,5 @@ export async function gsc(days: number, sites = SITES, strip: RegExp = /^https?:
 }
 
 /* Boanna's portfolio (boanna-portfolio.com): zelfde sleutel, eigen domein in Search Console. */
-const PORTFOLIO_SITES: { site: string; lang: "nl" | "en" }[] = [{ site: "sc-domain:boanna-portfolio.com", lang: "nl" }];
+const PORTFOLIO_SITES: { site: string; lang: "nl" | "en" }[] = [{ site: "https://boanna-portfolio.com/", lang: "nl" }];
 export const gscPortfolio = (days: number) => gsc(days, PORTFOLIO_SITES, /^https?:\/\/(www\.)?boanna-portfolio\.com/);
