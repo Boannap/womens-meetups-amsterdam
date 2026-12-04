@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSeats, isEventFull, capacity, takenTotal } from "@/lib/useSeats";
+import { useSeats, isEventFull, urgency, capacity, takenTotal } from "@/lib/useSeats";
 import type { Dict, Lang, MeetupEvent } from "@/lib/site";
 
 export default function Events({ lang, t, events }: { lang: Lang; t: Dict; events: MeetupEvent[] }) {
@@ -48,7 +48,7 @@ export default function Events({ lang, t, events }: { lang: Lang; t: Dict; event
               </div>
               <div className="ev-r">
                 {left > 0 && countdown(e.date)}
-                {left > 0 ? <span className="left">{lang === "nl" ? "Plekken beschikbaar" : "Seats available"}</span> : <span className="left soldout">{t.ev_soldout}</span>}
+                {left > 0 ? <span className="left">{urgency(e, seats, lang === "nl") || (lang === "nl" ? "Plekken beschikbaar" : "Seats available")}</span> : <span className="left soldout">{t.ev_soldout}</span>}
                 <span className="price">{t.ev_price}</span>
                 {e.waitlistClosed ? <span className="btn btn-wine" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>{lang === "nl" ? "Wachtlijst gesloten" : "Waitlist closed"}</span> : <a className="btn btn-wine" href="#join" onClick={() => window.dispatchEvent(new CustomEvent("wma:pick-event", { detail: e.id }))}>{left > 0 ? t.ev_reserve : t.ev_full}</a>}
               </div>

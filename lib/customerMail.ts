@@ -140,6 +140,7 @@ ${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d
 /** Automatic, once per sign-up: reached payment but didn't pay (2h to 14 days ago, date still ahead). */
 export async function sendPayNudges() {
   const list = (await rpc<{ id: string; name: string; email: string; site_lang: string; event_id: string }[]>("pay_nudge_due", { p_token: token() })) ?? [];
+  const hot = list.length ? await heat() : {};
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
   let sent = 0;
@@ -148,7 +149,7 @@ export async function sendPayNudges() {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
-        html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang) }) }),
+        html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang), hot: hot[s.event_id] ?? 0 }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
@@ -157,7 +158,8 @@ export async function sendPayNudges() {
 
 /** Automatic, once: left her e-mail in the form but didn't finish (1 hour after her last step, daytime only). */
 export async function sendLeadNudges() {
-  const list = (await rpc<{ id: string; email: string; name: string; lang: string }[]>("lead_nudge_due", { p_token: token() })) ?? [];
+  const list = (await rpc<{ id: string; email: string; name: string; lang: string; event_id?: string }[]>("lead_nudge_due", { p_token: token() })) ?? [];
+  const hot = list.length ? await heat() : {};
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
   let sent = 0;
@@ -166,9 +168,17 @@ export async function sendLeadNudges() {
     const link = `${lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com"}/go/book?m=quiznudge`;
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link }) }),
+      body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
+}
+
+/** 0 rustig, 1 loopt hard (12+), 2 bijna vol (18+ of 24). Same honest rule as the website. */
+async function heat(): Promise<Record<string, number>> {
+  const d = await rpc<{ seats: Record<string, number> }>("public_seats", {}).catch(() => null);
+  const out: Record<string, number> = {};
+  for (const e of events as { id: string; tables?: unknown[] }[]) { const cap = (e.tables?.length ?? 4) * 6, n = d?.seats?.[e.id] ?? 0; out[e.id] = n >= cap - 6 ? 2 : n >= cap / 2 ? 1 : 0; }
+  return out;
 }

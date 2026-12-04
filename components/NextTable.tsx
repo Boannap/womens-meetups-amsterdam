@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSeats, isEventFull } from "@/lib/useSeats";
+import { useSeats, isEventFull, urgency } from "@/lib/useSeats";
 import type { Lang, MeetupEvent } from "@/lib/site";
 
 /** Hero chip: the next date that still has seats, with a link down to the tables. */
@@ -18,7 +18,7 @@ export default function NextTable({ lang, events }: { lang: Lang; events: Meetup
   return (
     <a href="#meetups" className="next-chip" data-track="hero_next_table">
       <span className="dot" aria-hidden="true" />
-      <span>{nl ? <>Eerstvolgende tafel: <b>{d}</b> · nog plekken<span className="nt-days"> · over {days} dagen</span></> : <>Next table: <b>{d}</b> · seats left<span className="nt-days"> · in {days} days</span></>}</span>
+      <span>{nl ? <>Eerstvolgende tafel: <b>{d}</b> · {urgency(next, seats, true) || "nog plekken"}<span className="nt-days"> · over {days} dagen</span></> : <>Next table: <b>{d}</b> · {urgency(next, seats, false) || "seats left"}<span className="nt-days"> · in {days} days</span></>}</span>
       <span aria-hidden="true">→</span>
     </a>
   );
