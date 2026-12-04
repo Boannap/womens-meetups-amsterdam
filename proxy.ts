@@ -21,6 +21,9 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 307);
   }
 
+  // Boanna's own link page (paa.ge), counted per source: /me/fb, /me/ig, /me/li, /me/tt, /me/yt ...
+  const me = pathname.match(/^\/(?:nl\/)?me(?:\/([a-z0-9-]{1,20}))?\/?$/i);
+  if (me) { const url = req.nextUrl.clone(); url.pathname = "/go/paage"; url.search = `?m=${(me[1] || "direct").toLowerCase()}`; return NextResponse.rewrite(url); }
   // Community (Facebook-groep): womensmeetupsinamsterdam.nl/community
   if (/^\/(nl\/)?community\/?$/.test(pathname)) return NextResponse.redirect("https://www.facebook.com/groups/womensmeetupsamsterdam", 307);
 

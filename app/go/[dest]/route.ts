@@ -9,6 +9,7 @@ const DEST: Record<string, (base: string, c: string | null) => string> = {
   founder: () => "https://www.instagram.com/boannap",
   book: (b, c) => `${b}/${c ? `?code=${encodeURIComponent(c)}` : ""}#join`,
   home: (b) => b,
+  paage: () => "https://paa.ge/boanna/en",
 };
 
 export async function GET(req: Request, { params }: { params: Promise<{ dest: string }> }) {
@@ -21,7 +22,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ dest: st
   const to = (DEST[dest] ?? DEST.home)(base, c);
   const ua = req.headers.get("user-agent") || "";
   if (!/bot|crawl|spider|preview|scan|proofpoint|mimecast|barracuda|googleimageproxy/i.test(ua)) {
-    await insert("site_events", [{ type: "mail", label: `${m}:${DEST[dest] ? dest : "home"}`, variant: c, path: `/go/${dest}`, lang: nl ? "nl" : "en",
+    if (dest === "paage") await insert("site_events", [{ type: "click", label: `paage:${m}`, path: "/me", lang: nl ? "nl" : "en", device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: m, utm: `paage_${m}` }]).catch(() => null);
+    else await insert("site_events", [{ type: "mail", label: `${m}:${DEST[dest] ? dest : "home"}`, variant: c, path: `/go/${dest}`, lang: nl ? "nl" : "en",
       device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: "mail", utm: `mail_${m}` }]).catch(() => null);
   }
   return NextResponse.redirect(to, 302);
