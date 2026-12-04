@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supa";
-import { runMailSchedule, sendPromoGifts } from "@/lib/customerMail";
+import { runMailSchedule, sendPromoGifts, sendWeeklyDigest } from "@/lib/customerMail";
 import { notifySignup } from "@/lib/notify";
 
 /** Daily cron: deletes data past the retention terms, then sends the participant mails that are due (each only once). Safe to call. */
@@ -11,5 +11,6 @@ export async function GET() {
   for (const a of Array.isArray(again) ? again : []) await notifySignup("paid", a.event_id, a.person, undefined, a.seat).catch((e) => console.error("[notify again]", e));
   const mails = await runMailSchedule().catch((e) => { console.error("[mails]", e); return { error: 1 }; });
   const gifts = await sendPromoGifts().catch((e) => { console.error("[gifts]", e); return -1; });
-  return NextResponse.json({ cleanup: r ?? { error: "failed" }, mails, gifts }, { headers: { "Cache-Control": "no-store" } });
+  const digest = await sendWeeklyDigest().catch((e) => { console.error("[digest]", e); return -1; });
+  return NextResponse.json({ cleanup: r ?? { error: "failed" }, mails, gifts, digest }, { headers: { "Cache-Control": "no-store" } });
 }

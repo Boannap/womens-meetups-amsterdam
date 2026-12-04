@@ -332,7 +332,7 @@
         "Once a month, soon every two weeks, usually on a Sunday around 10:30. For €12.50 we take care of your seat, your match and your first coffee. Fancy brunch? You order and pay for that yourself at the café. No membership."
       ]
     ],
-    "j_phone": "Phone number (optional, for WhatsApp)",
+    "j_phone": "WhatsApp number (optional, but handy!)",
     "j_contact": "How do you want your table details?",
     "j_contact_opts": [
       "WhatsApp + email",
@@ -846,7 +846,7 @@
         "Eén keer per maand, binnenkort elke twee weken, meestal op zondag rond 10.30. Voor €12,50 regelen wij je plek, je match en je eerste koffietje. Zin in brunch? Die bestel en betaal je zelf in het café. Geen lidmaatschap."
       ]
     ],
-    "j_phone": "Telefoonnummer (optioneel, voor WhatsApp)",
+    "j_phone": "WhatsApp-nummer (optioneel, maar handig!)",
     "j_contact": "Hoe wil je de details van je tafel ontvangen?",
     "j_contact_opts": [
       "WhatsApp + mail",

@@ -300,6 +300,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       </div>
       <div className="fstep" data-page="3" hidden={page !== 3}>
       <PhoneInput lang={lang} label={t.j_phone} />
+      <p style={{ margin: "-6px 0 12px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Zo kunnen we je een appje sturen als je mail in de spam belandt of er iets verandert aan je tafel. Nooit reclame, beloofd 💕" : "So we can send you a quick message if our e-mail ends up in spam or something changes at your table. Never ads, promise 💕"}</p>
       <small className="hint" style={{ marginTop: -6, gridColumn: "1 / -1" }}>{t.j_contact_note}</small>
       <div className="field full"><label className="l" htmlFor="fw">{t.j_wish}</label><textarea id="fw" name="table_wish" rows={3} maxLength={500} placeholder={t.j_wish_ph} /></div>
       <fieldset className="field full"><legend>{t.j_found}</legend><div onChange={(e) => { const el = e.target as HTMLInputElement; if (el.name === "found_via") setFoundOther(el.value === t.j_found_opts[t.j_found_opts.length - 1]); }}>{pills("found_via", t.j_found_opts, "radio")}</div>

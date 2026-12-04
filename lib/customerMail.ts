@@ -105,3 +105,28 @@ export async function sendPromoGifts() {
   }
   return sent;
 }
+
+/** Monday digest for Boanna (to hello@ only): who to follow up. Sent once per week by the daily cron. */
+type P = { name: string; email: string; phone?: string | null; event?: string; code?: string; clicks?: number; seen?: number; copied?: number; paid?: boolean; waitlist?: boolean };
+export async function sendWeeklyDigest(force = false) {
+  const d = await rpc<{ promo: P[]; unpaid: P[]; waitlist: P[]; new: P[] } | null>("weekly_digest", { p_token: token(), p_force: force });
+  if (!d) return 0;
+  const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const wa = (p?: string | null) => (p ? `<a href="https://wa.me/${p.replace(/\D/g, "")}">${esc(p)}</a>` : "<span style='color:#999'>geen nummer</span>");
+  const who = (p: P) => `<b>${esc(p.name)}</b> · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a> · ${wa(p.phone)}`;
+  const sec = (title: string, tip: string, rows: string[]) => `<h3 style="margin:22px 0 4px;color:#5A0F14">${title} (${rows.length})</h3><p style="margin:0 0 8px;color:#777;font-size:13px">${tip}</p>${rows.length ? `<ul style="padding-left:18px;margin:0">${rows.map((r) => `<li style="margin:0 0 6px">${r}</li>`).join("")}</ul>` : "<p style='color:#999;margin:0'>Niemand 🎉</p>"}`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#3A1A1C;max-width:640px">
+<h2 style="color:#5A0F14;margin:0 0 4px">Weekoverzicht Women's Meetups ☕</h2><p style="margin:0;color:#777">Wie je deze week niet wilt verliezen.</p>
+${sec("Kortingscode nog niet gebruikt", "Kregen een kortingscode maar boekten nog niet. Klikte ze wel? Dan is een appje of mailtje extra waard.", d.promo.map((p) => `${who(p)}<br><small>Code ${esc(p.code)} · ${p.clicks ? `${p.clicks}x geklikt in mail` : "nog niet geklikt"}${p.seen ? ` · ${p.seen}x boekpagina bekeken` : ""}${p.copied ? " · code gekopieerd" : ""}</small>`))}
+${sec("Aangemeld maar niet betaald", "Begonnen met boeken maar rondden de betaling niet af.", d.unpaid.map((p) => `${who(p)} · ${esc(p.event)}`))}
+${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doet veel.", d.waitlist.map((p) => `${who(p)} · ${esc(p.event)}`))}
+${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${esc(p.event)} · ${p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
+<p style="margin-top:24px;color:#999;font-size:12px">Automatisch elke maandagochtend. Telefoonnummers openen WhatsApp.</p></div>`;
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekoverzicht: wie je niet wilt verliezen ☕", html }),
+  }).catch(() => null);
+  return r?.ok ? 1 : 0;
+}
