@@ -592,3 +592,6 @@ footer .ft-k{display:block;opacity:.8}
 .db-table-h em{font-style:normal;color:var(--tomato)}
 .db-wait{display:inline-block;margin:6px 0 4px;background:var(--blush);color:var(--wine);border-radius:999px;padding:4px 12px;font-size:.9rem}
 .db-days.busy button{opacity:.55}.db-loading{align-self:center;color:#8a6466;font-size:.92rem;margin-left:6px}
+/* Dashboard: wisselen tussen Women's Meetups en Boanna's portfolio */
+.db-site{flex-wrap:wrap;margin:8px 0 6px}.db-site button{font-size:.9rem}
+.db-days{flex-wrap:wrap}

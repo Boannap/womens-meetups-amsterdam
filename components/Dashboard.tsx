@@ -171,6 +171,9 @@ function Card({ title, hint, children, wide }: { title: string; hint?: string; c
 export default function Dashboard() {
   const [pw, setPw] = useState(""); const [days, setDays] = useState(30);
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const [site, setSiteState] = useState<"meetups" | "portfolio">("meetups");
+  const setSite = (x: "meetups" | "portfolio") => { setSiteState(x); try { sessionStorage.setItem("wma-db-site", x); } catch {} };
+  useEffect(() => { try { if (sessionStorage.getItem("wma-db-site") === "portfolio") setSiteState("portfolio"); } catch {} }, []);
 
   const reqId = useRef(0);
   const cache = useRef<Record<number, Data>>({});
@@ -240,13 +243,18 @@ export default function Dashboard() {
       <header className="db-head">
         <div>
           <h1 className="display">Dashboard</h1>
-          <p>Women&apos;s Meetups in Amsterdam · eigen statistieken, zonder cookies{sinceNl ? ` · we tellen sinds ${sinceNl}` : ""}</p>
+          <div className="db-days db-site" role="group" aria-label="Kies website">
+            <button aria-pressed={site === "meetups"} onClick={() => setSite("meetups")}>☕ Women&apos;s Meetups</button>
+            <button aria-pressed={site === "portfolio"} onClick={() => setSite("portfolio")}>🎤 Mijn portfolio</button>
+          </div>
+          <p>{site === "portfolio" ? "boanna-portfolio.com" : <>Women&apos;s Meetups in Amsterdam{sinceNl ? ` · we tellen sinds ${sinceNl}` : ""}</>} · eigen statistieken, zonder cookies</p>
         </div>
         <div className={`db-days${busy ? " busy" : ""}`}>
           {([[7, "Afgelopen week"], [30, "Afgelopen maand"], [90, "3 maanden"], [365, "Afgelopen jaar"]] as const).map(([d, l]) => <button key={d} aria-pressed={days === d} onClick={() => { setDays(d); load(pw, d); }}>{l}</button>)}
-          {busy && <span className="db-loading">⏳ even laden…</span>}
+          {busy && site === "meetups" && <span className="db-loading">⏳ even laden…</span>}
         </div>
       </header>
+      {site === "portfolio" ? <PortfolioStats pw={pw} days={days} /> : (<>
 
       {(() => {
         const tbs = ((data as unknown as { tables?: Record<string, { open: number; paid: number; pending: number; waitlist: number }> }).tables ?? {});
@@ -517,6 +525,7 @@ export default function Dashboard() {
         </ul>
       </div>
 
+      </>)}
     </main>
   );
 }
@@ -554,4 +563,151 @@ function PhotoInbox({ pw }: { pw: string }) {
       )}
     </div>
   );
+}
+
+/* ───────────── Boanna's portfolio (boanna-portfolio.com) ───────────── */
+
+const P_SECTIONS: Record<string, string> = {
+  intro: "Bovenaan (intro)", straatinterviews: "Straatinterviews", events: "Events (host/moderator)", videos: "Video's presenteren", radio: "Radio", over: "Over mij",
+  voorstel: "Voorstelvideo", ervaring: "Ervaring", linkedin: "LinkedIn-updates", contact: "Contactformulier", merken: "Merken (UGC)", werk: "Geselecteerd werk (UGC)",
+  werkwijze: "Werkwijze (UGC)", prijzen: "Prijzen (UGC)", theater: "Theater & musical", "womens-meetups": "Women's Meetups", podcast: "Podcast", vlogs: "Vlogs",
+};
+const P_ORDER = Object.keys(P_SECTIONS);
+const P_PAGES: Record<string, string> = { "/": "Presenteren (NL)", "/en": "Presenting (EN)", "/ugc": "UGC (NL)", "/en/ugc": "UGC (EN)", "/overig": "Overig (NL)", "/en/more": "More (EN)" };
+const P_DEVICES: Record<string, string> = { mobile: "Telefoon", tablet: "Tablet", desktop: "Laptop/computer" };
+const P_LANGS: Record<string, string> = { nl: "Nederlands", en: "Engels" };
+const P_TOPICS: Record<string, string> = { presenteren: "Presenteren", ugc: "UGC", samenwerken: "Samenwerken", anders: "Anders" };
+
+function countryName(c: string) {
+  if (!c || c === "?") return "Onbekend";
+  try { return new Intl.DisplayNames(["nl"], { type: "region" }).of(c.toUpperCase()) ?? c; } catch { return c; }
+}
+function pSource(r: string) {
+  const x = (r || "").toLowerCase();
+  if (x.includes("paa.ge")) return "paa.ge (jouw linkpagina)";
+  if (x.includes("boanna-portfolio")) return "Direct (link of getypt)";
+  return sourceName(r);
+}
+function clickName(l: string) {
+  const x = (l || "").toLowerCase();
+  if (x.startsWith("mailto:")) return "Mail naar jou";
+  if (x.startsWith("youtube: ")) return `YouTube: ${l.slice(9)}`;
+  if (x === "prijzen open") return "Prijzen opengeklikt";
+  if (x.includes("instagram.com")) return "Instagram";
+  if (x.includes("linkedin.com")) return "LinkedIn";
+  if (x.includes("tiktok.com")) return "TikTok";
+  if (x.includes("youtube.com") || x.includes("youtu.be")) return "YouTube-kanaal";
+  if (x.includes("facebook.com")) return "Facebook";
+  if (x.includes("paa.ge")) return "paa.ge (alle links)";
+  if (x.includes("womensmeetups")) return "Site Women's Meetups";
+  if (x.startsWith("#")) return `Menu: ${P_SECTIONS[x.slice(1)] ?? x.slice(1)}`;
+  const page = l.split("#")[0];
+  if (P_PAGES[page]) return `Naar ${P_PAGES[page]}`;
+  return l;
+}
+const secs = (n: number) => { const s = Math.round(Number(n) || 0); return s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`; };
+
+function portfolioAdvice(d: any): Tip[] {
+  const v = Number(d.visitors) || 0; const tips: Tip[] = [];
+  if (v < 20) tips.push({ level: "info", text: <>Nog maar {v} bezoekers in deze periode. Vanaf zo&apos;n 20 zie je hier wat opvalt; deel de link in je Instagram-bio en op LinkedIn om het op gang te krijgen.</> });
+  const sc = d.scroll || {}; if (v >= 20 && Number(sc["50"] || 0) / v < 0.4) tips.push({ level: "fix", text: <>Maar {pct(Number(sc["50"] || 0), v)}% scrolt halverwege. Zet je sterkste werk (bijv. Klokhuis of Hartveilige School) hoger.</> });
+  const c = d.contact || {}; if (Number(c.started) >= 3 && Number(c.sent) / Number(c.started) < 0.5) tips.push({ level: "fix", text: <>{c.started} mensen begonnen aan het contactformulier, maar {c.sent} verstuurden het. Misschien te veel velden: zeg het en ik maak het korter.</> });
+  const src = group(((d.referrers || []) as any[]).map((x) => [x.r, Number(x.n)] as [string, number]), pSource).filter(([k]) => !k.startsWith("Direct"));
+  if (src[0] && src[0][1] >= 3) tips.push({ level: "go", text: <>De meeste bezoekers via een link komen van <b>{src[0][0]}</b>. Daar loont het om je portfolio vaker te noemen.</> });
+  const reached = ((d.sections || []) as any[]).filter((s) => s.label !== "intro" && Number(s.reached) >= 3).sort((a, b) => Number(b.secs) - Number(a.secs));
+  if (reached[0]) tips.push({ level: "go", text: <>Mensen kijken het langst bij <b>{P_SECTIONS[reached[0].label] ?? reached[0].label}</b> (gem. {secs(reached[0].secs)}). Dat werkt: daar kan meer van.</> });
+  if (!((d.campaigns || []) as any[]).length) tips.push({ level: "info", text: <>Tip: zet in je Instagram-bio <code>boanna-portfolio.com/?utm_source=instagram</code> en op LinkedIn <code>?utm_source=linkedin</code>. Dan zie je precies waar je bezoekers vandaan komen.</> });
+  if (!d.google?.connected || (!d.google.totals?.impressions && !(d.google.queries || []).length)) tips.push({ level: "info", text: <>Google Search Console is voor boanna-portfolio.com nog niet gekoppeld (of heeft nog geen cijfers). Zodra dat zo is, zie je hier waarop mensen je vinden.</> });
+  if (!tips.length) tips.push({ level: "go", text: <>Alles ziet er gezond uit. Gewoon blijven delen.</> });
+  return tips.slice(0, 6);
+}
+
+function PortfolioStats({ pw, days }: { pw: string; days: number }) {
+  const [d, setD] = useState<Data | null>(null); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
+  const reqId = useRef(0); const cache = useRef<Record<number, Data>>({});
+  async function get(n: number) {
+    const r = await fetch("/api/dashboard", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, days: n, site: "portfolio" }) }).catch(() => null);
+    return r && r.ok ? ((await r.json()) as Data) : null;
+  }
+  useEffect(() => {
+    const my = ++reqId.current; // alleen de nieuwste klik mag het scherm bijwerken
+    if (cache.current[days]) setD(cache.current[days]); else setBusy(true);
+    get(days).then((j) => {
+      if (my !== reqId.current) return;
+      setBusy(false);
+      if (!j) { setErr("Kon de portfolio-cijfers niet laden. Probeer het zo nog eens."); return; }
+      setErr(""); cache.current[days] = j; setD(j);
+      for (const o of [7, 30, 90, 365]) if (o !== days && !cache.current[o]) get(o).then((x) => { if (x) cache.current[o] = x; });
+    });
+  }, [pw, days]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!d) return <p className="db-empty">{err || "⏳ even laden…"}</p>;
+  const v = Number(d.visitors) || 0;
+  const sources = group(((d.referrers || []) as any[]).map((x) => [x.r, Number(x.n)] as [string, number]), pSource);
+  const sinceStr = d.since ? new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(new Date(d.since)) : "";
+  const secRows = ((d.sections || []) as any[]).sort((a, b) => { const i = (l: string) => { const n = P_ORDER.indexOf(l); return n < 0 ? 99 : n; }; return i(a.label) - i(b.label); });
+  const sc = d.scroll || {}; const c = d.contact || {}; const g = d.google;
+  const gOk = g?.connected && (g.totals?.impressions || (g.queries || []).length);
+
+  return (<>
+    {busy && <p className="db-loading">⏳ even laden…</p>}
+    <div className="db-kpis db-kpis-color">
+      <div className="k1"><small>👀 Bezoekers</small><b>{v}</b><em>laatste {days} dagen{sinceStr ? ` · we tellen sinds ${sinceStr}` : ""}</em></div>
+      <div className="k2"><small>📄 Pagina&apos;s bekeken</small><b>{d.pageviews ?? 0}</b><em>{v ? (Number(d.pageviews) / v).toFixed(1) : 0} per bezoeker</em></div>
+      <div className="k3"><small>⏱️ Tijd op je site</small><b>{secs(d.avg_time)}</b><em>gemiddeld per bezoek</em></div>
+      <div className="k4"><small>✉️ Contactformulier</small><b>{c.sent ?? 0}</b><em>verstuurd · {c.started ?? 0} begonnen</em></div>
+    </div>
+
+    <div className="db-owner">
+      <b>🙈 Tel mijn eigen bezoeken niet mee</b>
+      <span>Open deze link één keer op elk apparaat waarmee je je portfolio bekijkt (laptop, telefoon, ook vanuit Instagram). Daarna tellen jouw bezoeken niet meer mee.</span>
+      <div><a className="db-toggle" href="https://boanna-portfolio.com/?ikben=boanna" target="_blank" rel="noopener">boanna-portfolio.com op dit apparaat</a></div>
+    </div>
+
+    <div className="db-advice">
+      <h3>Wat valt op en wat kun je aanpassen</h3>
+      <ul>{portfolioAdvice(d).map((t, i) => <li key={i} className={`tip-${t.level}`}>{t.text}</li>)}</ul>
+    </div>
+
+    <div className="db-grid">
+      <Card title="Bezoekers per dag" wide><VisitorsChart byDay={(d.by_day || []) as { d: string; v: number }[]} /></Card>
+      <Card title="Waar komen ze vandaan" hint="Via welke site of app ze op je portfolio kwamen."><Donut rows={sources} empty="Nog geen bezoekers" /></Card>
+      <Card title="Landen"><Bars data={((d.countries || []) as any[]).map((x) => [countryName(x.c), x.n])} /></Card>
+      <Card title="Steden" hint="Ongeveer, op basis van het netwerk. We slaan geen IP-adressen op."><Bars data={((d.cities || []) as any[]).map((x) => [`${x.c === "?" ? "Onbekend" : x.c}${x.land && x.land !== "NL" ? ` (${x.land})` : ""}`, x.n])} /></Card>
+      <Card title="Apparaat"><Donut rows={Object.entries(d.by_device || {}).map(([k, n]) => [P_DEVICES[k] ?? k, Number(n)] as [string, number])} empty="Nog geen data" /></Card>
+      <Card title="Taal van de site"><Donut rows={Object.entries(d.by_lang || {}).map(([k, n]) => [P_LANGS[k] ?? k, Number(n)] as [string, number])} empty="Nog geen data" /></Card>
+      <Card title="Pagina's" hint="Hoe vaak elke pagina is bekeken."><Bars data={((d.pages || []) as any[]).map((x) => [P_PAGES[x.p] ?? x.p, x.n])} /></Card>
+      <Card title="Eerste pagina" hint="Waar bezoekers binnenkomen."><Bars data={((d.landing || []) as any[]).map((x) => [P_PAGES[x.p] ?? x.p, x.n])} /></Card>
+      <Card title="Hoe ver scrollen ze" hint="Percentage van de bezoekers dat zo ver kwam op een pagina.">
+        <Bars data={["25", "50", "75", "100"].map((k) => [k === "100" ? "Helemaal tot onder" : `${k}% van de pagina`, pct(Number(sc[k] || 0), v)])} unit="%" />
+      </Card>
+      <Card title="Waar haken ze af" hint="Per onderdeel: hoeveel bezoekers het echt in beeld hadden, en hoe lang gemiddeld. Waar het percentage hard zakt, stoppen mensen met kijken." wide>
+        {secRows.length ? <div className="db-bars">{secRows.map((s) => (
+          <div className="db-bar" key={s.label}>
+            <span className="db-bl">{P_SECTIONS[s.label] ?? s.label}</span>
+            <span className="db-track"><span style={{ width: `${pct(Number(s.reached), v)}%` }} /></span>
+            <b>{pct(Number(s.reached), v)}% · {secs(s.secs)}</b>
+          </div>))}</div> : <p className="db-empty">Nog geen data</p>}
+      </Card>
+      <Card title="Waar klikken ze op"><Bars data={group(((d.clicks || []) as any[]).map((x) => [x.label, Number(x.n)] as [string, number]), clickName).slice(0, 12)} /></Card>
+      <Card title="Video's afgespeeld" hint="Aantal bezoekers dat de video startte. Instagram-video's kunnen we niet meten (die draaien bij Instagram)."><Bars data={((d.plays || []) as any[]).map((x) => [x.label, x.n])} /></Card>
+      <Card title="Contactformulier" hint="Van begonnen naar verstuurd, en over welk onderwerp.">
+        <Bars data={[["Begonnen met invullen", Number(c.started || 0)], ["Verstuurd", Number(c.sent || 0)]]} />
+        {Object.keys(c.by_topic || {}).length > 0 && <Bars data={Object.entries(c.by_topic).map(([k, n]) => [P_TOPICS[k] ?? k, n])} />}
+      </Card>
+      {((d.campaigns || []) as any[]).length > 0 && <Card title="Campagnes (utm-links)"><Bars data={((d.campaigns || []) as any[]).map((x) => [x.u, x.n])} /></Card>}
+      <Card title="Google" hint="Uit Google Search Console: hoe vaak je portfolio in Google verscheen en waarop mensen zochten." wide>
+        {gOk ? (<>
+          <p><b>{g.totals.impressions}</b> keer gezien · <b>{g.totals.clicks}</b> klikken · gemiddelde plek <b>{g.totals.position}</b></p>
+          <Bars data={(g.queries || []).slice(0, 15).map((q: any) => [`${q.q} (plek ${q.position})`, q.impressions])} />
+        </>) : <p className="db-empty">Nog niet gekoppeld. Zodra boanna-portfolio.com in Search Console staat en de dashboard-sleutel toegang heeft, verschijnen hier je zoekwoorden (Google loopt ongeveer 2 dagen achter).</p>}
+      </Card>
+      <Card title="Laatste bezoeken" hint="Anoniem: geen namen, geen IP-adressen." wide>
+        {((d.recent || []) as any[]).length ? <ul className="db-list">{((d.recent || []) as any[]).map((r, i) => (
+          <li key={i}><b>{new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(r.at))}</b>
+            <small>{[r.city, r.country && r.country !== "NL" ? countryName(r.country) : ""].filter(Boolean).join(", ") || "Plek onbekend"} · {P_DEVICES[r.device] ?? r.device} · via {pSource(r.ref)} · {r.lang === "en" ? "EN" : "NL"} · {r.pages} {Number(r.pages) === 1 ? "pagina" : "pagina's"}{r.secs ? ` · ${secs(r.secs)}` : ""}</small></li>))}</ul>
+          : <p className="db-empty">Nog geen bezoeken</p>}
+      </Card>
+    </div>
+  </>);
 }

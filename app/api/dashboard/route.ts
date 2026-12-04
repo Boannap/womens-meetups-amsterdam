@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supa";
-import { gsc } from "@/lib/gsc";
+import { gsc, gscPortfolio } from "@/lib/gsc";
 
 /** Password-protected stats. The password is checked inside the database (bcrypt), never stored in the site. */
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => ({}))) as { password?: string; days?: number; approve?: { id: string; approved: boolean }; photos?: { action: "list" | "delete"; id?: string }; tables?: { event: string; open: number } };
+  const b = (await req.json().catch(() => ({}))) as { password?: string; days?: number; approve?: { id: string; approved: boolean }; photos?: { action: "list" | "delete"; id?: string }; tables?: { event: string; open: number }; site?: string };
   if (!b.password) return NextResponse.json({ error: "wrong password" }, { status: 401 });
   if (b.photos) {
     const r = await fetch(`${process.env.SUPABASE_URL}/functions/v1/meetup-photos`, {
@@ -19,6 +19,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: !!ok });
   }
   const days = Math.min(365, Math.max(1, Number(b.days) || 30));
+  if (b.site === "portfolio") {
+    // Boanna's portfolio (boanna-portfolio.com): eigen statistieken + Google, tegelijk opgehaald. Google max 4 seconden.
+    const gQuick = Promise.race([gscPortfolio(days).catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
+    const [stats, google] = await Promise.all([rpc<Record<string, unknown>>("portfolio_stats", { p_password: b.password, p_days: days }), gQuick]);
+    if (!stats || stats.error) return NextResponse.json({ error: "wrong password" }, { status: 401 });
+    return NextResponse.json({ ...stats, google }, { headers: { "Cache-Control": "no-store" } });
+  }
   if (b.tables) await rpc("dashboard_tables", { p_password: b.password, p_event: b.tables.event, p_open: b.tables.open });
   // Everything at once instead of one after the other: much faster. Google Search Console may take at most 4 seconds.
   const gscQuick = Promise.race([gsc(days).catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);

@@ -53,7 +53,7 @@ export type GscData = {
   pages: { page: string; clicks: number; impressions: number }[];
 };
 
-export async function gsc(days: number): Promise<GscData> {
+export async function gsc(days: number, sites = SITES, strip: RegExp = /^https?:\/\/(www\.)?womensmeetupsinamsterdam/): Promise<GscData> {
   const empty: GscData = { connected: false, totals: { clicks: 0, impressions: 0, position: 0 }, by_lang: {}, queries: [], pages: [] };
   const t = await token();
   if (!t) return empty;
@@ -62,7 +62,7 @@ export async function gsc(days: number): Promise<GscData> {
   const out: GscData = { ...empty, connected: true, by_lang: {} };
   const qmap = new Map<string, { clicks: number; impressions: number; posw: number; langs: Set<string> }>();
   let posw = 0;
-  await Promise.all(SITES.map(async ({ site, lang }) => {
+  await Promise.all(sites.map(async ({ site, lang }) => {
     const [tot, qs, ps] = await Promise.all([query(t, site, start, end, []), query(t, site, start, end, ["query"], 100), query(t, site, start, end, ["page"], 20)]);
     const tt = tot[0];
     if (tt) {
@@ -73,7 +73,7 @@ export async function gsc(days: number): Promise<GscData> {
       const q = r.keys?.[0] ?? ""; const m = qmap.get(q) ?? { clicks: 0, impressions: 0, posw: 0, langs: new Set<string>() };
       m.clicks += r.clicks; m.impressions += r.impressions; m.posw += r.position * r.impressions; m.langs.add(lang); qmap.set(q, m);
     }
-    for (const r of ps) out.pages.push({ page: (r.keys?.[0] ?? "").replace(/^https?:\/\/(www\.)?womensmeetupsinamsterdam/, ""), clicks: r.clicks, impressions: r.impressions });
+    for (const r of ps) out.pages.push({ page: (r.keys?.[0] ?? "").replace(strip, ""), clicks: r.clicks, impressions: r.impressions });
   }));
   out.totals.position = out.totals.impressions ? Math.round((posw / out.totals.impressions) * 10) / 10 : 0;
   out.queries = [...qmap.entries()].map(([q, m]) => ({ q, clicks: m.clicks, impressions: m.impressions, position: Math.round((m.posw / Math.max(1, m.impressions)) * 10) / 10, lang: [...m.langs].join("+") }))
@@ -81,3 +81,7 @@ export async function gsc(days: number): Promise<GscData> {
   out.pages.sort((a, b) => b.impressions - a.impressions);
   return out;
 }
+
+/* Boanna's portfolio (boanna-portfolio.com): zelfde sleutel, eigen domein in Search Console. */
+const PORTFOLIO_SITES: { site: string; lang: "nl" | "en" }[] = [{ site: "sc-domain:boanna-portfolio.com", lang: "nl" }];
+export const gscPortfolio = (days: number) => gsc(days, PORTFOLIO_SITES, /^https?:\/\/(www\.)?boanna-portfolio\.com/);
