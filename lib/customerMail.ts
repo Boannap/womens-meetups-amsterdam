@@ -5,7 +5,8 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, type MailData } from "./emails";
+import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
 const FROM = "Boanna · Women's Meetups <hello@womensmeetupsinamsterdam.com>";
@@ -129,4 +130,22 @@ ${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d
     body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekoverzicht: wie je niet wilt verliezen ☕", html }),
   }).catch(() => null);
   return r?.ok ? 1 : 0;
+}
+
+/** Automatic, once per sign-up: reached payment but didn't pay (2h to 14 days ago, date still ahead). */
+export async function sendPayNudges() {
+  const list = (await rpc<{ id: string; name: string; email: string; site_lang: string; event_id: string }[]>("pay_nudge_due", { p_token: token() })) ?? [];
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  let sent = 0;
+  for (const s of list) {
+    const lang: Lang = s.site_lang === "nl" ? "nl" : "en";
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, subject: lang === "nl" ? "Oeps, je betaling is niet doorgekomen ☕" : "Oops, your payment didn't come through ☕",
+        html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang) }) }),
+    }).catch(() => null);
+    if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+  }
+  return sent;
 }
