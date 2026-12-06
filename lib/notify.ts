@@ -13,7 +13,7 @@ const SEATS = 6, MAX_TABLES = 4;
 const TZ = "Europe/Amsterdam";
 
 type Person = {
-  name?: string; age?: string; personality?: string; language?: string; field?: string; discount_pct?: number | null;
+  name?: string; age?: string; personality?: string; language?: string; speaks?: string | null; field?: string; discount_pct?: number | null;
   email?: string; phone?: string; contact_pref?: string; instagram?: string; hoping?: string[] | null; hobbies?: string;
   found_via?: string; table_wish?: string; newsletter?: boolean; quiz?: (number | null)[] | null;
   created_at?: string; paid_at?: string; amount_cents?: number | null;
@@ -110,6 +110,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
     ["WhatsApp", p.contact_pref === "whatsapp_email" ? (p.phone ?? "") : ""],
     ["Instagram", p.instagram ? `@${p.instagram.replace(/^@/, "")}` : ""],
     ["Type", typeTxt],
+    ["Spreekt zelf het liefst", p.speaks === "nl" ? "Nederlands" : p.speaks === "en" ? "Engels" : p.speaks === "other" ? "een andere taal" : ""],
     ["Zit graag aan een", (() => { const l = (p.language ?? "").toLowerCase(); return !l ? "" : /dutch|nederland/.test(l) ? "Nederlandstalige tafel" : /^english|^engels/.test(l) ? "Engelstalige tafel" : "maakt niet uit welke tafel"; })()],
     ["Werk", p.field ?? ""],
     ["Hoopt op", (p.hoping ?? []).join(", ")],

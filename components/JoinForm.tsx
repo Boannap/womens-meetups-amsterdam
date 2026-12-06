@@ -78,7 +78,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     if (!type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); form.querySelector("#quiz")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     const fd = new FormData(form);
     const body = {
-      name: fd.get("name"), email: fd.get("email"), age: fd.get("age"), language: fd.get("language"),
+      name: fd.get("name"), email: fd.get("email"), age: fd.get("age"), language: fd.get("language"), speaks: fd.get("speaks"),
       personality: type, quiz: answers,
       field: fieldOther ? `${fd.get("field")}: ${fd.get("field_other") || ""}` : fd.get("field"),
       hobbies: fd.get("hobbies"),
@@ -241,6 +241,8 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       </div>
       <div className="fstep" data-page="1" hidden={page !== 1}>
       <div className="field"><label className="l" htmlFor="fa">{t.j_age}</label><input id="fa" name="age" type="number" inputMode="numeric" min={18} max={99} placeholder={t.j_age_ph} required /></div>
+      <fieldset className="field full"><legend>{lang === "nl" ? "Welke taal spreek je zelf het liefst?" : "Which language do you speak most comfortably?"}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Hierin sturen we je ook onze mails." : "We'll also send you our e-mails in this language."}</p>
+        <div className="pills">{([["nl", lang === "nl" ? "Nederlands" : "Dutch"], ["en", lang === "nl" ? "Engels" : "English"], ["other", lang === "nl" ? "Een andere taal" : "Another language"]] as const).map(([v, o], i) => (<label key={v}><input type="radio" name="speaks" value={v} required={i === 0} /><span>{o}</span></label>))}</div></fieldset>
       <fieldset className="field full"><legend>{t.j_lang}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Niet welke taal je spreekt, maar aan wat voor tafel je graag zit." : "Not which language you speak, but which table you'd like to sit at."}</p>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
       <div className="field full">
         <label className="l" htmlFor="ff">{t.j_field}</label>

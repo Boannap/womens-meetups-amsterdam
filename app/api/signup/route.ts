@@ -52,6 +52,7 @@ export async function POST(req: Request) {
     email: str(body.email, 160).toLowerCase(),
     age: (() => { const n = parseInt(String(body.age ?? ""), 10); return n >= 18 && n <= 99 ? String(n) : ""; })(),
     language: str(body.language, 40),
+    speaks: body.speaks === "nl" || body.speaks === "en" || body.speaks === "other" ? body.speaks : null,
     neighbourhood: "",
     personality: quizType(quizAnswers) ?? "",
     quiz: quizAnswers,
@@ -63,7 +64,7 @@ export async function POST(req: Request) {
     days: [],
     hobbies: str(body.hobbies, 1500),
     instagram: str(body.instagram, 60),
-    site_lang: body.site_lang === "nl" ? "nl" : "en",
+    site_lang: body.speaks === "nl" || body.speaks === "en" ? body.speaks : body.site_lang === "nl" ? "nl" : "en", // = mail language
     event_id: str(body.event_id, 20),
     waitlist: body.waitlist === true,
     found_via: str(body.found_via, 160),
@@ -112,7 +113,7 @@ export async function POST(req: Request) {
   }
 
   // Seat (not waitlist): send her to Stripe Checkout (iDEAL/Wero, cards, Apple Pay). The webhook marks the sign-up as paid.
-  const l = row.site_lang === "nl" ? "nl" : "en";
+  const l = body.site_lang === "nl" ? "nl" : "en"; // pages and payment stay in the site version she used
   const home = absUrl(l, ROUTES.home[l]);
   try {
     const params: Record<string, unknown> = {
