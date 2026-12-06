@@ -115,7 +115,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         const d = await res.json().catch(() => ({}));
         const m: Record<string, [string, string]> = {
           email: ["Deze kortingscode is persoonlijk en hoort bij een ander e-mailadres. Gebruik het e-mailadres waarop je de code kreeg.", "This discount code is personal and belongs to another e-mail address. Use the address you received the code on."],
-          event: ["Deze kortingscode geldt alleen voor 10 januari of 7 februari.", "This discount code is only valid for 10 January or 7 February."],
+          event: [promo?.startsWith("GUEST-") ? "Deze uitnodiging geldt voor zondag 10 januari. Kies die datum bovenaan." : "Deze kortingscode geldt niet voor deze datum.", promo?.startsWith("GUEST-") ? "This invitation is for Sunday 10 January. Pick that date at the top." : "This discount code isn't valid for this date."],
           expired: ["Deze kortingscode was geldig tot en met 31 december.", "This discount code was valid until 31 December."],
           used: ["Deze kortingscode is al gebruikt.", "This discount code has already been used."],
           unknown: ["Deze kortingscode kennen we niet.", "We don't recognise this discount code."],
@@ -333,7 +333,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         <div className="r"><span>{t.pr_service}</span><span>€{PRICE.service}</span></div>
         <div className="r"><span>{t.pr_vat}</span><span>€{PRICE.vat}</span></div>
         <div className="r t"><span>{t.pr_total}</span><span>€{PRICE.total}</span></div>
-        {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? "Kortingscode " : "Discount code "}<button type="button" onClick={() => { navigator.clipboard?.writeText(promo).catch(() => {}); track("promo", "copied", undefined, promo.slice(0, 20)); }} title={lang === "nl" ? "Kopieer code" : "Copy code"} style={{ font: "inherit", fontWeight: 700, background: "none", border: "1px dashed currentColor", borderRadius: 8, padding: "0 6px", cursor: "pointer", color: "inherit" }}>{promo} ⧉</button></span><span>-10%</span></div>}
+        {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? "Kortingscode " : "Discount code "}<button type="button" onClick={() => { navigator.clipboard?.writeText(promo).catch(() => {}); track("promo", "copied", undefined, promo.slice(0, 20)); }} title={lang === "nl" ? "Kopieer code" : "Copy code"} style={{ font: "inherit", fontWeight: 700, background: "none", border: "1px dashed currentColor", borderRadius: 8, padding: "0 6px", cursor: "pointer", color: "inherit" }}>{promo} ⧉</button></span><span>{promo.startsWith("GUEST-") ? (lang === "nl" ? "Gratis, je bent onze gast 💕" : "Free, you're our guest 💕") : "-10%"}</span></div>}
         {(invite || ref) && <div className="r promo-row"><span>{lang === "nl" ? "Vriendinnenkorting" : "Friends discount"}</span><span>{invite ? `-${invite.pct}%` : (lang === "nl" ? "10% of 15%" : "10% or 15%")}</span></div>}
         <small>{t.pr_note}</small>
         <p className="pay-hint">{lang === "nl" ? <>💳 Het makkelijkst betaal je met <b>iDEAL | Wero</b>, direct via je eigen bank.</> : <>💳 Pay with <b>iDEAL | Wero</b> if you have a Dutch bank account, or with your card or Apple Pay.</>}</p>

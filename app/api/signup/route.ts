@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     discount = v.pct ?? 0;
   }
   if ((EVENTS as { id: string; waitlistClosed?: boolean }[]).some((e) => e.id === body.event_id && e.waitlistClosed)) return NextResponse.json({ error: "closed" }, { status: 410 });
-  const payNow = !!process.env.STRIPE_SECRET_KEY && body.waitlist !== true;
+  const payNow = !!process.env.STRIPE_SECRET_KEY && body.waitlist !== true && discount < 100; // 100% = invited guest, no payment
   const row = {
     id: crypto.randomUUID(),
     needs_payment: payNow,
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     event_id: str(body.event_id, 20),
     waitlist: body.waitlist === true,
     found_via: str(body.found_via, 160),
-    table_wish: str(body.table_wish, 500),
+    table_wish: (discount >= 100 && promo ? `[Genodigde ${promo}] ` : "") + str(body.table_wish, 500),
     form_ease: str(body.form_ease, 40),
     consent: body.consent === true,
     newsletter: body.newsletter === true,
