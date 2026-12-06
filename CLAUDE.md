@@ -54,3 +54,5 @@ In DM's zet je de datums onder elkaar, elk op een eigen regel met 💌 ervoor:
 (Dit geldt voor DM's; voor posts blijft de story-veilige regel: emojis alleen aan het eind van een zin.)
 
 Hashtags: maximaal 5 per post, alleen helemaal onderaan (na de Engelse tekst).
+
+Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: wit wordmark onderaan "women's meetups ♥ in Amsterdam" (Gluten + Caveat).
