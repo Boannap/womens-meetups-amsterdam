@@ -48,6 +48,7 @@ export async function POST(req: Request) {
   const row = {
     id: crypto.randomUUID(),
     needs_payment: payNow,
+    paid: discount >= 100 && !!promo && body.waitlist !== true ? true : undefined, // invited guest counts as a full sign-up
     name: str(body.name, 80),
     email: str(body.email, 160).toLowerCase(),
     age: (() => { const n = parseInt(String(body.age ?? ""), 10); return n >= 18 && n <= 99 ? String(n) : ""; })(),
