@@ -46,3 +46,9 @@ Boanna | Founder & Host
 Women's Meetups in Amsterdam
 
 (Engels: Warm regards, / Love, gevolgd door dezelfde twee regels.)
+
+In DM's zet je de datums onder elkaar, elk op een eigen regel met 💌 ervoor:
+"our next tables are on:
+💌 Sunday 10 January
+💌 Sunday 7 February"
+(Dit geldt voor DM's; voor posts blijft de story-veilige regel: emojis alleen aan het eind van een zin.)
