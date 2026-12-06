@@ -36,3 +36,13 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 - Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
 - Instagram: "🔗 Link in bio". Facebook en LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
+
+
+## DM's aan partners/cafés
+Eindig een DM altijd met:
+
+Groetjes,
+Boanna | Founder & Host
+Women's Meetups in Amsterdam
+
+(Engels: Warm regards, / Love, gevolgd door dezelfde twee regels.)
