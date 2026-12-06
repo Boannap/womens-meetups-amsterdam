@@ -110,6 +110,7 @@ export async function POST(req: Request) {
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : row.paid ? "paid" : "free", row.event_id, row);
     if (row.waitlist) await sendDue("waitlist", row.event_id).catch((e) => console.error("[waitlist mail]", e));
+    else if (row.paid) await sendDue("confirm", row.event_id).catch((e) => console.error("[guest confirm]", e));
     return NextResponse.json({ ok: true, stored: true });
   }
 

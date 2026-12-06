@@ -327,7 +327,12 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       </div>
       <div className="fstep" data-page="4" hidden={page !== 4}>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="vh" aria-hidden="true" />
-      {!waitlist && <div className="price-box">
+      {!waitlist && promo?.startsWith("GUEST-") && <div className="price-box">
+        <h4>{lang === "nl" ? "Jouw uitnodiging" : "Your invitation"}</h4>
+        <div className="r"><span>{t.pr_seat}</span><span>{lang === "nl" ? "Gratis" : "Free"}</span></div>
+        <div className="r t"><span>{lang === "nl" ? "Je bent onze gast 💕" : "You're our guest 💕"}</span><span>€0</span></div>
+      </div>}
+      {!waitlist && !promo?.startsWith("GUEST-") && <div className="price-box">
         <h4>{t.pr_title}</h4>
         <div className="r"><span>{t.pr_seat}</span><span>€{PRICE.seat}</span></div>
         <div className="r"><span>{t.pr_service}</span><span>€{PRICE.service}</span></div>
