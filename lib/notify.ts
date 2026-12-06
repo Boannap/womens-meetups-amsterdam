@@ -1,3 +1,4 @@
+import { rpc } from "./supa";
 /**
  * Short notes to Boanna's own inbox only (hello@). Never to anyone else.
  */
@@ -93,16 +94,24 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   const table = seat ? Math.ceil(seat / SEATS) : 0;
   const seatInTable = seat ? ((seat - 1) % SEATS) + 1 : 0;
   const left = MAX_TABLES * SEATS - paidNow;
+  const guestCode = (p.table_wish ?? "").match(/^\[Genodigde ([^\]]+)\]/)?.[1] ?? "";
+  const guests = await rpc<number>("guest_count", { p_event: eventId }).catch(() => 0) ?? 0;
 
-  const headline = kind === "paid"
+  const headline = guestCode
+    ? `🎟️ Genodigde aangemeld voor ${dateNl(eventId)}!`
+    : kind === "paid"
     ? `${ordinal(seat)} aanmelding voor ${dateNl(eventId)}!`
     : kind === "waitlist" ? `${name} staat op de wachtlijst` : `Nieuwe aanmelding voor ${dateNl(eventId)}`;
-  const sub = kind === "paid"
-    ? `${name} zit aan tafel ${table}, stoel ${seatInTable}/${SEATS}`
+  const sub = guestCode
+    ? `${name} komt als jouw gast (gratis) · ${seat ? `${ordinal(seat)} aanmelding · ` : ""}${guests} ${guests === 1 ? "genodigde" : "genodigden"} op deze datum`
+    : kind === "paid"
+    ? `${name} zit aan tafel ${table}, stoel ${seatInTable}/${SEATS}${guests ? ` · waarvan ${guests} ${guests === 1 ? "genodigde" : "genodigden"}` : ""}`
     : kind === "waitlist" ? `Voor ${dateNl(eventId)}` : `${name} heeft zich aangemeld (nog niet betaald)`;
 
   const rows: [string, string][] = [
     ["Meetup", meetupNl(eventId)],
+    ["Genodigde", guestCode ? `JA, gratis (${guestCode})` : "nee"],
+    ["Genodigden op deze datum", String(guests)],
     [kind === "paid" ? "Betaald op" : "Aangemeld op", whenNl(kind === "paid" ? p.paid_at : p.created_at)],
     ...(kind === "paid" && p.amount_cents ? [["Bedrag", `€${(p.amount_cents / 100).toFixed(2).replace(".", ",")}${p.discount_pct ? ` (${p.discount_pct}% vriendinnenkorting)` : ""}`] as [string, string]] : []),
     ["Naam", `${name}${p.age ? `, ${p.age}` : ""}`],
@@ -178,7 +187,8 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
 </td></tr>
 </table></td></tr></table></body></html>`;
 
-  const subject = tableFull ? `🎉 Tafel vol: ${dateNl(eventId)}`
+  const subject = guestCode ? `🎟️ Genodigde: ${name} (gratis) · ${dateNl(eventId)} · ${guests} ${guests === 1 ? "genodigde" : "genodigden"}`
+    : tableFull ? `🎉 Tafel vol: ${dateNl(eventId)}`
     : kind === "paid" ? `${ordinal(seat)} aanmelding: ${name} (tafel ${table}, ${seatInTable}/${SEATS}) · ${dateNl(eventId)}`
     : kind === "waitlist" ? `Wachtlijst: ${name} (${dateNl(eventId)})` : `Nieuwe aanmelding: ${name} (${dateNl(eventId)})`;
   await fetch("https://api.resend.com/emails", {
