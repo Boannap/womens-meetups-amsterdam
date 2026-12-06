@@ -55,4 +55,4 @@ In DM's zet je de datums onder elkaar, elk op een eigen regel met 💌 ervoor:
 
 Hashtags: maximaal 5 per post, alleen helemaal onderaan (na de Engelse tekst).
 
-Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: onderaan "women's meetups" in wit (Gluten), een rood hartje en "in Amsterdam" in roze (Caveat), zoals in eerdere posts.
+Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: onderaan "women's meetups" in wit (Gluten), en "in Amsterdam" in roze (Caveat), zonder hartje (subtiel). Een rood hartje alleen als de foto rustig is.
