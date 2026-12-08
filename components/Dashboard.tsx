@@ -172,8 +172,12 @@ export default function Dashboard() {
   const [pw, setPw] = useState(""); const [days, setDays] = useState(30);
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const [site, setSiteState] = useState<"meetups" | "portfolio">("meetups");
-  const setSite = (x: "meetups" | "portfolio") => { setSiteState(x); try { sessionStorage.setItem("wma-db-site", x); } catch {} };
-  useEffect(() => { try { if (sessionStorage.getItem("wma-db-site") === "portfolio") setSiteState("portfolio"); } catch {} }, []);
+  // Het adres in de balk volgt de knop: /dashboard of /dashboard?site=portfolio (zo kun je beide als bladwijzer bewaren).
+  const setSite = (x: "meetups" | "portfolio") => {
+    setSiteState(x);
+    try { sessionStorage.setItem("wma-db-site", x); const u = new URL(location.href); if (x === "portfolio") u.searchParams.set("site", "portfolio"); else u.searchParams.delete("site"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch {}
+  };
+  useEffect(() => { try { const q = new URLSearchParams(location.search).get("site"); if (q === "portfolio" || (!q && sessionStorage.getItem("wma-db-site") === "portfolio")) setSite("portfolio"); } catch {} }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reqId = useRef(0);
   const cache = useRef<Record<number, Data>>({});
