@@ -7,15 +7,13 @@ import type { Dict, Lang, MeetupEvent } from "@/lib/site";
 export default function Events({ lang, t, events }: { lang: Lang; t: Dict; events: MeetupEvent[] }) {
   const seats = useSeats();
   const [now, setNow] = useState<number | null>(null);
-  useEffect(() => { setNow(Date.now()); const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  useEffect(() => { setNow(Date.now()); const id = setInterval(() => setNow(Date.now()), 60000); return () => clearInterval(id); }, []);
   const nl = lang === "nl";
   const daysLeft = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - (now ?? Date.now())) / 86400000));
   const countdown = (iso: string) => {
     if (now === null) return null;
-    let s = Math.max(0, Math.floor((new Date(iso).getTime() - now) / 1000));
-    const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
-    const pad = (n: number) => String(n).padStart(2, "0");
-    return <span className="cd" aria-label={nl ? `Nog ${d} dagen` : `${d} days to go`}>⏳ <b>{d}</b>d <b>{pad(h)}</b>{nl ? "u" : "h"} <b>{pad(m)}</b>m <b>{pad(s)}</b>s</span>;
+    const d = Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 86400000));
+    return <span className="cd">{nl ? (d === 1 ? "nog 1 dag ☕" : `nog ${d} dagen ☕`) : (d === 1 ? "1 day to go ☕" : `${d} days to go ☕`)}</span>;
   };
   const locale = lang === "nl" ? "nl-NL" : "en-GB";
   const fmt = (d: string, o: Intl.DateTimeFormatOptions) =>
