@@ -11,6 +11,8 @@ import type { Lang } from "./site";
 
 const FROM = "Boanna · Women's Meetups <hello@womensmeetupsinamsterdam.com>";
 const INBOX = "hello@womensmeetupsinamsterdam.com";
+// Helpt tegen spam: Gmail/Outlook vertrouwen mails met een afmeldkop meer.
+const UNSUB = { "List-Unsubscribe": `<mailto:${INBOX}?subject=unsubscribe>` };
 type Kind = "confirm" | "waitlist" | "reminder" | "details" | "morning" | "review";
 type Who = { id: string; name: string; email: string; site_lang?: string; contact_pref?: string; event_id: string; quiz?: (number | null)[] | null };
 type Ev = { id: string; date: string; end?: string; cafe?: string; address?: string; maps?: string; tableLang?: string };
@@ -24,7 +26,7 @@ async function resend(to: string, subject: string, html: string) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], reply_to: INBOX, subject, html }),
+    body: JSON.stringify({ from: FROM, to: [to], reply_to: INBOX, headers: UNSUB, subject, html }),
   }).catch(() => null);
   if (!r || !r.ok) { console.error("[customerMail]", to, r?.status, r ? await r.text() : "network"); return false; }
   return true;
@@ -100,7 +102,7 @@ export async function sendPromoGifts() {
     const r = key ? await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
     }).catch(() => null) : null;
     if (r?.ok) { await rpc("promo_mailed", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[gift]", g.code, r?.status);
   }
@@ -148,7 +150,7 @@ export async function sendPayNudges() {
     const lang: Lang = s.site_lang === "nl" ? "nl" : "en";
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
+      body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
         html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang), hot: hot[s.event_id] ?? 0 }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
@@ -168,7 +170,7 @@ export async function sendLeadNudges() {
     const link = `${lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com"}/go/book?m=quiznudge`;
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
+      body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
