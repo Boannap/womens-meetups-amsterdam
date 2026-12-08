@@ -658,11 +658,11 @@ function PortfolioStats({ pw, days }: { pw: string; days: number }) {
       <div className="k4"><small>✉️ Contactformulier</small><b>{c.sent ?? 0}</b><em>verstuurd · {c.started ?? 0} begonnen</em></div>
     </div>
 
-    <div className="db-owner">
-      <b>🙈 Tel mijn eigen bezoeken niet mee</b>
-      <span>Open deze link één keer op elk apparaat waarmee je je portfolio bekijkt (laptop, telefoon, ook vanuit Instagram). Daarna tellen jouw bezoeken niet meer mee.</span>
-      <div><a className="db-toggle" href="https://boanna-portfolio.com/?ikben=boanna" target="_blank" rel="noopener">boanna-portfolio.com op dit apparaat</a></div>
-    </div>
+    <details className="db-hint" style={{ margin: "0 0 16px" }}>
+      <summary style={{ cursor: "pointer" }}>🙈 Nieuw apparaat? Tel je eigen bezoeken niet mee</summary>
+      <p style={{ margin: "8px 0" }}>Open deze link één keer op een nieuw apparaat (of in de Instagram-app). Daarna tellen jouw bezoeken daar niet meer mee.</p>
+      <a className="db-toggle" href="https://boanna-portfolio.com/?ikben=boanna" target="_blank" rel="noopener">boanna-portfolio.com op dit apparaat</a>
+    </details>
 
     <div className="db-advice">
       <h3>Wat valt op en wat kun je aanpassen</h3>
