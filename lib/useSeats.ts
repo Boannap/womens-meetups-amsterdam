@@ -24,6 +24,7 @@ export const isEventFull = (e: MeetupEvent, d: SeatData) => !!e.soldOut || taken
 /** Honest urgency text (only when it is really filling up). */
 export const urgency = (e: MeetupEvent, d: SeatData, nl: boolean) => {
   const l = d.level?.[e.id] ?? 0;
+  if (e.urgency) return nl ? e.urgency.nl : e.urgency.en;
   return l >= 2 ? (nl ? "Bijna vol, nog maar een paar plekken!" : "Almost full, just a few seats left!")
     : l >= 1 ? (nl ? "De plekjes gaan hard, wees er snel bij!" : "Seats are going fast, be quick!")
     : (nl ? "Zorg dat je nog een plekje hebt!" : "Make sure you grab a seat!");

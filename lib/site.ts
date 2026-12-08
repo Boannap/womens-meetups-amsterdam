@@ -12,7 +12,8 @@ export type MeetupEvent = {
   areas: string;
   tables: { lang: TableLang; taken: number }[];
   soldOut?: boolean;
-  waitlistClosed?: boolean; // full and no waitlist any more
+  waitlistClosed?: boolean;
+  urgency?: { nl: string; en: string }; // full and no waitlist any more
 };
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://womensmeetupsinamsterdam.nl").replace(/\/$/, "");

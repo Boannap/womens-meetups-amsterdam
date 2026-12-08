@@ -43,7 +43,11 @@
         "lang": "mix",
         "taken": 0
       }
-    ]
+    ],
+    "urgency": {
+      "nl": "Laatste plekken!",
+      "en": "Last seats!"
+    }
   },
   {
     "id": "2027-02-07",
