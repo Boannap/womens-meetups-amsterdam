@@ -184,3 +184,10 @@ async function heat(): Promise<Record<string, number>> {
   for (const e of events as { id: string; tables?: unknown[] }[]) { const cap = (e.tables?.length ?? 4) * 6, n = d?.seats?.[e.id] ?? 0; out[e.id] = n >= cap - 6 ? 2 : n >= 6 ? 1 : 0; }
   return out;
 }
+
+// Spamtest: stuurt één echte deelnemersmail, alleen naar een mail-tester.com-adres.
+export async function sendSpamTest(to: string) {
+  if (!/^[\w.-]+@srv\d+\.mail-tester\.com$/i.test(to)) return false;
+  const base = "https://womensmeetupsinamsterdam.nl";
+  return resend(to, "Een klein cadeautje voor jou 💕", mailWaitlistGift("nl", { name: "Sanne", code: "VOORBEELD", base }));
+}
