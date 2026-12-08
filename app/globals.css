@@ -520,7 +520,8 @@ footer a:hover{text-decoration:underline}
 /* usp: emoji icon, short text */
 .usp .ic{font-size:1.45rem}
 /* countdown */
-.cd{display:inline-block;font-family:var(--script);font-size:1.3rem;color:var(--tomato);transform:rotate(-2deg)}
+.cd{display:inline-flex;gap:6px;align-items:center;background:var(--blush,#F9D9DF);color:var(--tomato);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
+.cd b{color:var(--wine)}
 /* stepped join form */
 .fstep{display:contents}.fstep[hidden]{display:none}
 .fprog{margin-bottom:4px}
