@@ -48,7 +48,7 @@ export default function Events({ lang, t, events }: { lang: Lang; t: Dict; event
                 {left > 0 && countdown(e.date)}
                 {left > 0 ? <span className="left">{urgency(e, seats, lang === "nl") || (lang === "nl" ? "Plekken beschikbaar" : "Seats available")}</span> : <span className="left soldout">{t.ev_soldout}</span>}
                 <span className="price">{t.ev_price}</span>
-                {e.waitlistClosed ? <span className="btn btn-wine" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>{lang === "nl" ? "Wachtlijst gesloten" : "Waitlist closed"}</span> : <a className="btn btn-wine" href="#join" onClick={() => window.dispatchEvent(new CustomEvent("wma:pick-event", { detail: e.id }))}>{left > 0 ? t.ev_reserve : t.ev_full}</a>}
+                {e.waitlistClosed ? <span className="btn btn-wine" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>{lang === "nl" ? "Wachtlijst gesloten" : "Waitlist closed"}</span> : <a className="btn btn-wine" href="#join" onClick={() => window.dispatchEvent(new CustomEvent("wma:pick-event", { detail: e.id }))}>{left > 0 ? (e.urgency ? (lang === "nl" ? "Pak een van de laatste plekken" : "Grab one of the last seats") : t.ev_reserve) : t.ev_full}</a>}
               </div>
             </article>
           );
