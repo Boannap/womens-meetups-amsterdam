@@ -32,11 +32,13 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
   const [shareGroup, setShareGroup] = useState<string | null>(null);
   const [refErr, setRefErr] = useState("");
   const [promo, setPromo] = useState<string | null>(null);
+  const [promoUsed, setPromoUsed] = useState(false);
+  const [already, setAlready] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get("paid") === "1") { setState("ok"); setPaidBack(true); if (q.get("g")) setShareGroup(q.get("g")); }
     if (q.get("cancelled") === "1") setCancelled(true);
-    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase()); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); }
+    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase()); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); fetch(`/api/promo-state?code=${encodeURIComponent(pc)}`).then((r) => r.json()).then((d) => { if (d?.state === "used") setPromoUsed(true); }).catch(() => {}); }
     const tk = q.get("ref"), gr = q.get("vriendin");
     if (tk) fetch(`/api/referral?token=${encodeURIComponent(tk)}`).then((r) => r.json()).then((d) => { if (d?.ok) setRef({ token: tk, name: d.first_name || "" }); }).catch(() => {});
     if (gr) fetch(`/api/referral?group=${encodeURIComponent(gr)}`).then((r) => r.json()).then((d) => { if (d?.ok) { setInvite({ group: gr, pct: d.pct, event: d.event_id, from: d.from || "" }); setEventId(d.event_id); } }).catch(() => {});
@@ -123,6 +125,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
         setRefErr((m[d.reason] || m.unknown)[lang === "nl" ? 0 : 1]); setState("idle"); return;
       }
       const data = res.ok ? await res.json().catch(() => ({})) : null;
+      if (data?.already) setAlready(true);
       if (data?.checkout_url) { window.location.href = data.checkout_url; return; }
       setState(res.ok ? "ok" : "error");
     } catch {
@@ -133,6 +136,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
   if (state === "ok") {
     return (
       <div className="join" style={{ display: "block" }}>
+        {already && <p role="status" style={{ background: "#FCEAEC", borderRadius: 14, padding: "12px 16px", color: "var(--wine)", fontWeight: 700, marginBottom: 12 }}>{lang === "nl" ? "Je stond er al in met deze uitnodiging 🎉 Je hoeft niets meer te doen, tot aan tafel!" : "You were already signed up with this invitation 🎉 Nothing else to do, see you at the table!"}</p>}
         {paidBack ? (
           <div className="ok ok-paid">
             <svg className="mug" viewBox="0 0 200 200" aria-hidden="true">
@@ -216,6 +220,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
 
   return (
     <form className="join" ref={formRef} autoComplete="on" onSubmit={onSubmit} noValidate onFocus={(e) => { if (!started) { setStarted(true); track("form", "start"); } const n = (e.target as unknown as HTMLInputElement).name?.replace(/^q\d$/, "quiz"); if (n && !touched.current.has(n)) { touched.current.add(n); track("form", `field:${n}`); } }}>
+      {promoUsed && promo?.startsWith("GUEST-") && <p role="alert" className="full" style={{ background: "#FCEAEC", border: "2px dashed var(--pink)", borderRadius: 14, padding: "12px 16px", color: "var(--wine)", fontWeight: 600 }}>{lang === "nl" ? "Deze uitnodiging is al gebruikt. Heb jij je er al mee aangemeld? Dan sta je erin, je hoeft niets meer te doen. Kijk in je mail (ook in spam) voor je bevestiging. Klopt er iets niet? Stuur ons een berichtje." : "This invitation has already been used. Did you already sign up with it? Then you're in, no need to do anything else. Check your inbox (and spam) for your confirmation. Something not right? Send us a message."}</p>}
       {invite && <p className="full invite-banner" style={{ background: "var(--pink)", color: "var(--wine)", padding: "14px 18px", borderRadius: 16, fontWeight: 600 }}>
         {lang === "nl" ? `${invite.from || "Je vriendin"} heeft je uitgenodigd! Je krijgt ${invite.pct}% korting op je plek, op elke datum. Gebruik het e-mailadres dat zij heeft ingevuld.` : `${invite.from || "Your friend"} invited you! You get ${invite.pct}% off your seat, on any date. Use the e-mail address she filled in.`}
       </p>}
