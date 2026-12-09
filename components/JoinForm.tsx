@@ -365,6 +365,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       <div className="full field" style={{ alignItems: "flex-start" }}>
         <button className="btn btn-wine" type="submit" disabled={state === "sending"}>{state === "sending" ? "…" : waitlist ? t.j_submit_wait : t.j_submit}</button>
         {state === "error" && <p style={{ color: "var(--tomato)", marginTop: 8 }}>{t.j_error}</p>}
+        {refErr && !ref && <p role="alert" style={{ color: "var(--tomato)", marginTop: 8, fontWeight: 600 }}>{refErr}</p>}
         {!waitlist && <small className="hint" style={{ marginTop: 8 }}>{lang === "nl" ? "Je krijgt af en toe een mailtje over nieuwe meetups. Afmelden kan altijd, met één klik." : "We'll occasionally e-mail you about new meetups. Unsubscribe anytime, in one click."}</small>}
       </div>
       {nav(true)}

@@ -40,7 +40,12 @@ export async function POST(req: Request) {
   const promo = typeof body.promo === "string" && /^[A-Z0-9-]{4,30}$/i.test(body.promo) ? body.promo.toUpperCase() : null;
   if (promo && body.waitlist !== true && !discount) {
     const v = await rpc<{ ok: boolean; pct?: number; reason?: string }>("promo_validate", { p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) });
-    if (!v?.ok) return NextResponse.json({ error: "promo", reason: v?.reason || "unknown" }, { status: 409 });
+    if (!v?.ok) {
+      // Zelfde meid die haar eigen code nog eens gebruikt: ze staat er al, gewoon "gelukt" tonen.
+      if (v?.reason === "used" && await rpc<boolean>("promo_mine", { p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) }).catch(() => false))
+        return NextResponse.json({ ok: true, already: true });
+      return NextResponse.json({ error: "promo", reason: v?.reason || "unknown" }, { status: 409 });
+    }
     discount = v.pct ?? 0;
   }
   if ((EVENTS as { id: string; waitlistClosed?: boolean }[]).some((e) => e.id === body.event_id && e.waitlistClosed)) return NextResponse.json({ error: "closed" }, { status: 410 });
