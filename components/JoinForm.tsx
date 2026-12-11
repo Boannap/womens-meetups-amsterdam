@@ -42,8 +42,12 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     if (q.get("cancelled") === "1") setCancelled(true);
     const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase());
       // Via a code link: jump straight to the form (again after images load), and copy the code on her first tap.
-      const go = () => document.getElementById("join")?.scrollIntoView({ block: "start" });
-      [150, 700, 1600, 3000].forEach((ms) => setTimeout(() => { if (window.scrollY < (document.getElementById("join")?.offsetTop ?? 0) - 400 || ms < 800) go(); }, ms));
+      // Land exactly on the form: instant jumps while images above it load; stop once she scrolls or taps herself.
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      let user = false; const mark = () => { user = true; };
+      ["wheel", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, mark, { once: true, passive: true }));
+      const go = () => { const el = document.getElementById("join"); if (!el || user) return; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "instant" as ScrollBehavior }); };
+      [50, 300, 800, 1500, 2500, 4000].forEach((ms) => setTimeout(go, ms));
       const copy = () => { navigator.clipboard?.writeText(pc.toUpperCase()).catch(() => {}); window.removeEventListener("pointerdown", copy); };
       window.addEventListener("pointerdown", copy); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); fetch(`/api/promo-state?code=${encodeURIComponent(pc)}`).then((r) => r.json()).then((d) => { if (d?.state === "used") setPromoUsed(true); }).catch(() => {}); }
     const tk = q.get("ref"), gr = q.get("vriendin");
