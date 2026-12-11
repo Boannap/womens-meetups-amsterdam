@@ -71,7 +71,7 @@ export function planHtml(tables: PlanTable[]) {
   return tables.map((tb, ti) => {
     const dots = Array.from({ length: SEATS }, (_, i) =>
       `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;background:${i < tb.guests.length ? "#5A0F14" : "#F3D3DA"}"></span>`).join("");
-    const people = tb.guests.map((g) => `<div style="font:13px Arial,sans-serif;color:#2A1416;margin:3px 0">• <b>${esc(g.name)}</b>${g.age ? `, ${g.age}` : ""}${g.code ? ` · ${esc(g.code)}` : ""} · ${g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}${g.wish ? `<br><span style="color:#8a6466;font-style:italic">&ldquo;${esc(g.wish.slice(0, 120))}&rdquo;</span>` : ""}</div>`).join("");
+    const people = tb.guests.map((g) => `<div style="font:13px Arial,sans-serif;color:#2A1416;margin:3px 0">• <b>${esc(g.name)}</b>${g.age ? `, ${g.age}` : ""}${g.code ? ` · ${esc(g.code)}` : ""} · ${g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}${g.group ? ` <span style="display:inline-block;background:#F9D9DF;color:#5A0F14;border-radius:999px;padding:1px 8px;font:bold 11px Arial,sans-serif">💌 genodigde · samen met ${esc(tb.guests.filter((o) => o.group === g.group && o !== g).map((o) => o.name).join(", ") || "haar groep")}</span>` : ""}${g.tags.length ? `<span style="color:#8a6466;font-size:11px"> · ${esc(g.tags.join(", "))}</span>` : ""}${g.wish ? `<br><span style="color:#8a6466;font-style:italic">&ldquo;${esc(g.wish.slice(0, 120))}&rdquo;</span>` : ""}</div>`).join("");
     const notes = tb.notes.length ? `<div style="font:12px Arial,sans-serif;color:#C0392B;margin-top:4px">Let op: ${esc(tb.notes.join(" · "))}</div>` : "";
     return `<div style="background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0 0">
       <div style="font:bold 13px Arial,sans-serif;color:#5A0F14">Tafel ${ti + 1} · ${LANG_NL[tb.lang]}${tb.ages ? ` · ${tb.ages} jaar` : ""} · ${tb.guests.length}/${SEATS}</div>
@@ -145,7 +145,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   if (evs.length) {
     lines.push(``, `Stand per datum:`);
     for (const e of evs) {
-      lines.push(`• ${dateNl(e.event_id)}: ${e.paid} van ${MAX_TABLES * SEATS} plekken bezet, nog ${MAX_TABLES * SEATS - e.paid} vrij · wachtlijst: ${e.waitlist}`);
+      lines.push(`• ${dateNl(e.event_id)}: ${e.paid} van ${MAX_TABLES * SEATS} plekken bezet, nog ${MAX_TABLES * SEATS - e.paid} vrij${e.waitlist && (e.paid >= MAX_TABLES * SEATS || e.event_id === "2026-12-20") ? ` · wachtlijst: ${e.waitlist}` : ""}`);
       planFor(e.event_id).forEach((tb, i) => lines.push(`   Tafel ${i + 1} (${LANG_NL[tb.lang]}${tb.ages ? `, ${tb.ages} jaar` : ""}): ${tb.guests.map((g) => g.name).join(", ")}${tb.notes.length ? ` [let op: ${tb.notes.join(", ")}]` : ""}`));
     }
   }
@@ -159,7 +159,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
     <div style="background:#FCF8F1;border-radius:14px;padding:14px 16px;margin:0 0 10px">
       <div style="font:bold 15px Arial,sans-serif;color:#5A0F14;margin-bottom:6px">${esc(dateNl(e.event_id))}${e.event_id === eventId ? " ✨" : ""}</div>
       <div style="font:14px Arial,sans-serif;color:#4a2a2d;margin-bottom:4px">${e.paid} van ${MAX_TABLES * SEATS} plekken bezet · nog <b>${MAX_TABLES * SEATS - e.paid}</b> vrij</div>
-      <div style="display:inline-block;font:bold 13px Arial,sans-serif;color:#5A0F14;background:#F9D9DF;border-radius:999px;padding:3px 10px;margin-bottom:4px">⏳ Wachtlijst: ${e.waitlist}</div>
+      ${e.waitlist && (e.paid >= MAX_TABLES * SEATS || e.event_id === "2026-12-20") ? `<div style="display:inline-block;font:bold 13px Arial,sans-serif;color:#5A0F14;background:#F9D9DF;border-radius:999px;padding:3px 10px;margin-bottom:4px">⏳ Wachtlijst: ${e.waitlist}</div>` : ""}
       ${seatChips(planFor(e.event_id), e.paid)}
       ${e.paid ? `<div style="font:12px Arial,sans-serif;color:#8a6466;margin-top:6px">Voorstel tafelindeling (taal, leeftijd en een mix van praters en luisteraars):</div>${planHtml(planFor(e.event_id))}` : ""}
     </div>`).join("");

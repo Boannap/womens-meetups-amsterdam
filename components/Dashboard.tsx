@@ -295,7 +295,7 @@ export default function Dashboard() {
                       );
                     })}
                   </div>
-                  <div className="db-wait">⏳ Wachtlijst: <b>{tb.waitlist ?? 0}</b></div>
+                  {(tb.waitlist ?? 0) > 0 && (e.id === "2026-12-20" || (tb.paid ?? 0) >= 24) && <div className="db-wait">⏳ Wachtlijst: <b>{tb.waitlist}</b></div>}
                   {(() => {
                     const pr = ((data as unknown as { plan?: Record<string, { guests: Parameters<typeof toGuest>[0][] }> }).plan ?? {})[e.id];
                     if (!pr || !pr.guests.length) return null;
@@ -307,7 +307,7 @@ export default function Dashboard() {
                         {plan.map((tb, ti) => (
                           <div className="db-plan-t" key={ti}>
                             <b>Tafel {ti + 1} · {LANG_NL[tb.lang]}{tb.ages ? ` · ${tb.ages} jaar` : ""} · {tb.guests.length}/6</b>
-                            <ul>{tb.guests.map((g, gi) => <li key={gi}><b>{g.name}</b>{g.age ? `, ${g.age}` : ""}{g.code ? ` · ${g.code}` : ""} · {g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}{g.wish && <em> “{g.wish}”</em>}</li>)}</ul>
+                            <ul>{tb.guests.map((g, gi) => <li key={gi}><b>{g.name}</b>{g.age ? `, ${g.age}` : ""}{g.code ? ` · ${g.code}` : ""} · {g.lang === "nl" ? "NL" : g.lang === "en" ? "EN" : "NL/EN"}{g.group && <span style={{ background: "#F9D9DF", color: "#5A0F14", borderRadius: 999, padding: "1px 8px", fontWeight: 700, fontSize: 12, marginLeft: 6 }}>💌 genodigde · samen met {tb.guests.filter((o) => o.group === g.group && o !== g).map((o) => o.name).join(", ") || "haar groep"}</span>}{g.tags.length > 0 && <small style={{ color: "#8a6466" }}> · {g.tags.join(", ")}</small>}{g.wish && <em> “{g.wish}”</em>}</li>)}</ul>
                             {tb.notes.length > 0 && <p className="db-plan-n">Let op: {tb.notes.join(" · ")}</p>}
                           </div>
                         ))}
