@@ -14,7 +14,7 @@ const SEATS = 6, MAX_TABLES = 4;
 const TZ = "Europe/Amsterdam";
 
 type Person = {
-  name?: string; age?: string; personality?: string; language?: string; speaks?: string | null; field?: string; discount_pct?: number | null;
+  name?: string; age?: string; personality?: string; language?: string; speaks?: string | null; field?: string; discount_pct?: number | null; promo_code?: string | null;
   email?: string; phone?: string; contact_pref?: string; instagram?: string; hoping?: string[] | null; hobbies?: string;
   found_via?: string; table_wish?: string; newsletter?: boolean; quiz?: (number | null)[] | null;
   created_at?: string; paid_at?: string; amount_cents?: number | null;
@@ -110,10 +110,11 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
 
   const rows: [string, string][] = [
     ["Meetup", meetupNl(eventId)],
+    ["Kortingscode", p.promo_code && !guestCode ? `${p.promo_code} (${p.discount_pct ?? 0}% korting)` : ""],
     ["Genodigde", guestCode ? `JA, gratis (${guestCode})` : "nee"],
     ["Genodigden op deze datum", String(guests)],
     [kind === "paid" ? "Betaald op" : "Aangemeld op", whenNl(kind === "paid" ? p.paid_at : p.created_at)],
-    ...(kind === "paid" && p.amount_cents ? [["Bedrag", `€${(p.amount_cents / 100).toFixed(2).replace(".", ",")}${p.discount_pct ? ` (${p.discount_pct}% vriendinnenkorting)` : ""}`] as [string, string]] : []),
+    ...(kind === "paid" && p.amount_cents ? [["Bedrag", `€${(p.amount_cents / 100).toFixed(2).replace(".", ",")}${p.discount_pct ? (p.promo_code ? ` (${p.discount_pct}% korting met code ${p.promo_code})` : ` (${p.discount_pct}% vriendinnenkorting)`) : ""}`] as [string, string]] : []),
     ["Naam", `${name}${p.age ? `, ${p.age}` : ""}`],
     ["E-mail", p.email ?? ""],
     ["WhatsApp", p.contact_pref === "whatsapp_email" ? (p.phone ?? "") : ""],

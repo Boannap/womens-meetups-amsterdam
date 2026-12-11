@@ -79,6 +79,7 @@ export async function POST(req: Request) {
     consent: body.consent === true,
     newsletter: body.newsletter === true,
     discount_pct: discount || null,
+    promo_code: promo && discount && !refGroup && body.waitlist !== true ? promo : null,
     referral_group: refGroup,
   };
 
