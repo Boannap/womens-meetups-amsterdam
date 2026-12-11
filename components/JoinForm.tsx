@@ -40,7 +40,12 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
     const q = new URLSearchParams(window.location.search);
     if (q.get("paid") === "1") { setState("ok"); setPaidBack(true); if (q.get("g")) setShareGroup(q.get("g")); }
     if (q.get("cancelled") === "1") setCancelled(true);
-    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase()); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); fetch(`/api/promo-state?code=${encodeURIComponent(pc)}`).then((r) => r.json()).then((d) => { if (d?.state === "used") setPromoUsed(true); }).catch(() => {}); }
+    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase());
+      // Via a code link: jump straight to the form (again after images load), and copy the code on her first tap.
+      const go = () => document.getElementById("join")?.scrollIntoView({ block: "start" });
+      [150, 700, 1600, 3000].forEach((ms) => setTimeout(() => { if (window.scrollY < (document.getElementById("join")?.offsetTop ?? 0) - 400 || ms < 800) go(); }, ms));
+      const copy = () => { navigator.clipboard?.writeText(pc.toUpperCase()).catch(() => {}); window.removeEventListener("pointerdown", copy); };
+      window.addEventListener("pointerdown", copy); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); fetch(`/api/promo-state?code=${encodeURIComponent(pc)}`).then((r) => r.json()).then((d) => { if (d?.state === "used") setPromoUsed(true); }).catch(() => {}); }
     const tk = q.get("ref"), gr = q.get("vriendin");
     if (tk) fetch(`/api/referral?token=${encodeURIComponent(tk)}`).then((r) => r.json()).then((d) => { if (d?.ok) setRef({ token: tk, name: d.first_name || "" }); }).catch(() => {});
     if (gr) fetch(`/api/referral?group=${encodeURIComponent(gr)}`).then((r) => r.json()).then((d) => { if (d?.ok) { setInvite({ group: gr, pct: d.pct, event: d.event_id, from: d.from || "" }); setEventId(d.event_id); } }).catch(() => {});
@@ -222,6 +227,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
 
   return (
     <form className="join" ref={formRef} autoComplete="on" onSubmit={onSubmit} noValidate onFocus={(e) => { if (!started) { setStarted(true); track("form", "start"); } const n = (e.target as unknown as HTMLInputElement).name?.replace(/^q\d$/, "quiz"); if (n && !touched.current.has(n)) { touched.current.add(n); track("form", `field:${n}`); } }}>
+      {promo && !promo.startsWith("GUEST-") && !promoUsed && !waitlist && <p role="status" className="full" style={{ background: "#FCEAEC", border: "2px dashed var(--pink)", borderRadius: 14, padding: "12px 16px", color: "var(--wine)", fontWeight: 600, margin: "0 0 12px" }}>🎁 {lang === "nl" ? <>Kortingscode <b>{promo}</b> is al ingevuld: je krijgt 10% korting. Je ziet het terug bij de prijs.</> : <>Discount code <b>{promo}</b> is already applied: you get 10% off. You'll see it at the price.</>}</p>}
       {promoUsed && promo?.startsWith("GUEST-") && <p role="alert" className="full" style={{ background: "#FCEAEC", border: "2px dashed var(--pink)", borderRadius: 14, padding: "12px 16px", color: "var(--wine)", fontWeight: 600 }}>{lang === "nl" ? "Deze uitnodiging is al gebruikt. Heb jij je er al mee aangemeld? Dan sta je erin, je hoeft niets meer te doen. Kijk in je mail (ook in spam) voor je bevestiging. Klopt er iets niet? Stuur ons een berichtje." : "This invitation has already been used. Did you already sign up with it? Then you're in, no need to do anything else. Check your inbox (and spam) for your confirmation. Something not right? Send us a message."}</p>}
       {invite && <p className="full invite-banner" style={{ background: "var(--pink)", color: "var(--wine)", padding: "14px 18px", borderRadius: 16, fontWeight: 600 }}>
         {lang === "nl" ? `${invite.from || "Je vriendin"} heeft je uitgenodigd! Je krijgt ${invite.pct}% korting op je plek, op elke datum. Gebruik het e-mailadres dat zij heeft ingevuld.` : `${invite.from || "Your friend"} invited you! You get ${invite.pct}% off your seat, on any date. Use the e-mail address she filled in.`}
