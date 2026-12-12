@@ -111,7 +111,7 @@ export async function POST(req: Request) {
     console.error("[signup] Supabase error", res.status, await res.text());
     return NextResponse.json({ error: "could not save" }, { status: 502 });
   }
-  if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id });
+  if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id }).catch((e) => console.error("[promo_use]", e));
   await rpc("lead_done", { p_email: row.email }).catch(() => null);
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : row.paid ? "paid" : "free", row.event_id, row);

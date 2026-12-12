@@ -11,7 +11,9 @@ export async function rpc<T = unknown>(fn: string, args: Record<string, unknown>
   if (!supaReady()) return null;
   const res = await fetch(`${url()}/rest/v1/rpc/${fn}`, { method: "POST", headers: headers(), body: JSON.stringify(args), cache: "no-store" });
   if (!res.ok) { console.error("[rpc]", fn, res.status, await res.text()); return null; }
-  return (await res.json()) as T;
+  // A function that returns nothing answers with an empty body: that is fine, not an error.
+  const txt = await res.text();
+  return (txt ? JSON.parse(txt) : null) as T;
 }
 
 export async function insert(table: string, rows: unknown[]) {
