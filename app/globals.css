@@ -209,8 +209,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#3D6FB6;box-sh
 fieldset{border:0;display:flex;flex-direction:column;gap:8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .quiz{background:var(--cream,#fff6ee);border-radius:22px;padding:20px 20px 16px;border:2px dashed rgba(90,15,20,.18)}
-.quiz legend{font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--wine);padding:0 6px}
-.quiz legend .kicker{font-size:.8rem;margin-right:6px}
+.quiz legend{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.2;color:var(--wine);padding:0;float:left;width:100%;text-align:center;margin:4px 0 10px}
+.quiz legend+*{clear:both}
+.quiz legend .kicker{display:block;font-size:.85rem;margin:0 0 2px}
 .quiz-intro{font-size:.92rem;color:#5b3a3c;margin:2px 0 6px}
 .quiz-q{margin-top:10px}.quiz-n{font-weight:600;font-size:.95rem;margin-bottom:6px;color:var(--wine)}
 .quiz-result{margin-top:16px;border-radius:18px;padding:14px 16px;background:#fff;color:#7a5a5c;font-size:.92rem;transition:all .3s}

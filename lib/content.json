@@ -447,7 +447,7 @@
       "Through a friend",
       "Something else"
     ],
-    "j_wish": "What kind of girls would you love at your table, and why? (optional)",
+    "j_wish": "What kind of girls would you love at your table, and why?",
     "j_wish_ph": "For example: girls who love art, someone new in town too…",
     "j_ease": "Quick one: was this easy to fill in?",
     "j_ease_opts": [
@@ -961,7 +961,7 @@
       "Via een vriendin",
       "Anders"
     ],
-    "j_wish": "Met wat voor meiden zou je graag aan tafel zitten, en waarom? (optioneel)",
+    "j_wish": "Met wat voor meiden zou je graag aan tafel zitten, en waarom?",
     "j_wish_ph": "Bijvoorbeeld: meiden die van kunst houden, iemand die ook net nieuw is in de stad…",
     "j_ease": "Korte vraag: was dit makkelijk in te vullen?",
     "j_ease_opts": [

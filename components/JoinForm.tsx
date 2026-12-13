@@ -66,6 +66,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const [fieldOther, setFieldOther] = useState(false);
   const [hopeOther, setHopeOther] = useState(false);
   const [foundOther, setFoundOther] = useState(false);
+  const [hopeN, setHopeN] = useState(0);
   const [paidBack, setPaidBack] = useState(false);
   const type: TypeKey | null = quizType(answers);
   const traits = quizTraits(answers);
@@ -332,17 +333,17 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
       <PhoneInput lang={lang} label={t.j_phone} />
       <p style={{ margin: "-6px 0 12px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Zo kunnen we je een appje sturen als je mail in de spam belandt of er iets verandert aan je tafel. Nooit reclame, beloofd 💕" : "So we can send you a quick message if our e-mail ends up in spam or something changes at your table. Never ads, promise 💕"}</p>
       <small className="hint" style={{ marginTop: -6, gridColumn: "1 / -1" }}>{t.j_contact_note}</small>
-      <div className="field full"><label className="l" htmlFor="fw">{t.j_wish}</label><textarea id="fw" name="table_wish" rows={3} maxLength={500} placeholder={t.j_wish_ph} /></div>
+      <div className="field full"><label className="l" htmlFor="fw">{t.j_wish}</label><textarea id="fw" name="table_wish" rows={3} maxLength={500} placeholder={t.j_wish_ph} required /></div>
       <fieldset className="field full"><legend>{t.j_found}</legend><div onChange={(e) => { const el = e.target as HTMLInputElement; if (el.name === "found_via") setFoundOther(el.value === t.j_found_opts[t.j_found_opts.length - 1]); }}>{pills("found_via", t.j_found_opts, "radio")}</div>
         {foundOther && <input name="found_other" type="text" maxLength={120} placeholder={lang === "nl" ? "Vertel, hoe dan?" : "Tell us, how?"} style={{ marginTop: 8 }} />}</fieldset>
       <div className="field full"><label className="l" htmlFor="fi">{t.j_insta}</label><div className="at-input"><span aria-hidden="true">@</span><input id="fi" name="instagram" type="text" placeholder={lang === "nl" ? "jouwnaam" : "yourname"} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={(e) => { const el = e.currentTarget; if (el.value.startsWith("@")) el.value = el.value.replace(/^@+/, ""); }} /></div></div>
       <fieldset className="field full"><legend>{t.j_hoping}</legend>
         <div className="pills">
           {t.j_hopes.map((o, i) => (
-            <label key={o}><input type="checkbox" name="hoping" value={o} onChange={i === t.j_hopes.length - 1 ? (e) => setHopeOther(e.currentTarget.checked) : undefined} /><span>{o}</span></label>
+            <label key={o}><input type="checkbox" name="hoping" value={o} required={i === 0 && hopeN === 0} onChange={(e) => { if (i === t.j_hopes.length - 1) setHopeOther(e.currentTarget.checked); setHopeN(e.currentTarget.form?.querySelectorAll("input[name=hoping]:checked").length || 0); }} /><span>{o}</span></label>
           ))}
         </div>
-        {hopeOther && <input name="hope_other" type="text" maxLength={200} placeholder={t.j_hope_other} style={{ marginTop: 8 }} />}
+        {hopeOther && <input name="hope_other" type="text" maxLength={200} placeholder={t.j_hope_other} required style={{ marginTop: 8 }} />}
       </fieldset>
       {nav()}
       </div>
