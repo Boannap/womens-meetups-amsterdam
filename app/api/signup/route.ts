@@ -1,5 +1,6 @@
 import EVENTS from "@/lib/events.json";
 import { NextResponse } from "next/server";
+import { payKey } from "@/lib/payLink";
 import { quizType, QUIZ_LENGTH } from "@/lib/quiz";
 import { notifySignup } from "@/lib/notify";
 import { sendDue } from "@/lib/customerMail";
@@ -146,7 +147,7 @@ export async function POST(req: Request) {
       const { payment_method_types: _drop, ...rest } = params; void _drop;
       return stripe<{ url: string }>("checkout/sessions", rest);
     });
-    return NextResponse.json({ ok: true, stored: true, checkout_url: session.url });
+    return NextResponse.json({ ok: true, stored: true, checkout_url: session.url, pay_url: `/pay/${row.id}?k=${payKey(row.id)}&src=form` });
   } catch (e) {
     console.error("[signup] Stripe error", e);
     return NextResponse.json({ error: "payment unavailable" }, { status: 502 });

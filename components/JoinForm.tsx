@@ -63,6 +63,46 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   // The form is split into small pages with a progress bar, so it never feels long.
   const [page, setPage] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
+  // Back from Stripe (their Back arrow, or the phone's/browser's back): put her on the last step with the receipt, everything still filled in.
+  const resume = useRef<{ url: string; sig: string } | null>(null);
+  const formSig = (f: HTMLFormElement) => JSON.stringify(Array.from(new FormData(f).entries()).filter(([, v]) => typeof v === "string"));
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("paid") === "1") { try { sessionStorage.removeItem("wma_join"); } catch {} return; }
+    const restore = () => {
+      let sv: { at: number; entries: [string, string][]; answers: (number | null)[]; promo: string | null; url: string; sig: string } | null = null;
+      try { sv = JSON.parse(sessionStorage.getItem("wma_join") || "null"); } catch {}
+      if (!sv || Date.now() - sv.at > 60 * 60 * 1000) return;
+      const nav = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+      if (q.get("cancelled") !== "1" && nav !== "back_forward") return;
+      const f = formRef.current; if (!f) return;
+      const saved = sv;
+      setAnswers(saved.answers); if (saved.promo) setPromo(saved.promo);
+      const apply = (only?: string) => {
+        const seen = new Set<string>();
+        for (const [k, v] of saved.entries) {
+          if (only ? k !== only : k === "speaks") continue;
+          const els = Array.from(f.querySelectorAll<HTMLInputElement>(`[name="${k}"]`));
+          for (const el of els) {
+            if (el.type === "radio" || el.type === "checkbox") { if (el.value === v && !el.checked) el.click(); }
+            else if (!seen.has(k)) {
+              seen.add(k);
+              const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+              Object.getOwnPropertyDescriptor(proto, "value")?.set?.call(el, v);
+              el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+        }
+      };
+      apply("speaks");
+      setTimeout(() => { apply(); setTimeout(() => { apply(); resume.current = { url: saved.url, sig: formRef.current ? formSig(formRef.current) : saved.sig }; setPage(PAGES - 1); setState("idle");
+        document.getElementById("join")?.scrollIntoView({ block: "start" }); }, 150); }, 150);
+    };
+    restore();
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) { setState("idle"); } };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [fieldOther, setFieldOther] = useState(false);
   const [hopeOther, setHopeOther] = useState(false);
   const [foundOther, setFoundOther] = useState(false);
@@ -94,6 +134,8 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
     if (page < PAGES - 1) { next(); return; }
     if (!form.checkValidity()) { const bad = form.querySelector<HTMLElement>(":invalid"); const pg = bad?.closest<HTMLElement>("[data-page]")?.dataset.page; if (pg) setPage(Number(pg)); setTimeout(() => form.reportValidity(), 50); return; }
     if (!type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); form.querySelector("#quiz")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    // Came back from Stripe and changed nothing: pay for the same sign-up instead of signing up twice.
+    if (resume.current && resume.current.sig === formSig(form)) { setState("sending"); window.location.href = resume.current.url; return; }
     const fd = new FormData(form);
     const body = {
       name: fd.get("name"), email: fd.get("email"), age: fd.get("age"), language: fd.get("language"), speaks: fd.get("speaks"),
@@ -142,7 +184,10 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
       }
       const data = res.ok ? await res.json().catch(() => ({})) : null;
       if (data?.already) setAlready(true);
-      if (data?.checkout_url) { window.location.href = data.checkout_url; return; }
+      if (data?.checkout_url) {
+        try { if (data.pay_url) sessionStorage.setItem("wma_join", JSON.stringify({ at: Date.now(), entries: JSON.parse(formSig(form)), answers, promo, url: data.pay_url, sig: formSig(form) })); } catch {}
+        window.location.href = data.checkout_url; return;
+      }
       setState(res.ok ? "ok" : "error");
     } catch {
       setState("error");

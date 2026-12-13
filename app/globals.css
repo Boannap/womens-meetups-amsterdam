@@ -200,7 +200,7 @@ section{position:relative}
 @media (max-width:900px){.qgrid{grid-template-columns:1fr}}
 /* join */
 .join-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
-form.join{background:var(--paper);border-radius:30px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;border:2px solid rgba(90,15,20,.1)}
+form.join{background:var(--paper);border-radius:30px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;border:2px solid rgba(90,15,20,.1)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
 label.l,legend{font-weight:700;font-size:.9rem;color:var(--wine)}
@@ -240,7 +240,7 @@ textarea{font:inherit;padding:.7em .9em;border-radius:14px;border:2px solid #e3d
 .ok{grid-column:1/-1;text-align:center;padding:30px 10px}
 .ok h3{font-family:var(--display);font-size:2.4rem;color:var(--wine)}
 .ok small{display:block;margin-top:14px;color:#9a7072}
-@media (max-width:900px){.join-grid{grid-template-columns:1fr}form.join{grid-template-columns:1fr;padding:24px}}
+@media (max-width:900px){.join-grid{grid-template-columns:minmax(0,1fr)}form.join{grid-template-columns:minmax(0,1fr);padding:24px}}
 /* faq */
 .faq{max-width:820px;margin:0 auto}
 .faq details{border-bottom:2px dashed rgba(90,15,20,.18);padding:6px 0}
@@ -596,3 +596,8 @@ footer .ft-k{display:block;opacity:.8}
 /* Dashboard: wisselen tussen Women's Meetups en Boanna's portfolio */
 .db-site{flex-wrap:wrap;margin:8px 0 6px}.db-site button{font-size:.9rem}
 .db-days{flex-wrap:wrap}
+
+/* Phone: nothing in the form may push the card wider than the screen (fieldsets and grid items default to their widest word). */
+#join fieldset{min-width:0}
+#join form,#join .fstep,#join .fstep>*{min-width:0;max-width:100%}
+.join-grid>*{min-width:0}

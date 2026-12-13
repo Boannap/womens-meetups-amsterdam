@@ -16,7 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!s || s.waitlist) return NextResponse.redirect(`${home}#join`, 302);
   if (s.paid) return NextResponse.redirect(`${home}?paid=1#join`, 302);
   const ua = req.headers.get("user-agent") || "";
-  if (!/bot|crawl|spider|preview|scan/i.test(ua)) await insert("site_events", [{ type: "mail", label: "paynudge:pay", path: "/pay", lang: l, device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: "mail", utm: "mail_paynudge" }]).catch(() => null);
+  if (u.searchParams.get("src") !== "form" && !/bot|crawl|spider|preview|scan/i.test(ua)) await insert("site_events", [{ type: "mail", label: "paynudge:pay", path: "/pay", lang: l, device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: "mail", utm: "mail_paynudge" }]).catch(() => null);
   const d = s.discount || 0;
   const p: Record<string, unknown> = {
     mode: "payment", client_reference_id: s.id, customer_email: s.email, locale: l,
