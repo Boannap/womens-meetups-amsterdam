@@ -65,6 +65,8 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const formRef = useRef<HTMLFormElement>(null);
   // Back from Stripe (their Back arrow, or the phone's/browser's back): put her on the last step with the receipt, everything still filled in.
   const resume = useRef<{ url: string; sig: string } | null>(null);
+  // Same date and e-mail as the sign-up she just made = the same booking (the phone field reformats itself, so compare only these).
+  const keyOf = (fd: FormData) => `${fd.get("event_id") || fd.get("event") || ""}|${String(fd.get("email") || "").trim().toLowerCase()}`;
   const formSig = (f: HTMLFormElement) => JSON.stringify(Array.from(new FormData(f).entries()).filter(([, v]) => typeof v === "string"));
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -95,7 +97,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
         }
       };
       apply("speaks");
-      setTimeout(() => { apply(); setTimeout(() => { apply(); resume.current = { url: saved.url, sig: formRef.current ? formSig(formRef.current) : saved.sig }; setPage(PAGES - 1); setState("idle");
+      setTimeout(() => { apply(); setTimeout(() => { apply(); resume.current = { url: saved.url, sig: formRef.current ? keyOf(new FormData(formRef.current)) : "" }; setPage(PAGES - 1); setState("idle");
         document.getElementById("join")?.scrollIntoView({ block: "start" }); }, 150); }, 150);
     };
     restore();
@@ -135,7 +137,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
     if (!form.checkValidity()) { const bad = form.querySelector<HTMLElement>(":invalid"); const pg = bad?.closest<HTMLElement>("[data-page]")?.dataset.page; if (pg) setPage(Number(pg)); setTimeout(() => form.reportValidity(), 50); return; }
     if (!type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); form.querySelector("#quiz")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     // Came back from Stripe and changed nothing: pay for the same sign-up instead of signing up twice.
-    if (resume.current && resume.current.sig === formSig(form)) { setState("sending"); window.location.href = resume.current.url; return; }
+    if (resume.current && resume.current.sig === keyOf(new FormData(form))) { setState("sending"); window.location.href = resume.current.url; return; }
     const fd = new FormData(form);
     const body = {
       name: fd.get("name"), email: fd.get("email"), age: fd.get("age"), language: fd.get("language"), speaks: fd.get("speaks"),

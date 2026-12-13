@@ -223,7 +223,7 @@ textarea{font:inherit;padding:.7em .9em;border-radius:14px;border:2px solid #e3d
 .promo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:16px;background:var(--pink);color:var(--wine);border:2px dashed rgba(90,15,20,.35);border-radius:6px;padding:10px 22px 8px;transform:rotate(-3deg);box-shadow:0 12px 20px -12px rgba(90,15,20,.5)}
 .promo small{font-family:var(--body,inherit);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .promo b{font-family:var(--display);font-size:1.5rem;line-height:1.05}
-.price-box .promo-row span:last-child{background:var(--pink);color:var(--wine);font-weight:700;border-radius:999px;padding:0 .6em}
+.price-box .promo-row span:last-child{background:var(--pink);color:var(--wine);font-weight:700;border-radius:999px;padding:.1em .7em;white-space:nowrap;align-self:center;flex:none}
 .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:28px}
 .quote{background:var(--paper);border-radius:24px;padding:26px 24px;border:2px solid rgba(90,15,20,.1);margin:0}
 .quote .stars{color:var(--tomato);letter-spacing:3px;font-size:.95rem;margin-bottom:8px}
