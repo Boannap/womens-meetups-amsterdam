@@ -358,7 +358,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
         <div className="r"><span>{t.pr_seat}</span><span>€{PRICE.seat}</span></div>
         <div className="r"><span>{t.pr_service}</span><span>€{PRICE.service}</span></div>
         <div className="r"><span>{t.pr_vat}</span><span>€{PRICE.vat}</span></div>
-        <div className="r t"><span>{t.pr_total}</span><span>€{PRICE.total}</span></div>
+        <div className="r t"><span>{t.pr_total}</span><span style={promo || invite ? { textDecoration: "line-through", opacity: 0.55 } : undefined}>€{PRICE.total}</span></div>
         {promo && !invite && <div className="r promo-row"><span>{lang === "nl" ? "Kortingscode " : "Discount code "}<button type="button" onClick={() => { navigator.clipboard?.writeText(promo).catch(() => {}); track("promo", "copied", undefined, promo.slice(0, 20)); }} title={lang === "nl" ? "Kopieer code" : "Copy code"} style={{ font: "inherit", fontWeight: 700, background: "none", border: "1px dashed currentColor", borderRadius: 8, padding: "0 6px", cursor: "pointer", color: "inherit" }}>{promo} ⧉</button></span><span>{promo.startsWith("GUEST-") ? (lang === "nl" ? "Gratis, je bent onze gast 💕" : "Free, you're our guest 💕") : "-10%"}</span></div>}
         {!promo && !invite && !ref && <div className="r promo-row" style={{ flexWrap: "wrap", gap: 8 }}>
           <input aria-label={lang === "nl" ? "Kortingscode" : "Discount code"} placeholder={lang === "nl" ? "Kortingscode?" : "Discount code?"} value={codeIn} onChange={(e) => { setCodeIn(e.target.value.toUpperCase()); setCodeErr(""); }} style={{ flex: "1 1 140px", minWidth: 0, padding: "8px 12px", borderRadius: 10, border: "1.5px dashed var(--pink)", font: "inherit", textTransform: "uppercase" }} />
@@ -366,6 +366,9 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
           {codeErr && <small role="alert" style={{ flexBasis: "100%", color: "var(--tomato)" }}>{codeErr}</small>}
         </div>}
         {(invite || ref) && <div className="r promo-row"><span>{lang === "nl" ? "Vriendinnenkorting" : "Friends discount"}</span><span>{invite ? `-${invite.pct}%` : (lang === "nl" ? "10% of 15%" : "10% or 15%")}</span></div>}
+        {(() => { const pct = invite ? invite.pct : promo ? 10 : 0; if (!pct) return null; const tot = Number(PRICE.total); const off = Math.round(tot * pct) / 100; const eur = (n: number) => "€" + (lang === "nl" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+          return <><div className="r"><span>{lang === "nl" ? `Korting (${pct}%)` : `Discount (${pct}%)`}</span><span>-{eur(off)}</span></div>
+          <div className="r t" style={{ borderTop: "2px solid currentColor", paddingTop: 8 }}><span>{lang === "nl" ? "Jij betaalt" : "You pay"}</span><span>{eur(tot - off)}</span></div></>; })()}
         <small>{t.pr_note}</small>
         <p className="pay-hint">{lang === "nl" ? <>💳 Het makkelijkst betaal je met <b>iDEAL | Wero</b>, direct via je eigen bank.</> : <>💳 Pay with <b>iDEAL | Wero</b> if you have a Dutch bank account, or with your card or Apple Pay.</>}</p>
       </div>}
