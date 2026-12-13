@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EVENTS, privacyPath, guidelinesPath, type Dict, type Lang } from "@/lib/site";
+import { EVENTS, privacyPath, guidelinesPath, dict, type Dict, type Lang } from "@/lib/site";
 import PhoneInput from "./PhoneInput";
 import { quizType, quizTraits, type TypeKey } from "@/lib/quiz";
 import { useSeats, isEventFull } from "@/lib/useSeats";
@@ -22,7 +22,11 @@ function linkify(text: string, lang: Lang) {
   return parts;
 }
 
-export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
+export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }) {
+  // The form follows the language she says she speaks: pick Dutch on the English site and the whole form switches to Dutch (and back).
+  const [formLang, setFormLang] = useState<Lang>(lang0);
+  const lang = formLang;
+  const t = formLang === lang0 ? t0 : dict(formLang);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [cancelled, setCancelled] = useState(false);
   // Back from Stripe: ?paid=1 shows the thank-you, ?cancelled=1 a short note above the form.
@@ -259,7 +263,7 @@ export default function JoinForm({ t, lang }: { t: Dict; lang: Lang }) {
       <div className="fstep" data-page="1" hidden={page !== 1}>
       <div className="field"><label className="l" htmlFor="fa">{t.j_age}</label><input id="fa" name="age" type="number" inputMode="numeric" min={18} max={99} placeholder={t.j_age_ph} required /></div>
       <fieldset className="field full"><legend>{lang === "nl" ? "Welke taal spreek je zelf het liefst?" : "Which language do you speak most comfortably?"}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Hierin sturen we je ook onze mails." : "We'll also send you our e-mails in this language."}</p>
-        <div className="pills">{([["nl", lang === "nl" ? "Nederlands" : "Dutch"], ["en", lang === "nl" ? "Engels" : "English"], ["other", lang === "nl" ? "Een andere taal" : "Another language"]] as const).map(([v, o], i) => (<label key={v}><input type="radio" name="speaks" value={v} required={i === 0} /><span>{o}</span></label>))}</div></fieldset>
+        <div className="pills">{([["nl", lang === "nl" ? "Nederlands" : "Dutch"], ["en", lang === "nl" ? "Engels" : "English"], ["other", lang === "nl" ? "Een andere taal" : "Another language"]] as const).map(([v, o], i) => (<label key={v}><input type="radio" name="speaks" value={v} required={i === 0} defaultChecked={formLang !== lang0 && v === formLang} onChange={() => { if (v === "nl" || v === "en") setFormLang(v); }} /><span>{o}</span></label>))}</div></fieldset>
       <fieldset className="field full"><legend>{t.j_lang}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Niet welke taal je spreekt, maar aan wat voor tafel je graag zit." : "Not which language you speak, but which table you'd like to sit at."}</p>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
       <div className="field full">
         <label className="l" htmlFor="ff">{t.j_field}</label>
