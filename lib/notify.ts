@@ -111,8 +111,8 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   const rows: [string, string][] = [
     ["Meetup", meetupNl(eventId)],
     ["Kortingscode", p.promo_code && !guestCode ? `${p.promo_code} (${p.discount_pct ?? 0}% korting)` : ""],
-    ["Genodigde", guestCode ? `JA, gratis (${guestCode})` : "nee"],
-    ["Genodigden op deze datum", String(guests)],
+    ["Genodigde", guestCode ? `JA, gratis (${guestCode})` : ""],
+    ["Genodigden op deze datum", guestCode ? String(guests) : ""],
     [kind === "paid" ? "Betaald op" : "Aangemeld op", whenNl(kind === "paid" ? p.paid_at : p.created_at)],
     ...(kind === "paid" && p.amount_cents ? [["Bedrag", `€${(p.amount_cents / 100).toFixed(2).replace(".", ",")}${p.discount_pct ? (p.promo_code ? ` (${p.discount_pct}% korting met code ${p.promo_code})` : ` (${p.discount_pct}% vriendinnenkorting)`) : ""}`] as [string, string]] : []),
     ["Naam", `${name}${p.age ? `, ${p.age}` : ""}`],
