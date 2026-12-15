@@ -110,7 +110,7 @@ export async function sendPromoGifts() {
 }
 
 /** Monday digest for Boanna (to hello@ only): who to follow up. Sent once per week by the daily cron. */
-type P = { name: string; email: string; phone?: string | null; event?: string; code?: string; clicks?: number; seen?: number; copied?: number; paid?: boolean; waitlist?: boolean };
+type P = { name: string; email: string; phone?: string | null; event?: string; code?: string; clicks?: number; seen?: number; copied?: number; paid?: boolean; waitlist?: boolean; guest?: string | null };
 export async function sendWeeklyDigest(force = false) {
   const d = await rpc<{ promo: P[]; unpaid: P[]; waitlist: P[]; new: P[] } | null>("weekly_digest", { p_token: token(), p_force: force });
   if (!d) return 0;
@@ -123,7 +123,7 @@ export async function sendWeeklyDigest(force = false) {
 ${sec("Kortingscode nog niet gebruikt", "Kregen een kortingscode maar boekten nog niet. Klikte ze wel? Dan is een appje of mailtje extra waard.", d.promo.map((p) => `${who(p)}<br><small>Code ${esc(p.code)} · ${p.clicks ? `${p.clicks}x geklikt in mail` : "nog niet geklikt"}${p.seen ? ` · ${p.seen}x boekpagina bekeken` : ""}${p.copied ? " · code gekopieerd" : ""}</small>`))}
 ${sec("Aangemeld maar niet betaald", "Begonnen met boeken maar rondden de betaling niet af.", d.unpaid.map((p) => `${who(p)} · ${esc(p.event)}`))}
 ${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doet veel.", d.waitlist.map((p) => `${who(p)} · ${esc(p.event)}`))}
-${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${esc(p.event)} · ${p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
+${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${esc(p.event)} · ${p.guest ? `<b style="color:#B03A57">💌 GAST, gratis via uitnodiging (${esc(p.guest)}), heeft niet betaald</b>` : p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
 <p style="margin-top:24px;color:#999;font-size:12px">Automatisch elke maandagochtend. Telefoonnummers openen WhatsApp.</p></div>`;
   const ld = await rpc<{ started: number; finished: number; nudged: number; came_back: number; open: { name: string; email: string; page: number; event: string; nudged: boolean }[] } | null>("lead_digest", { p_token: token() }).catch(() => null);
   const PAGES = ["Jouw meetup", "Over jou", "Quiz", "Contact", "Afronden"];
