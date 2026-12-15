@@ -21,7 +21,12 @@ type Ev = { id: string; date: string; end?: string; cafe?: string; address?: str
 const evById = (id: string) => (events as Ev[]).find((e) => e.id === id);
 const token = () => process.env.PAYMENT_WEBHOOK_TOKEN ?? "";
 
-async function resend(to: string, subject: string, html: string) {
+/** Every participant mail from hello@ is logged, so Boanna sees it in her dashboard. */
+async function logMail(email: string, name: string, kind: string, subject: string, ref = "") {
+  await rpc("log_mail", { p_token: token(), p_email: email, p_name: name, p_kind: kind, p_subject: subject, p_ref: ref }).catch(() => null);
+}
+
+async function resend(to: string, subject: string, html: string, log?: { name: string; kind: string; ref?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key || !to) return false;
   const r = await fetch("https://api.resend.com/emails", {
@@ -30,6 +35,7 @@ async function resend(to: string, subject: string, html: string) {
     body: JSON.stringify({ from: FROM, to: [to], reply_to: INBOX, headers: UNSUB, subject, html }),
   }).catch(() => null);
   if (!r || !r.ok) { console.error("[customerMail]", to, r?.status, r ? await r.text() : "network"); return false; }
+  if (log) await logMail(to, log.name, log.kind, subject, log.ref);
   return true;
 }
 
@@ -53,7 +59,7 @@ export async function sendDue(kind: Kind, eventId?: string) {
   for (const w of list) {
     const m = build(kind, w);
     if (!m) continue;
-    if (await resend(w.email, m.subject, m.html)) {
+    if (await resend(w.email, m.subject, m.html, { name: w.name, kind, ref: w.event_id })) {
       await rpc("mail_mark", { p_token: token(), p_id: w.id, p_kind: kind });
       sent++;
     }
@@ -105,7 +111,7 @@ export async function sendPromoGifts() {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
     }).catch(() => null) : null;
-    if (r?.ok) { await rpc("promo_mailed", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[gift]", g.code, r?.status);
+    if (r?.ok) { await logMail(g.email, g.name, "gift", subject, g.code); await rpc("promo_mailed", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[gift]", g.code, r?.status);
   }
   return sent;
 }
@@ -139,9 +145,8 @@ ${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doe
 ${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${ev(p.event)} · ${p.guest ? `<b style="color:#B03A57">💌 GAST, gratis via uitnodiging (${esc(p.guest)}), heeft niet betaald</b>` : p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
 <p style="margin-top:24px;color:#999;font-size:12px">Automatisch elke maandagochtend. Telefoonnummers openen WhatsApp.</p></div>`;
   const ld = await rpc<{ started: number; finished: number; nudged: number; came_back: number; open: { name: string; email: string; page: number; event: string; nudged: boolean }[] } | null>("lead_digest", { p_token: token() }).catch(() => null);
-  const PAGES = ["Jouw meetup", "Over jou", "Quiz", "Contact", "Afronden"];
   const leadHtml = ld ? `<h3 style="margin:22px 0 4px;color:#5A0F14">Aanmeldformulier deze week</h3><p style="margin:0 0 8px">${ld.started} begonnen · ${ld.finished} afgemaakt · ${ld.nudged} herinnering gekregen · <b>${ld.came_back} kwamen daarna toch terug</b></p>`
-    + sec("Begonnen maar niet afgemaakt", "Lieten hun e-mail achter maar stopten halverwege. Ze krijgen automatisch 1 herinnering.", ld.open.map((l) => `${who({ name: l.name || "(geen naam)", email: l.email })} · gestopt bij ${PAGES[Math.min(l.page, 4)] ?? "?"}${l.event ? ` · ${esc(l.event)}` : ""}${l.nudged ? " · herinnering gestuurd" : ""}`)) : "";
+ : "";
   const html2 = html.replace("<p style=\"margin-top:24px", leadHtml + "<p style=\"margin-top:24px");
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
@@ -166,7 +171,7 @@ export async function sendPayNudges() {
       body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
         html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang), hot: hot[s.event_id] ?? 0 }) }),
     }).catch(() => null);
-    if (r?.ok) { await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+    if (r?.ok) { await logMail(s.email, s.name, "paynudge", lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕", s.event_id); await rpc("pay_nudged", { p_token: token(), p_id: s.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
 }
@@ -185,7 +190,7 @@ export async function sendLeadNudges() {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
     }).catch(() => null);
-    if (r?.ok) { await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+    if (r?.ok) { await logMail(l.email, l.name, "leadnudge", lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", l.event_id ?? ""); await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
 }
@@ -204,7 +209,7 @@ export async function sendCodeReminders() {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", html: mailCodeReminder(lang, { name: g.name, code: g.code, base, until }) }),
     }).catch(() => null);
-    if (r?.ok) { await rpc("code_reminded", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+    if (r?.ok) { await logMail(g.email, g.name, "codereminder", lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", g.code); await rpc("code_reminded", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
 }

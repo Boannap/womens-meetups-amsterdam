@@ -374,6 +374,8 @@ export default function Dashboard() {
         </div>
       )}
 
+      <MailLog mails={data.mails || []} />
+
       {(data.contacts || []).length > 0 && (
         <div className="db-advice db-partners">
           <h3>Berichten via het contactformulier ✉️</h3>
@@ -556,3 +558,41 @@ function PhotoInbox({ pw }: { pw: string }) {
   );
 }
 
+const MAIL_KINDS: Record<string, string> = {
+  confirm: "Bevestiging na betaling", waitlist: "Wachtlijst-bevestiging", reminder: "Herinnering 1 week voor", details: "Café-details (2 dagen voor)",
+  morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap",
+};
+function MailLog({ mails }: { mails: any[] }) {
+  const [kind, setKind] = useState("");
+  const [all, setAll] = useState(false);
+  const [q, setQ] = useState("");
+  const list = mails.filter((m) => (!kind || m.kind === kind) && (!q || `${m.name} ${m.email}`.toLowerCase().includes(q.toLowerCase())));
+  const shown = all ? list : list.slice(0, 25);
+  const counts = mails.reduce((a: Record<string, number>, m) => ((a[m.kind] = (a[m.kind] || 0) + 1), a), {});
+  const dt = (x: string) => new Date(x).toLocaleString("nl-NL", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" });
+  const ref = (r?: string) => (/^\d{4}-\d{2}-\d{2}$/.test(r || "") ? new Date(r + "T12:00:00").toLocaleDateString("nl-NL", { day: "numeric", month: "short" }) : r || "");
+  return (
+    <div className="db-advice db-partners">
+      <h3>Verzonden mails vanaf hello@ 📬</h3>
+      <p style={{ margin: "0 0 10px", fontSize: 14, opacity: 0.8 }}>Alle automatische mails aan deelnemers ({mails.length}). Ze staan niet in je Gmail bij Verzonden, omdat de website ze zelf verstuurt. Antwoorden komen gewoon in je hello@-inbox.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "0 0 12px" }}>
+        <select value={kind} onChange={(e) => setKind(e.target.value)} style={{ padding: "6px 10px", borderRadius: 10 }}>
+          <option value="">Alle soorten</option>
+          {Object.entries(MAIL_KINDS).filter(([k]) => counts[k]).map(([k, v]) => <option key={k} value={k}>{v} ({counts[k]})</option>)}
+        </select>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek op naam of e-mail" style={{ padding: "6px 10px", borderRadius: 10, minWidth: 0, flex: "1 1 160px" }} />
+      </div>
+      {list.length === 0 ? <p style={{ opacity: 0.7 }}>Nog geen mails gevonden.</p> : (
+        <ul className="db-list">
+          {shown.map((m, i) => (
+            <li key={i}>
+              <b>{m.name || "(geen naam)"}</b> · <a href={`mailto:${m.email}`}>{m.email}</a><br />
+              <small>{dt(m.at)} · <b>{MAIL_KINDS[m.kind] ?? m.kind}</b>{m.ref ? ` · ${ref(m.ref)}` : ""}{m.subject ? ` · ${m.subject}` : ""}</small>
+            </li>
+          ))}
+        </ul>
+      )}
+      {list.length > 25 && <button className="db-toggle" onClick={() => setAll(!all)}>{all ? "Toon minder" : `Toon alle ${list.length}`}</button>}
+    </div>
+  );
+}
