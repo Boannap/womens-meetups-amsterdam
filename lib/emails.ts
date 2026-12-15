@@ -299,6 +299,27 @@ export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; ba
   return layout(lang, nl ? "Een klein cadeautje: 10% korting op je plek aan tafel" : "A little gift: 10% off your seat at the table", body, true, "gift", d.code);
 }
 
+// Automatic, once: got a personal code, hasn't booked yet. "One last step".
+export function mailCodeReminder(lang: Lang, d: { name: string; code: string; base: string; until: string }) {
+  const nl = lang === "nl";
+  const first = firstName(d.name) || (nl ? "Hoi" : "Hi");
+  const book = `${d.base}/go/book?m=codereminder&c=${encodeURIComponent(d.code)}`;
+  const body = (nl ? [
+    h1(`${first}, nog één laatste stap 💕`),
+    p(`Je kortingscode staat nog voor je klaar! Kies je zondag (10 januari of 7 februari) en rond je aanmelding af. Met de knop staat je <b>10% korting</b> er al in.`),
+    `<p style="margin:6px 0 10px">${btn(book, "Kies je zondag")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Je persoonlijke code <b>${d.code}</b> geldt tot en met ${d.until}. Vragen? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
+    p("Ik zie je heel graag aan tafel ☕"),
+  ] : [
+    h1(`${first}, just one last step 💕`),
+    p(`Your discount code is still waiting for you! Choose your Sunday (10 January or 7 February) and finish your sign-up. The button already has your <b>10% off</b> filled in.`),
+    `<p style="margin:6px 0 10px">${btn(book, "Choose your Sunday")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Your personal code <b>${d.code}</b> is valid until ${d.until}. Questions? Just reply to this e-mail, I read everything myself.</span>`),
+    p("I'd love to welcome you at the table ☕"),
+  ]).join("\n");
+  return layout(lang, nl ? "Je kortingscode staat nog voor je klaar" : "Your discount code is still waiting for you", body, true, "codereminder", d.code);
+}
+
 // Automatic: she reached payment but it didn't come through (sent once, ~next morning).
 export function mailPayNudge(lang: Lang, d: { name: string; event_id: string; link: string; hot?: number }) {
   const nl = lang === "nl";

@@ -1,11 +1,12 @@
 /**
  * Mails to participants. Boanna approved these as part of the website (25 Nov 2026):
  * confirmation after payment, waitlist confirmation, a reminder 1 week before, café details 2 days before, the morning itself, review the day after.
+ * Since 15 Dec 2026 also automatic follow-ups (Boanna: "Stuur gewoon automatisch herinneringen"): up to 3 pay reminders, 2 reminders for unfinished forms, 1 reminder for an unused personal code.
  * Every mail is sent once per person (tracked in signups.mail_*_at) and replies go to hello@.
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -110,20 +111,32 @@ export async function sendPromoGifts() {
 }
 
 /** Monday digest for Boanna (to hello@ only): who to follow up. Sent once per week by the daily cron. */
-type P = { name: string; email: string; phone?: string | null; event?: string; code?: string; clicks?: number; seen?: number; copied?: number; paid?: boolean; waitlist?: boolean; guest?: string | null };
+type P = { name: string; email: string; phone?: string | null; event?: string; code?: string; clicks?: number; seen?: number; copied?: number; paid?: boolean; waitlist?: boolean; guest?: string | null; nudges?: number; last?: string | null; next?: string | null; mailed?: string | null; reminded?: string | null; until?: string; page?: number };
 export async function sendWeeklyDigest(force = false) {
-  const d = await rpc<{ promo: P[]; unpaid: P[]; waitlist: P[]; new: P[] } | null>("weekly_digest", { p_token: token(), p_force: force });
+  const d = await rpc<{ promo: P[]; unpaid: P[]; leads: P[]; waitlist: P[]; new: P[] } | null>("weekly_digest", { p_token: token(), p_force: force });
   if (!d) return 0;
+  d.leads ??= [];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const wa = (p?: string | null) => (p ? `<a href="https://wa.me/${p.replace(/\D/g, "")}">${esc(p)}</a>` : "<span style='color:#999'>geen nummer</span>");
-  const who = (p: P) => `<b>${esc(p.name)}</b> · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a> · ${wa(p.phone)}`;
-  const sec = (title: string, tip: string, rows: string[]) => `<h3 style="margin:22px 0 4px;color:#5A0F14">${title} (${rows.length})</h3><p style="margin:0 0 8px;color:#777;font-size:13px">${tip}</p>${rows.length ? `<ul style="padding-left:18px;margin:0">${rows.map((r) => `<li style="margin:0 0 6px">${r}</li>`).join("")}</ul>` : "<p style='color:#999;margin:0'>Niemand 🎉</p>"}`;
+  const who = (p: P) => `<b>${esc(p.name)}</b> · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.phone !== undefined ? ` · ${wa(p.phone)}` : ""}`;
+  const dag = (x?: string | null) => (x ? new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Amsterdam" }).format(new Date(x)) : "");
+  const ev = (x?: string) => (x ? dag(x + "T12:00:00+01:00") : "");
+  const next = (x?: string | null) => (x ? (new Date(x).getTime() <= Date.now() + 3600e3 ? "volgende automatische herinnering: <b>vandaag</b>" : `volgende automatische herinnering: <b>${dag(x)}</b>`) : "<b>alle automatische herinneringen gehad</b>");
+  const sec = (title: string, tip: string, rows: string[]) => `<h3 style="margin:22px 0 4px;color:#5A0F14">${title} (${rows.length})</h3><p style="margin:0 0 8px;color:#777;font-size:13px">${tip}</p>${rows.length ? `<ul style="padding-left:18px;margin:0">${rows.map((r) => `<li style="margin:0 0 8px">${r}</li>`).join("")}</ul>` : "<p style='color:#999;margin:0'>Niemand 🎉</p>"}`;
+  // Kansen: alle automatische mails gehad, maar wel interesse getoond. Hier helpt een persoonlijk appje of mailtje.
+  const kansen: string[] = [
+    ...d.promo.filter((p) => p.reminded && ((p.clicks ?? 0) + (p.seen ?? 0) > 0)).map((p) => `${who(p)}<br><small>Klikte/keek naar haar code ${esc(p.code)} maar boekte nog niet, herinnering al gehad. Code geldig t/m ${dag(p.until)}. <b>Tip: persoonlijk appje.</b></small>`),
+    ...d.unpaid.filter((p) => !p.next && !p.code).map((p) => `${who(p)} · ${ev(p.event)}<br><small>Was al bij de betaling, kreeg ${p.nudges}x een herinnering. <b>Tip: persoonlijk appje of vragen of er iets misging.</b></small>`),
+    ...d.leads.filter((p) => !p.next && (p.page ?? 0) >= 2).map((p) => `${who(p)}<br><small>Kwam tot stap ${(p.page ?? 0) + 1} van 5, kreeg ${p.nudges}x een herinnering. <b>Tip: persoonlijk mailtje.</b></small>`),
+  ];
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#3A1A1C;max-width:640px">
-<h2 style="color:#5A0F14;margin:0 0 4px">Weekoverzicht Women's Meetups ☕</h2><p style="margin:0;color:#777">Wie je deze week niet wilt verliezen.</p>
-${sec("Kortingscode nog niet gebruikt", "Kregen een kortingscode maar boekten nog niet. Klikte ze wel? Dan is een appje of mailtje extra waard.", d.promo.map((p) => `${who(p)}<br><small>Code ${esc(p.code)} · ${p.clicks ? `${p.clicks}x geklikt in mail` : "nog niet geklikt"}${p.seen ? ` · ${p.seen}x boekpagina bekeken` : ""}${p.copied ? " · code gekopieerd" : ""}</small>`))}
-${sec("Aangemeld maar niet betaald", "Begonnen met boeken maar rondden de betaling niet af.", d.unpaid.map((p) => `${who(p)} · ${esc(p.event)}`))}
-${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doet veel.", d.waitlist.map((p) => `${who(p)} · ${esc(p.event)}`))}
-${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${esc(p.event)} · ${p.guest ? `<b style="color:#B03A57">💌 GAST, gratis via uitnodiging (${esc(p.guest)}), heeft niet betaald</b>` : p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
+<h2 style="color:#5A0F14;margin:0 0 4px">Weekoverzicht Women's Meetups ☕</h2><p style="margin:0;color:#777">Wie je deze week niet wilt verliezen. Herinneringen gaan automatisch vanaf hello@; hieronder zie je wie wat kreeg en wanneer de volgende komt.</p>
+${sec("✨ Kansen: hier helpt een persoonlijk berichtje", "Alle automatische herinneringen gehad, maar wel interesse getoond.", kansen)}
+${sec("Kortingscode nog niet gebruikt", "Kregen een persoonlijke kortingscode maar boekten nog niet.", d.promo.map((p) => `${who(p)}<br><small>Code ${esc(p.code)} (t/m ${dag(p.until)}) · gestuurd ${dag(p.mailed)} · ${p.clicks ? `${p.clicks}x geklikt in mail` : "nog niet geklikt"}${p.seen ? ` · ${p.seen}x boekpagina bekeken` : ""}${p.copied ? " · code gekopieerd" : ""}<br>${p.reminded ? `herinnering &ldquo;laatste stap&rdquo; gestuurd ${dag(p.reminded)}` : next(p.next)}</small>`))}
+${sec("Aangemeld maar niet betaald", "Kwamen tot de betaling maar rondden die niet af. Gasten staan hier niet in, die betalen niet.", d.unpaid.map((p) => `${who(p)} · ${ev(p.event)}<br><small>${p.nudges ?? 0} van 3 betaalherinneringen gehad${p.last ? ` (laatste ${dag(p.last)})` : ""} · ${p.code ? `krijgt in plaats daarvan de herinnering voor code ${esc(p.code)}` : next(p.next)}</small>`))}
+${sec("Formulier niet afgemaakt", "Vulden hun e-mail in maar maakten het formulier niet af.", d.leads.map((p) => `${who(p)} · ${ev(p.event)}<br><small>Gestopt bij stap ${(p.page ?? 0) + 1} van 5 · ${p.nudges ?? 0} van 2 herinneringen gehad${p.last ? ` (laatste ${dag(p.last)})` : ""} · ${next(p.next)}</small>`))}
+${sec("Op de wachtlijst", "Hoop op een plek. Even laten weten dat je ze ziet doet veel.", d.waitlist.map((p) => `${who(p)} · ${ev(p.event)}`))}
+${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d.new.map((p) => `${who(p)} · ${ev(p.event)} · ${p.guest ? `<b style="color:#B03A57">💌 GAST, gratis via uitnodiging (${esc(p.guest)}), heeft niet betaald</b>` : p.waitlist ? "wachtlijst" : p.paid ? "betaald ✓" : "nog niet betaald"}`))}
 <p style="margin-top:24px;color:#999;font-size:12px">Automatisch elke maandagochtend. Telefoonnummers openen WhatsApp.</p></div>`;
   const ld = await rpc<{ started: number; finished: number; nudged: number; came_back: number; open: { name: string; email: string; page: number; event: string; nudged: boolean }[] } | null>("lead_digest", { p_token: token() }).catch(() => null);
   const PAGES = ["Jouw meetup", "Over jou", "Quiz", "Contact", "Afronden"];
@@ -173,6 +186,25 @@ export async function sendLeadNudges() {
       body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("lead_nudged", { p_token: token(), p_id: l.id }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
+  }
+  return sent;
+}
+
+/** Automatic, once per personal code: got a WL code 4+ days ago, hasn't booked. "One last step". */
+export async function sendCodeReminders() {
+  const list = (await rpc<{ code: string; email: string; name: string; lang: string; until: string }[]>("code_reminder_due", { p_token: token() })) ?? [];
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  let sent = 0;
+  for (const g of list) {
+    const lang: Lang = g.lang === "nl" ? "nl" : "en";
+    const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+    const until = new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Amsterdam" }).format(new Date(new Date(g.until).getTime() - 1000));
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", html: mailCodeReminder(lang, { name: g.name, code: g.code, base, until }) }),
+    }).catch(() => null);
+    if (r?.ok) { await rpc("code_reminded", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
   return sent;
 }
