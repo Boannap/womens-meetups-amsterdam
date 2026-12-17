@@ -374,6 +374,7 @@ export default function Dashboard() {
         </div>
       )}
 
+      <NewsStats news={data.news || []} />
       <MailLog mails={data.mails || []} subs={data.subs} />
 
       {(data.contacts || []).length > 0 && (
@@ -562,6 +563,28 @@ const MAIL_KINDS: Record<string, string> = {
   confirm: "Bevestiging na betaling", waitlist: "Wachtlijst-bevestiging", reminder: "Herinnering 1 week voor", details: "Café-details (2 dagen voor)",
   morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst", newsletter: "Sunday Sips (nieuwsbrief)",
 };
+const NEWS_LINKS: Record<string, string> = { book: "Plek boeken", video: "Video / reel", review: "Review", cafetip: "Café-tip", story: "Meetup-verhaal", share: "Doorsturen naar vriendin", community: "Facebook-community", "ig-photos": "Instagram-foto's", "ig-link": "Instagram-link", "f-ig": "Instagram (onderaan)", "f-boanna": "Boanna (onderaan)", "f-fb": "Facebook (onderaan)", "f-linkedin": "LinkedIn", boanna: "Volg Boanna", "boanna-photo": "Foto Boanna", tip2: "Tip 2", tip3: "Tip 3" };
+function NewsStats({ news }: { news: any[] }) {
+  if (!news.length) return null;
+  return (
+    <div className="db-advice db-partners">
+      <h3>Sunday Sips: wat werd er aangeklikt? ☕</h3>
+      <p style={{ margin: "0 0 10px", fontSize: 14, opacity: 0.8 }}>Per nieuwsbrief: aan hoeveel meiden verstuurd en welke knoppen ze aanklikten. Zonder cookies of verborgen pixel, alleen kliks.</p>
+      {news.map((n) => {
+        const links = Object.entries(n.links || {}).sort((a: any, b: any) => b[1] - a[1]);
+        const pct = n.sent ? Math.round((Number(n.clicks) / Number(n.sent)) * 100) : 0;
+        return (
+          <div key={n.send_at} style={{ padding: "10px 0", borderTop: "1px solid rgba(110,16,24,.12)" }}>
+            <b>{new Date(n.send_at).toLocaleDateString("nl-NL", { day: "numeric", month: "short", timeZone: "Europe/Amsterdam" })}</b> · {n.title}
+            <div style={{ fontSize: 14, margin: "4px 0" }}>{n.status === "approved" ? "Nog niet verstuurd" : `Verstuurd aan ${n.sent} · ${n.clicks} kliks (${pct}% per mail) · ${n.mobile} op telefoon`}</div>
+            {links.length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{links.map(([k, v]) => <span key={k} className="db-pill" style={{ background: "#FBEFF2", borderRadius: 99, padding: "3px 10px", fontSize: 13 }}>{NEWS_LINKS[k] || k}: <b>{String(v)}</b></span>)}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function MailLog({ mails, subs }: { mails: any[]; subs?: any }) {
   const [kind, setKind] = useState("");
   const [all, setAll] = useState(false);

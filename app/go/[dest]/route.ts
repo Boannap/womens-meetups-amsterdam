@@ -19,12 +19,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ dest: st
   const base = nl ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
   const c = (u.searchParams.get("c") || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 30) || null;
   const m = (u.searchParams.get("m") || "mail").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
-  const to = (DEST[dest] ?? DEST.home)(base, c);
+  // Any tracked link from the newsletter: only to our own sites, our socials or a mail to hello@ (no open redirect).
+  let to = (DEST[dest] ?? DEST.home)(base, c);
+  let label = DEST[dest] ? dest : "home";
+  if (dest === "link") {
+    const raw = u.searchParams.get("u") || "";
+    const ok = /^mailto:(hello@womensmeetupsinamsterdam\.com)?\?/i.test(raw) || /^https:\/\/((www\.)?instagram\.com|(www\.)?facebook\.com|(www\.)?linkedin\.com|womensmeetupsinamsterdam\.(nl|com))(\/|$)/i.test(raw);
+    to = ok ? raw : base;
+    label = (u.searchParams.get("l") || "link").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
+  }
   const ua = req.headers.get("user-agent") || "";
   if (!/bot|crawl|spider|preview|scan|proofpoint|mimecast|barracuda|googleimageproxy/i.test(ua)) {
     if (dest === "paage") await insert("site_events", [{ type: "click", label: `paage:${m}`, path: "/me", lang: nl ? "nl" : "en", device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: m, utm: `paage_${m}` }]).catch(() => null);
-    else await insert("site_events", [{ type: "mail", label: `${m}:${DEST[dest] ? dest : "home"}`, variant: c, path: `/go/${dest}`, lang: nl ? "nl" : "en",
+    else await insert("site_events", [{ type: "mail", label: `${m}:${label}`, variant: c, path: `/go/${dest}`, lang: nl ? "nl" : "en",
       device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: "mail", utm: `mail_${m}` }]).catch(() => null);
   }
-  return NextResponse.redirect(to, 302);
+  return to.startsWith("mailto:") ? new NextResponse(null, { status: 302, headers: { Location: to } }) : NextResponse.redirect(to, 302);
 }

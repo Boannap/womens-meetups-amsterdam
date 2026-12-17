@@ -273,7 +273,7 @@ export async function sendNewsletters() {
     const subject = lang === "nl" ? d.subject_nl : d.subject_en;
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en }) }),
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en, issueId: d.id }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("newsletter_delivered", { p_token: token(), p_issue: d.id, p_email: g.email }).catch(() => null); await logMail(g.email, g.name ?? "", "newsletter", subject, d.id); sent++; }
     await new Promise((ok) => setTimeout(ok, 600));
