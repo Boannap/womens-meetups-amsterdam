@@ -36,7 +36,7 @@ export function signature(lang: Lang = "nl") {
 <td style="vertical-align:middle">
 <img src="${MAIL_BASE}/mail/handtekening.png" width="150" height="50" alt="Boanna" style="display:block;margin:0 0 2px -4px">
 <div style="${sans};font-size:13px;color:${C.soft}">${role} · Women's Meetups in Amsterdam</div>
-<div style="${sans};font-size:13px;margin-top:4px"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a> · <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
+<div style="${sans};font-size:13px;margin-top:4px;word-break:break-word;overflow-wrap:anywhere"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a> · <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
 <div style="${sans};font-size:13px;margin-top:2px;color:${C.soft}">Love to be in touch! <a href="https://www.instagram.com/boannap" style="color:${C.tomato};text-decoration:none">@boannap</a></div>
 </td></tr></table>`;
 }
@@ -52,7 +52,7 @@ const time = (iso: string, lang: Lang) => fmt(iso, lang, { hour: "2-digit", minu
 const ig = (lang: Lang) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.wine};border-radius:16px;margin:22px 0 4px"><tr><td style="padding:20px 22px" align="center">
 <div style="${font};font-size:22px;font-weight:700;color:${C.pink};margin-bottom:6px">${lang === "nl" ? "Volg ons op Instagram" : "Follow us on Instagram"}</div>
 <div style="${sans};font-size:14px;line-height:1.45;color:${C.cream};margin-bottom:14px">${lang === "nl" ? "Zie nieuwe vriendschappen ontstaan ✨" : "See new friendships happen ✨"}</div>
-<a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:12px 18px;border-radius:999px;white-space:nowrap">@womensmeetupsinamsterdam</a>
+<a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:13px;text-decoration:none;padding:11px 14px;border-radius:999px;word-break:break-all">@womensmeetupsinamsterdam</a>
 </td></tr></table>`;
 
 function layout(lang: Lang, preheader: string, body: string, withIg = true, m = "mail", c?: string) {
@@ -62,7 +62,7 @@ function layout(lang: Lang, preheader: string, body: string, withIg = true, m = 
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.cream}"><tr><td align="center" style="padding:28px 14px">
 <table width="560" cellpadding="0" cellspacing="0" role="presentation" style="max-width:560px;width:100%">
 <tr><td align="center" style="padding-bottom:18px"><img src="${MAIL_BASE}/mail/logo.png" width="84" height="84" alt="Women's Meetups in Amsterdam" style="display:block;border-radius:50%"></td></tr>
-<tr><td style="background:${C.paper};border-radius:22px;padding:34px 32px;${sans};font-size:16px;line-height:1.6;color:${C.ink}">
+<tr><td style="background:${C.paper};border-radius:22px;padding:30px 22px;${sans};font-size:16px;line-height:1.6;color:${C.ink}">
 ${body}
 <div style="height:1px;background:#ead9cc;margin:28px 0 18px"></div>
 ${signature(lang)}
@@ -284,7 +284,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
   const i = d.issue;
   const sub = (t: string) => `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:24px 0 8px">${t}</div>`;
   const line = `<div style="text-align:center;margin:26px 0 4px;color:${C.pink};font-size:16px;letter-spacing:10px">✿ ☕ ✿</div>`;
-  const card = (bg: string, inner: string) => `<div style="background:${bg};border-radius:20px;padding:18px 20px 8px;margin:10px 0 6px">${inner}</div>`;
+  const card = (bg: string, inner: string) => `<div style="background:${bg};border-radius:20px;padding:18px 16px 8px;margin:10px 0 6px">${inner}</div>`;
   const grid = (photos: string[], href: string) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 12px"><tr>${photos.slice(0, 3).map((src) => `<td width="33%" style="padding:0 3px"><a href="${href}"><img src="${src}" width="160" alt="" style="display:block;width:100%;height:auto;border-radius:12px"></a></td>`).join("")}</tr></table>`;
   const igMe = "https://www.instagram.com/boannap", igWm = "https://www.instagram.com/womensmeetupsinamsterdam";
   const fb = `${d.base}/go/community?m=newsletter`, li = "https://www.linkedin.com/company/147034006/";
@@ -294,7 +294,11 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     `<div style="${sans};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:${C.tomato};font-weight:700;margin:0 0 6px">Sunday Sips ☕ <span style="color:${C.pink}">♥</span></div>`,
     h1(i.title),
     p(`${first ? (nl ? `Hoi ${first},` : `Hi ${first},`) + "<br>" : ""}${i.intro}`),
-    card("#F9E3E8", sub(nl ? "Nieuws van de tafels" : "News from the tables") + (i.update ? p(i.update) : "") + i.tables.map((t) => `<p style="margin:0 0 8px">💌 <b>${t.date}</b>${t.note ? ` <span style="color:${C.tomato};font-weight:700">· ${t.note}</span>` : ""}</p>`).join("") + `<p style="margin:12px 0 14px">${btn(`${d.base}/go/book?m=newsletter`, i.tablesCta)}</p>`),
+    card("#F9E3E8", `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:4px 0 10px">${nl ? "Nieuws van de tafels" : "News from the tables"}</div>`
+      + (i.update ? p(i.update) : "")
+      + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:6px 0 4px">${i.tables.map((t) => `<tr><td style="padding:8px 6px 8px 0;border-top:1px solid #f1c6cf;font-weight:700;font-size:15px;color:${C.ink}">💌&nbsp;${t.date}</td><td align="right" style="padding:7px 0;border-top:1px solid #f1c6cf;white-space:nowrap">${t.note ? `<span style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap">${t.note}</span>` : ""}</td></tr>`).join("")}</table>`
+      + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €12,50 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €12.50 · first coffee on us"}</p>`
+      + `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=newsletter`, i.tablesCta)}</p>`),
     line,
     sub(i.tip.title),
     i.tip.img ? `<img src="${i.tip.img}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px">` : "",

@@ -6,7 +6,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailNewsletterWelcome, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailNewsletterWelcome, mailNewsletter, type NewsletterIssue, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -245,4 +245,28 @@ export async function sendNewsletterWelcome(id: string) {
   }).catch(() => null);
   if (r?.ok) await logMail(w.email, w.name ?? "", "welcome", subject);
   return !!r?.ok;
+}
+
+/** Weekly "Sunday Sips": sends an approved issue (Thursday 9:00) in small batches, each girl once, in her own language. */
+export async function sendNewsletters() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  type Due = { id: string; subject_nl: string; subject_en: string; issue_nl: NewsletterIssue; issue_en: NewsletterIssue; to: { email: string; name: string | null; lang: string; token: string }[] };
+  const d = await rpc<Due | null>("newsletter_due", { p_token: token(), p_limit: 40 }).catch(() => null);
+  if (!d) return 0;
+  if (!d.to.length) { await rpc("newsletter_finished", { p_token: token(), p_issue: d.id }).catch(() => null); return 0; }
+  let sent = 0;
+  for (const g of d.to) {
+    const lang: Lang = g.lang === "nl" ? "nl" : "en";
+    const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+    const unsub = `${base}/api/unsubscribe?t=${g.token}`;
+    const subject = lang === "nl" ? d.subject_nl : d.subject_en;
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en }) }),
+    }).catch(() => null);
+    if (r?.ok) { await rpc("newsletter_delivered", { p_token: token(), p_issue: d.id, p_email: g.email }).catch(() => null); await logMail(g.email, g.name ?? "", "newsletter", subject, d.id); sent++; }
+    await new Promise((ok) => setTimeout(ok, 600));
+  }
+  return sent;
 }
