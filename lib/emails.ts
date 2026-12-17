@@ -268,13 +268,13 @@ export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
 // Weekly newsletter "Sunday Sips" (sent only after Boanna approves each issue).
 export type NewsletterIssue = {
-  title: string; intro: string;
+  title: string; intro: string; hero?: string;
   tables: { date: string; note: string }[]; tablesCta: string;
   update?: string; // table news: waitlist started, a table is full, new date...
   tip: { title: string; text: string; img?: string };
   fact?: string;
   question: string; quote?: { text: string; who: string };
-  me?: { text: string; photos: string[] };   // Boanna's personal Instagram (@boannap)
+  me?: { text: string; photo: string };   // one latest post from Boanna's personal Instagram (@boannap), small at the bottom
   feed?: { text: string; photos: string[] }; // @womensmeetupsinamsterdam
   extra?: string;
 };
@@ -283,30 +283,26 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
   const first = firstName(d.name || "");
   const i = d.issue;
   const sub = (t: string) => `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:24px 0 8px">${t}</div>`;
-  const line = `<div style="height:1px;background:#ead9cc;margin:22px 0 4px"></div>`;
+  const line = `<div style="text-align:center;margin:26px 0 4px;color:${C.pink};font-size:16px;letter-spacing:10px">✿ ☕ ✿</div>`;
+  const card = (bg: string, inner: string) => `<div style="background:${bg};border-radius:20px;padding:18px 20px 8px;margin:10px 0 6px">${inner}</div>`;
   const grid = (photos: string[], href: string) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 12px"><tr>${photos.slice(0, 3).map((src) => `<td width="33%" style="padding:0 3px"><a href="${href}"><img src="${src}" width="160" alt="" style="display:block;width:100%;height:auto;border-radius:12px"></a></td>`).join("")}</tr></table>`;
   const igMe = "https://www.instagram.com/boannap", igWm = "https://www.instagram.com/womensmeetupsinamsterdam";
   const fb = `${d.base}/go/community?m=newsletter`, li = "https://www.linkedin.com/company/147034006/";
   const linkBtn = (href: string, t: string) => `<a href="${href}" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:9px 18px;border-radius:999px;margin:0 6px 6px 0">${t}</a>`;
   const body = [
-    `<div style="${sans};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${C.soft};margin:0 0 6px">Sunday Sips ☕</div>`,
+    i.hero ? `<img src="${i.hero}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:18px;margin:0 0 18px">` : "",
+    `<div style="${sans};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:${C.tomato};font-weight:700;margin:0 0 6px">Sunday Sips ☕ <span style="color:${C.pink}">♥</span></div>`,
     h1(i.title),
     p(`${first ? (nl ? `Hoi ${first},` : `Hi ${first},`) + "<br>" : ""}${i.intro}`),
-    sub(nl ? "Nieuws van de tafels" : "News from the tables"),
-    i.update ? p(i.update) : "",
-    i.tables.map((t) => `<p style="margin:0 0 8px">💌 <b>${t.date}</b>${t.note ? ` <span style="color:${C.tomato};font-weight:700">· ${t.note}</span>` : ""}</p>`).join(""),
-    `<p style="margin:12px 0 6px">${btn(`${d.base}/go/book?m=newsletter`, i.tablesCta)}</p>`,
+    card("#F9E3E8", sub(nl ? "Nieuws van de tafels" : "News from the tables") + (i.update ? p(i.update) : "") + i.tables.map((t) => `<p style="margin:0 0 8px">💌 <b>${t.date}</b>${t.note ? ` <span style="color:${C.tomato};font-weight:700">· ${t.note}</span>` : ""}</p>`).join("") + `<p style="margin:12px 0 14px">${btn(`${d.base}/go/book?m=newsletter`, i.tablesCta)}</p>`),
     line,
     sub(i.tip.title),
     i.tip.img ? `<img src="${i.tip.img}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px">` : "",
     p(i.tip.text),
     i.fact ? `<div style="background:${C.cream};border-radius:16px;padding:14px 16px;margin:6px 0 8px"><b style="color:${C.wine}">${nl ? "Leuk feitje 💡" : "Fun fact 💡"}</b><br>${i.fact}</div>` : "",
     line,
-    sub(nl ? "Vraag van de week" : "Question of the week"),
-    `<p style="margin:0 0 6px;${font};font-size:22px;color:${C.wine};line-height:1.3">&ldquo;${i.question}&rdquo;</p>`,
-    p(`<span style="font-size:14px;color:${C.soft}">${nl ? "Uit ons stapeltje gesprekskaartjes. Stel hem deze week eens aan een vriendin (of aan jezelf)." : "From our stack of conversation cards. Ask a friend this week (or yourself)."}</span>`),
-    i.quote ? line + sub(nl ? "Uit de community" : "From the community") + `<p style="margin:0 0 6px;font-style:italic">&ldquo;${i.quote.text}&rdquo;</p><p style="margin:0 0 14px;font-size:14px;color:${C.soft}">${i.quote.who}</p>` : "",
-    i.me ? line + sub(nl ? "Even bijpraten met Boanna" : "Catching up with Boanna") + grid(i.me.photos, igMe) + p(`${i.me.text} <a href="${igMe}" style="color:${C.wine};font-weight:700">@boannap</a>`) : "",
+    card(C.wine, `<div style="${sans};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.pink};margin:0 0 8px">${nl ? "Vraag van de week" : "Question of the week"}</div>` + `<p style="margin:0 0 10px;${font};font-size:23px;color:${C.paper};line-height:1.3">&ldquo;${i.question}&rdquo;</p>` + `<p style="margin:0 0 12px;font-size:13px;color:${C.pink}">${nl ? "Uit ons stapeltje gesprekskaartjes. Stel hem deze week eens aan een vriendin (of aan jezelf)." : "From our stack of conversation cards. Ask a friend this week (or yourself)."}</p>`),
+    i.quote ? line + sub(nl ? "Uit de community" : "From the community") + `<div style="${font};font-size:56px;line-height:.6;color:${C.pink};margin:10px 0 0">&ldquo;</div><p style="margin:0 0 6px;font-style:italic;font-size:17px">${i.quote.text}</p><p style="margin:0 0 14px;font-size:14px;color:${C.soft}">${i.quote.who}</p>` : "",
     i.feed ? line + sub(nl ? "Nieuw op onze Instagram" : "New on our Instagram") + grid(i.feed.photos, igWm) + p(`${i.feed.text} <a href="${igWm}" style="color:${C.wine};font-weight:700">@womensmeetupsinamsterdam</a>`) : "",
     line,
     `<div style="background:${C.wine};border-radius:18px;padding:20px 20px 14px;margin:16px 0 6px;color:${C.paper}">
@@ -316,6 +312,7 @@ ${linkBtn(fb, nl ? "Word lid van de community" : "Join the community")}</div>`,
     i.extra ? p(i.extra) : "",
     `<p style="margin:14px 0 4px;font-size:14px;color:${C.soft}">${nl ? "Volg ons ook hier:" : "Follow us here too:"}</p>`,
     `<p style="margin:0 0 6px">${linkBtn(igWm, "Instagram")}${linkBtn(igMe, nl ? "Boanna op Instagram" : "Boanna on Instagram")}${linkBtn(fb, "Facebook")}${linkBtn(li, "LinkedIn")}</p>`,
+    i.me ? `<table cellpadding="0" cellspacing="0" role="presentation" style="margin:18px 0 0"><tr><td width="64" valign="top"><a href="${igMe}"><img src="${i.me.photo}" width="56" height="70" alt="" style="display:block;width:56px;height:70px;object-fit:cover;border-radius:10px"></a></td><td valign="middle" style="font-size:13px;line-height:1.45;color:${C.soft};padding-left:6px">${i.me.text}<br><a href="${igMe}" style="color:${C.wine};font-weight:700">${nl ? "Volg Boanna op Instagram" : "Follow Boanna on Instagram"} @boannap</a></td></tr></table>` : "",
     `<p style="margin:18px 0 0;font-size:13px;color:${C.soft}">${nl ? "Liever geen Sunday Sips meer?" : "Rather not get Sunday Sips?"} <a href="${d.unsub}" style="color:${C.soft}">${nl ? "Uitschrijven" : "Unsubscribe"}</a></p>`,
   ].join("\n");
   return layout(lang, i.intro.replace(/<[^>]+>/g, "").slice(0, 110), body, false, "newsletter");
