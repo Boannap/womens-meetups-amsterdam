@@ -266,6 +266,42 @@ export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
 }
 
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
+// Weekly newsletter "Sunday Sips" (sent only after Boanna approves each issue).
+export type NewsletterIssue = {
+  title: string; intro: string;
+  tables: { date: string; note: string }[]; tablesCta: string;
+  tip: { title: string; text: string; img?: string };
+  question: string; quote?: { text: string; who: string };
+  extra?: string;
+};
+export function mailNewsletter(lang: Lang, d: { name?: string | null; base: string; unsub: string; issue: NewsletterIssue }) {
+  const nl = lang === "nl";
+  const first = firstName(d.name || "");
+  const i = d.issue;
+  const sub = (t: string) => `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:24px 0 8px">${t}</div>`;
+  const line = `<div style="height:1px;background:#ead9cc;margin:22px 0 4px"></div>`;
+  const body = [
+    `<div style="${sans};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${C.soft};margin:0 0 6px">Sunday Sips ☕</div>`,
+    h1(i.title),
+    p(`${first ? (nl ? `Hoi ${first},` : `Hi ${first},`) + "<br>" : ""}${i.intro}`),
+    sub(nl ? "De volgende tafels" : "The next tables"),
+    i.tables.map((t) => `<p style="margin:0 0 8px">💌 <b>${t.date}</b>${t.note ? ` <span style="color:${C.tomato};font-weight:700">· ${t.note}</span>` : ""}</p>`).join(""),
+    `<p style="margin:12px 0 6px">${btn(`${d.base}/go/book?m=newsletter`, i.tablesCta)}</p>`,
+    line,
+    sub(i.tip.title),
+    i.tip.img ? `<img src="${i.tip.img}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px">` : "",
+    p(i.tip.text),
+    line,
+    sub(nl ? "Vraag van de week" : "Question of the week"),
+    `<p style="margin:0 0 6px;${font};font-size:22px;color:${C.wine};line-height:1.3">&ldquo;${i.question}&rdquo;</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">${nl ? "Uit ons stapeltje gesprekskaartjes. Stel hem deze week eens aan een vriendin (of aan jezelf)." : "From our stack of conversation cards. Ask a friend this week (or yourself)."}</span>`),
+    i.quote ? line + sub(nl ? "Uit de community" : "From the community") + `<p style="margin:0 0 6px;font-style:italic">&ldquo;${i.quote.text}&rdquo;</p><p style="margin:0 0 14px;font-size:14px;color:${C.soft}">${i.quote.who}</p>` : "",
+    i.extra ? line + p(i.extra) : "",
+    `<p style="margin:18px 0 0;font-size:13px;color:${C.soft}">${nl ? "Liever geen Sunday Sips meer?" : "Rather not get Sunday Sips?"} <a href="${d.unsub}" style="color:${C.soft}">${nl ? "Uitschrijven" : "Unsubscribe"}</a></p>`,
+  ].join("\n");
+  return layout(lang, i.intro.replace(/<[^>]+>/g, "").slice(0, 110), body, true, "newsletter");
+}
+
 // Welcome to the mailing list (sent once, right after signing up in the footer).
 export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; base: string; unsub: string }) {
   const nl = lang === "nl";
