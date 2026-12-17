@@ -252,6 +252,16 @@ export async function sendNewsletters() {
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
   type Due = { id: string; subject_nl: string; subject_en: string; issue_nl: NewsletterIssue; issue_en: NewsletterIssue; to: { email: string; name: string | null; lang: string; token: string }[] };
+  // Proof for Boanna the day before: if she says nothing, it goes out as planned.
+  const proof = await rpc<{ id: string; subject_nl: string; issue_nl: NewsletterIssue; send_at: string } | null>("newsletter_proof_due", { p_token: token() }).catch(() => null);
+  if (proof) {
+    const when = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }).format(new Date(proof.send_at));
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [INBOX], subject: `[Proef] ${proof.subject_nl}`, html: `<div style="font-family:Arial,sans-serif;background:#FFF4D6;padding:12px 16px;border-radius:12px;margin:12px;color:#5A0F14"><b>Proef voor jou, Boanna.</b> Deze Sunday Sips gaat automatisch op <b>${when}</b> naar de hele lijst. Vind je hem mooi? Dan hoef je niks te doen. Iets aanpassen? Zeg het tegen Claude.</div>` + mailNewsletter("nl", { name: "Boanna", base: "https://womensmeetupsinamsterdam.nl", unsub: "#", issue: proof.issue_nl }) }),
+    }).catch(() => null);
+    if (r?.ok) await rpc("newsletter_proofed", { p_token: token(), p_issue: proof.id }).catch(() => null);
+  }
   const d = await rpc<Due | null>("newsletter_due", { p_token: token(), p_limit: 40 }).catch(() => null);
   if (!d) return 0;
   if (!d.to.length) { await rpc("newsletter_finished", { p_token: token(), p_issue: d.id }).catch(() => null); return 0; }

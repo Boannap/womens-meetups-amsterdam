@@ -10,6 +10,7 @@ import type { Lang } from "./site";
 import { quizTraits } from "./quiz";
 
 export const MAIL_BASE = "https://womensmeetupsinamsterdam.nl";
+const INBOX_ADDR = "hello@womensmeetupsinamsterdam.com";
 const C = { wine: "#5A0F14", pink: "#F3A9B8", cream: "#F6EEE3", paper: "#FCF8F1", ink: "#3A1A1C", tomato: "#E4472F", soft: "#7a5a5c" };
 const font = "font-family:Georgia,'Times New Roman',serif";
 const sans = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
@@ -277,6 +278,7 @@ export type NewsletterIssue = {
   me?: { text: string; photo: string };   // one latest post from Boanna's personal Instagram (@boannap), small at the bottom
   feed?: { text: string; photos: string[] }; // @womensmeetupsinamsterdam
   extra?: string;
+  reel?: { text: string; href: string }; // latest Instagram video to comment on
 };
 export function mailNewsletter(lang: Lang, d: { name?: string | null; base: string; unsub: string; issue: NewsletterIssue }) {
   const nl = lang === "nl";
@@ -308,6 +310,16 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     card(C.wine, `<div style="${sans};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.pink};margin:0 0 8px">${nl ? "Vraag van de week" : "Question of the week"}</div>` + `<p style="margin:0 0 10px;${font};font-size:23px;color:${C.paper};line-height:1.3">&ldquo;${i.question}&rdquo;</p>` + `<p style="margin:0 0 12px;font-size:13px;color:${C.pink}">${nl ? "Uit ons stapeltje gesprekskaartjes. Stel hem deze week eens aan een vriendin (of aan jezelf)." : "From our stack of conversation cards. Ask a friend this week (or yourself)."}</p>`),
     i.quote ? line + sub(nl ? "Uit de community" : "From the community") + `<div style="${font};font-size:56px;line-height:.6;color:${C.pink};margin:10px 0 0">&ldquo;</div><p style="margin:0 0 6px;font-style:italic;font-size:17px">${i.quote.text}</p><p style="margin:0 0 14px;font-size:14px;color:${C.soft}">${i.quote.who}</p>` : "",
     i.feed ? line + sub(nl ? "Nieuw op onze Instagram" : "New on our Instagram") + grid(i.feed.photos, igWm) + p(`${i.feed.text} <a href="${igWm}" style="color:${C.wine};font-weight:700">@womensmeetupsinamsterdam</a>`) : "",
+    line,
+    sub(nl ? "Doe je mee? 💬" : "Join in 💬"),
+    p(nl ? "We maken dit samen. Kies er eentje, het kost je een minuutje:" : "We make this together. Pick one, it takes a minute:"),
+    `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 6px">${[
+      ["🎬", i.reel?.text || (nl ? "Laat een reactie achter onder onze nieuwste video" : "Leave a comment on our latest video"), nl ? "Reageer op de video" : "Comment on the video", i.reel?.href || igWm],
+      ["⭐", nl ? "Was je al aan tafel? Laat een review achter, daar helpen we andere meiden enorm mee" : "Have you been to a table? Leave a review, it helps other girls so much", nl ? "Schrijf een review" : "Write a review", `mailto:${INBOX_ADDR}?subject=${encodeURIComponent(nl ? "Mijn review" : "My review")}&body=${encodeURIComponent(nl ? "Hoe was je tafel? " : "How was your table? ")}`],
+      ["☕", nl ? "Ken jij een knus café of hidden spot? Tip ons, misschien zit de volgende tafel daar" : "Know a cosy café or hidden spot? Tip us, maybe the next table will be there", nl ? "Deel je café-tip" : "Share your café tip", `mailto:${INBOX_ADDR}?subject=${encodeURIComponent(nl ? "Café-tip" : "Café tip")}`],
+      ["💌", nl ? "Een leuk meetup-verhaal of nieuwe vriendschap? We delen het graag (met jouw ok)" : "A lovely meetup story or new friendship? We'd love to share it (with your ok)", nl ? "Vertel je verhaal" : "Tell your story", `mailto:${INBOX_ADDR}?subject=${encodeURIComponent(nl ? "Mijn meetup-verhaal" : "My meetup story")}`],
+      ["👯‍♀️", nl ? "Ken je iemand die ook nieuwe vriendinnen zoekt? Stuur dit door" : "Know someone who's looking for new friends too? Pass this on", nl ? "Deel met een vriendin" : "Share with a friend", `mailto:?subject=${encodeURIComponent("Women's Meetups in Amsterdam")}&body=${encodeURIComponent((nl ? "Dit lijkt me echt iets voor jou: " : "This looks like something for you: ") + d.base)}`],
+    ].map(([e, t, b, h]) => `<tr><td width="34" valign="top" style="padding:10px 0;border-top:1px solid #ead9cc;font-size:20px">${e}</td><td style="padding:10px 0;border-top:1px solid #ead9cc;font-size:15px;line-height:1.45">${t}<br><a href="${h}" style="display:inline-block;margin-top:6px;color:${C.wine};font-weight:700;text-decoration:none;border-bottom:2px solid ${C.pink}">${b} →</a></td></tr>`).join("")}</table>`,
     line,
     `<div style="background:${C.wine};border-radius:18px;padding:20px 20px 14px;margin:16px 0 6px;color:${C.paper}">
 <div style="${font};font-size:22px;font-weight:700;color:${C.pink};margin:0 0 6px">${nl ? "Nieuw: onze Facebook-community 🎉" : "New: our Facebook community 🎉"}</div>
