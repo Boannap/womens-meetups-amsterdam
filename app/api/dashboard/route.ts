@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (b.tables) await rpc("dashboard_tables", { p_password: b.password, p_event: b.tables.event, p_open: b.tables.open });
   // Everything at once instead of one after the other: much faster. Google Search Console may take at most 4 seconds.
   const gscQuick = Promise.race([gsc(days).catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
-  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails] = await Promise.all([
+  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails, subs] = await Promise.all([
     rpc<Record<string, unknown>>("dashboard_stats", { p_password: b.password, p_days: days }),
     rpc<Record<string, unknown>>("dashboard_extra", { p_password: b.password, p_days: days }),
     gscQuick,
@@ -36,7 +36,8 @@ export async function POST(req: Request) {
     rpc<Record<string, unknown>>("dashboard_table_plan", { p_password: b.password, p_today: new Date().toISOString().slice(0, 10) }),
     rpc<string>("site_first_event", {}).catch(() => null),
     rpc<unknown[]>("dashboard_mails", { p_password: b.password }).catch(() => []),
+    rpc<Record<string, unknown>>("dashboard_subscribers", { p_password: b.password }).catch(() => null),
   ]);
   if (!data || data.error) return NextResponse.json({ error: "wrong password" }, { status: 401 });
-  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
 }

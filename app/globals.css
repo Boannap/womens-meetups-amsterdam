@@ -601,3 +601,16 @@ footer .ft-k{display:block;opacity:.8}
 #join fieldset{min-width:0}
 #join form,#join .fstep,#join .fstep>*{min-width:0;max-width:100%}
 .join-grid>*{min-width:0}
+
+/* Footer mailing list */
+.ft-news{margin-top:44px;padding:26px 28px;border-radius:24px;background:rgba(249,217,223,.1);border:1px dashed rgba(243,169,184,.5);display:grid;grid-template-columns:1fr 1.2fr;gap:20px 34px;align-items:center}
+.ft-news h4{margin:0 0 4px}
+.ft-news-txt p{margin:0;font-size:.95rem;opacity:.9}
+.ft-news-form{display:flex;flex-wrap:wrap;gap:10px}
+.ft-news-form input{flex:1 1 150px;min-width:0;padding:13px 16px;border-radius:999px;border:0;background:var(--paper);color:var(--wine);font:inherit;font-size:1rem}
+.ft-news-form button{padding:13px 24px;border-radius:999px;border:0;background:var(--pink);color:var(--wine);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer}
+.ft-news-form button:disabled{opacity:.6}
+.ft-news-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ft-news-ok{margin:0;font-weight:700;color:var(--pink);font-size:1.05rem}
+.ft-news-err{flex-basis:100%;margin:0;color:var(--pink);font-size:.9rem}
+@media (max-width:760px){.ft-news{grid-template-columns:1fr;padding:22px 18px}.ft-news-form button{flex:1 1 100%}}

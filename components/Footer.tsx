@@ -4,6 +4,7 @@ import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guideline
 import { Icon } from "./SvgDefs";
 import { LANDINGS, LANDING_ROUTES, type LandingKey } from "@/lib/landings";
 import { pubPath } from "@/lib/site";
+import NewsletterForm from "./NewsletterForm";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = dict(lang);
@@ -55,6 +56,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             </div>
           </div>
         </div>
+        <NewsletterForm lang={lang} />
         <nav className="ft-seo" aria-label={lang === "nl" ? "Meer over meetups" : "More about the meetups"}>
           {(Object.keys(LANDINGS) as LandingKey[]).map((k) => <Link key={k} href={pubPath(lang, LANDING_ROUTES[k][lang])}>{LANDINGS[k][lang].nav}</Link>)}
         </nav>

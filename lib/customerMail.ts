@@ -6,7 +6,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailNewsletterWelcome, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -227,4 +227,22 @@ export async function sendSpamTest(to: string) {
   if (!/^[\w.-]+@srv\d+\.mail-tester\.com$/i.test(to)) return false;
   const base = "https://womensmeetupsinamsterdam.nl";
   return resend(to, "Een klein cadeautje voor jou 💕", mailWaitlistGift("nl", { name: "Sanne", code: "VOORBEELD", base }));
+}
+
+/** Welcome mail for the footer mailing list: sent once, right away. */
+export async function sendNewsletterWelcome(id: string) {
+  const w = await rpc<{ email: string; name: string | null; lang: string; token: string } | null>("newsletter_welcome_take", { p_token: token(), p_id: id }).catch(() => null);
+  if (!w) return false;
+  const lang: Lang = w.lang === "nl" ? "nl" : "en";
+  const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+  const unsub = `${base}/api/unsubscribe?t=${w.token}`;
+  const subject = lang === "nl" ? "Welkom bij Women's Meetups in Amsterdam 💕" : "Welcome to Women's Meetups in Amsterdam 💕";
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [w.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletterWelcome(lang, { name: w.name, base, unsub }) }),
+  }).catch(() => null);
+  if (r?.ok) await logMail(w.email, w.name ?? "", "welcome", subject);
+  return !!r?.ok;
 }

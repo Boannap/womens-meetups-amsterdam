@@ -266,6 +266,35 @@ export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
 }
 
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
+// Welcome to the mailing list (sent once, right after signing up in the footer).
+export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; base: string; unsub: string }) {
+  const nl = lang === "nl";
+  const first = firstName(d.name || "");
+  const book = `${d.base}/go/book?m=welcome`;
+  const body = (nl ? [
+    h1(`Welkom${first ? `, ${first}` : ""}! 💕`),
+    p("Wat leuk dat je erbij bent! Je staat nu op de mailinglijst van Women&rsquo;s Meetups in Amsterdam. Zo werkt het:"),
+    p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Eén keer per maand (binnenkort elke twee weken) openen we tafels van zes meiden in een van de gezelligste cafés of hidden spots van Amsterdam. Je vult een kort formulier en een quiz in, wij matchen je aan tafel met vijf meiden die bij je passen.`),
+    p(`<b style="color:${C.wine}">🙋‍♀️ Een host aan tafel</b><br>Er is altijd een host die je welkom heet en het gesprek op gang helpt met onze vragenkaartjes. Geen ongemakkelijke stiltes, je eerste koffie is van ons.`),
+    p(`<b style="color:${C.wine}">💌 Wat je van ons krijgt</b><br>Als eerste de nieuwe data, leuke plekjes in de stad en af en toe iets extra&rsquo;s alleen voor de lijst. Geen spam, beloofd.`),
+    p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, steeds 10:30 tot 12:30. €12,50 per keer, geen abonnement.`),
+    `<p style="margin:6px 0 10px">${btn(book, "Bekijk de data")}</p>`,
+    p(`Liever eerst kennismaken? Kom in onze <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook-community</a>, ik zie je daar graag ☕`),
+    p(`<span style="font-size:13px;color:${C.soft}">Toch geen mails meer? <a href="${d.unsub}" style="color:${C.soft}">Uitschrijven</a> kan altijd met één klik.</span>`),
+  ] : [
+    h1(`Welcome${first ? `, ${first}` : ""}! 💕`),
+    p("So happy you&rsquo;re here! You&rsquo;re now on the Women&rsquo;s Meetups in Amsterdam mailing list. Here&rsquo;s how it works:"),
+    p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Once a month (soon every two weeks) we open tables of six girls in one of Amsterdam&rsquo;s cosiest cafés or hidden spots. You fill in a short form and a quiz, and we match you with five girls who fit you.`),
+    p(`<b style="color:${C.wine}">🙋‍♀️ A host at the table</b><br>There&rsquo;s always a host who welcomes you and gets the conversation going with our question cards. No awkward silences, and your first coffee is on us.`),
+    p(`<b style="color:${C.wine}">💌 What you&rsquo;ll get from us</b><br>New dates first, lovely spots in the city and now and then something extra just for the list. No spam, promise.`),
+    p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, 10:30 to 12:30. €12.50 per time, no subscription.`),
+    `<p style="margin:6px 0 10px">${btn(book, "See the dates")}</p>`,
+    p(`Want to say hi first? Join our <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook community</a>, I&rsquo;d love to see you there ☕`),
+    p(`<span style="font-size:13px;color:${C.soft}">Rather not get our e-mails? <a href="${d.unsub}" style="color:${C.soft}">Unsubscribe</a> any time with one click.</span>`),
+  ]).join("\n");
+  return layout(lang, nl ? "Welkom! Zo werken onze tafels van zes" : "Welcome! Here's how our tables of six work", body, true, "welcome");
+}
+
 export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; base: string }) {
   const nl = lang === "nl";
   const first = firstName(d.name);

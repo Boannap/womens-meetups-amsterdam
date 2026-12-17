@@ -374,7 +374,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <MailLog mails={data.mails || []} />
+      <MailLog mails={data.mails || []} subs={data.subs} />
 
       {(data.contacts || []).length > 0 && (
         <div className="db-advice db-partners">
@@ -560,9 +560,9 @@ function PhotoInbox({ pw }: { pw: string }) {
 
 const MAIL_KINDS: Record<string, string> = {
   confirm: "Bevestiging na betaling", waitlist: "Wachtlijst-bevestiging", reminder: "Herinnering 1 week voor", details: "Café-details (2 dagen voor)",
-  morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap",
+  morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst",
 };
-function MailLog({ mails }: { mails: any[] }) {
+function MailLog({ mails, subs }: { mails: any[]; subs?: any }) {
   const [kind, setKind] = useState("");
   const [all, setAll] = useState(false);
   const [q, setQ] = useState("");
@@ -575,6 +575,7 @@ function MailLog({ mails }: { mails: any[] }) {
     <div className="db-advice db-partners">
       <h3>Verzonden mails vanaf hello@ 📬</h3>
       <p style={{ margin: "0 0 10px", fontSize: 14, opacity: 0.8 }}>Alle automatische mails aan deelnemers ({mails.length}). Ze staan niet in je Gmail bij Verzonden, omdat de website ze zelf verstuurt. Antwoorden komen gewoon in je hello@-inbox.</p>
+      {subs && <p style={{ margin: "0 0 10px", fontSize: 14 }}>💌 <b>Maillijst: {(subs.footer || 0) + (subs.signups || 0)} meiden</b> ({subs.footer || 0} via de website onderaan, {subs.signups || 0} via het aanmeldformulier).{(subs.recent || []).length > 0 && <> Nieuwste: {(subs.recent || []).slice(0, 5).map((r: any) => r.name || r.email).join(", ")}.</>}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "0 0 12px" }}>
         <select value={kind} onChange={(e) => setKind(e.target.value)} style={{ padding: "6px 10px", borderRadius: 10 }}>
           <option value="">Alle soorten</option>
