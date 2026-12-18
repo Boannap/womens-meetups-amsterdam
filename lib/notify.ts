@@ -87,7 +87,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   const ev = evs.find((e) => e.event_id === eventId);
   const paidNow = ev?.paid ?? (kind === "paid" ? 1 : 0);
   const name = p.name || "Iemand";
-  const traits = Array.isArray(p.quiz) ? quizTraits(p.quiz) : null;
+  const traits = Array.isArray(p.quiz) ? quizTraits(p.quiz, (p as { quiz_v?: number }).quiz_v ?? 3) : null;
   const code = traits?.code ?? "";
   const typeTxt = [TYPES[p.personality ?? ""] ?? p.personality, code ? `${code} (${code.split("").map((c) => LETTERS[c] ?? c).join(" · ")})` : ""].filter(Boolean).join(" · ");
   const seat = kind === "paid" ? (seatOverride || paidNow) : 0;

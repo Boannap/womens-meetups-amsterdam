@@ -26,8 +26,8 @@ export function langOf(v?: string | null): Lang {
   return "both";
 }
 
-export function toGuest(p: { name?: string; age?: string | number | null; language?: string | null; quiz?: (number | null)[] | null; table_wish?: string | null }): Guest {
-  const t = Array.isArray(p.quiz) ? quizTraits(p.quiz) : null;
+export function toGuest(p: { name?: string; age?: string | number | null; language?: string | null; quiz?: (number | null)[] | null; quiz_v?: number | null; table_wish?: string | null }): Guest {
+  const t = Array.isArray(p.quiz) ? quizTraits(p.quiz, p.quiz_v ?? 3) : null;
   const age = parseInt(String(p.age ?? ""), 10);
   const raw = (p.table_wish || "").trim();
   const m = raw.match(/^\[Genodigde ([^\]]+)\]\s*/);

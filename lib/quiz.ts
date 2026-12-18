@@ -72,13 +72,28 @@ const TRAITS_V2: [number, number, number, number][][] = [
   [[0, 0, 0, -2], [1, 0, 0, 2], [-1, 0, 0, -2], [0, 0, 0, 1]],
   [[2, -1, 0, 1], [-2, 1, 1, -1], [0, 2, 0, 1], [0, -2, -1, -1]],
 ];
-const traitsFor = (n: number) => (n === TRAITS_V1.length ? TRAITS_V1 : n === TRAITS_V2.length ? TRAITS_V2 : null);
+// Rebalanced scoring (from 18 Dec 2026): same 8 questions and answers. The old V2 weights gave N 77%, F 84%, P 78% on random answers;
+// these give roughly 50/50 per letter (N 46%, F 48%, P 51%). Neutral answers stay neutral, and a tie is decided by the last question
+// that pointed either way. Quiz answers saved before this keep V2 (signups.quiz_v = 2), so nobody's earlier result changes.
+// Per answer: [E+ / I-, N+ / S-, F+ / T-, P+ / J-].
+const TRAITS_V3: [number, number, number, number][][] = [
+  [[2, 0, 0, 0], [-2, 0, 1, 0], [1, 1, 0, -1], [1, 0, -1, 1]], // tafel: begint / luistert / vragen / grapje
+  [[2, 0, 0, 1], [-2, 0, 0, -1], [-1, 1, 1, 0], [-1, -1, 0, 0]], // na een sociale ochtend
+  [[0, 2, 0, 0], [0, 0, 2, 0], [1, -1, 0, 1], [1, -1, -2, 0]], // gesprek waar je blij van wordt
+  [[2, 0, 0, 1], [-1, -1, -1, -1], [0, 1, 1, 0], [-2, 0, 0, 0]], // stilte aan tafel
+  [[0, 0, -2, -1], [1, -1, 0, 2], [-1, 1, 2, 0], [1, 1, -1, 0]], // een goede vriendin
+  [[-2, 0, 1, -1], [2, -1, 0, 0], [0, -1, 0, 1], [1, 0, -1, 0]], // wat zoek je nu
+  [[0, 0, 0, -2], [0, 0, 0, 2], [0, -1, 0, -1], [0, 0, 1, 1]], // plannen maken
+  [[2, -1, 0, 0], [-2, 1, 0, -1], [0, 1, 0, 1], [0, -1, -1, -1]], // ideale weekend
+];
+/** v = scoring version saved with the answers (2 = old, 3 = rebalanced). */
+const traitsFor = (n: number, v = 3) => (n === TRAITS_V1.length ? TRAITS_V1 : n === TRAITS_V2.length ? (v === 2 ? TRAITS_V2 : TRAITS_V3) : null);
 
 export type Traits = { code: string; pct: [number, number, number, number] };
 
 /** pct = how far towards E, N, F, P (0-100). */
-export function quizTraits(answers: (number | null)[]): Traits | null {
-  const TRAITS = traitsFor(answers.length);
+export function quizTraits(answers: (number | null)[], v = 3): Traits | null {
+  const TRAITS = traitsFor(answers.length, v);
   if (!TRAITS || answers.some((a) => a === null || a < 0 || a > 3)) return null;
   const sum = [0, 0, 0, 0], max = [0, 0, 0, 0];
   answers.forEach((a, i) => {
@@ -89,7 +104,13 @@ export function quizTraits(answers: (number | null)[]): Traits | null {
   const type = quizType(answers);
   const e = type === "chatter" || type === "connector";
   pct[0] = e ? Math.max(pct[0], 52) : Math.min(pct[0], 48);
-  const code = (e ? "E" : "I") + (pct[1] >= 50 ? "N" : "S") + (pct[2] >= 50 ? "F" : "T") + (pct[3] >= 50 ? "P" : "J");
+  // V3: a tie is decided by the last question that leaned either way (V2 kept its old ">= 50" rule).
+  const lean = (k: number, dflt: boolean) => {
+    if (TRAITS !== TRAITS_V3 || sum[k] !== 0) return pct[k] >= 50;
+    for (let i = answers.length - 1; i >= 0; i--) { const x = TRAITS[i][answers[i] as number][k]; if (x) return x > 0; }
+    return dflt;
+  };
+  const code = (e ? "E" : "I") + (lean(1, false) ? "N" : "S") + (lean(2, true) ? "F" : "T") + (lean(3, false) ? "P" : "J");
   return { code, pct };
 }
 
