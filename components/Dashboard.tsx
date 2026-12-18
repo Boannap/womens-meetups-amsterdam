@@ -675,6 +675,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
   const delivery: any[] | null = m2.delivery;
   const byId = new Map<string, any>((delivery || []).map((d) => [d.id, d]));
   const statusOf = (m: any): string => {
+    if (m.mstatus) return m.mstatus; // reported by Resend through /api/resend-webhook
     if (!delivery) return "";
     const d = (m.resend_id && byId.get(m.resend_id)) || delivery.find((x) => x.to === String(m.email).toLowerCase() && x.subject === m.subject && Math.abs(new Date(x.at).getTime() - new Date(m.at).getTime()) < 5 * 60_000);
     return d?.status || "";
@@ -702,7 +703,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
   return (<>
     <div className="db-kpis db-kpis-color">
       <div className="k1"><small>📬 Verstuurd</small><b>{rows.length}</b><em>{last30} in de afgelopen 30 dagen</em></div>
-      <div className="k2"><small>✓ Aangekomen</small><b>{known.length ? `${Math.round((delivered / known.length) * 100)}%` : "–"}</b><em>{known.length ? `van de ${known.length} recente mails` : "status nog niet beschikbaar"}</em></div>
+      <div className="k2"><small>✓ Aangekomen</small><b>{known.length ? `${Math.round((delivered / known.length) * 100)}%` : "–"}</b><em>{known.length ? `van de ${known.length} mails met een status` : "wordt bijgehouden zodra de koppeling met Resend aan staat"}</em></div>
       <div className="k3"><small>👆 Kliks</small><b>{totalClicks}</b><em>op knoppen in je mails</em></div>
       <div className="k4"><small>💳 Resultaat</small><b>{results}</b><em>keer daarna betaald of aangemeld</em></div>
     </div>
@@ -759,7 +760,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
                 <div className="mc-who"><b>{m.name || "(geen naam)"}</b> <a href={`mailto:${m.email}`}>{m.email}</a></div>
                 <div className="mc-what">{new Date(m.at).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" })} · <b>{MAIL_KINDS[m.kind] ?? m.kind}</b>{m.subject ? ` · ${m.subject}` : ""}</div>
                 <div className="mc-chips">
-                  {st ? chip(st[0], st[1]) : chip(delivery ? "Status onbekend (ouder)" : "Status niet opgehaald", "#8a7f79")}
+                  {st ? chip(st[0], st[1]) : chip("Status nog onbekend", "#8a7f79")}
                   {res && chip(res[0], res[1])}
                   {m.next_at && chip(`↪ Herinnering ${dt(m.next_at)}`, "#6E1018")}
                   {NUDGE.includes(m.kind) && !m.result && !m.next_at && now - new Date(m.at).getTime() > 5 * 86400_000 && chip("Laatste herinnering, geen reactie", "#8a7f79")}
