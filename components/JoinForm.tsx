@@ -44,14 +44,17 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
     const q = new URLSearchParams(window.location.search);
     if (q.get("paid") === "1") { setState("ok"); setPaidBack(true); if (q.get("g")) setShareGroup(q.get("g")); }
     if (q.get("cancelled") === "1") setCancelled(true);
-    const pc = q.get("code"); if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase());
-      // Via a code link: jump straight to the form (again after images load), and copy the code on her first tap.
-      // Land exactly on the form: instant jumps while images above it load; stop once she scrolls or taps herself.
+    const pc = q.get("code");
+    // Land exactly on the form (date + quiz + ticket) when she comes via a code link, the embed on another site (?date=) or a #join link:
+    // instant jumps while images above it load; stop once she scrolls or taps herself.
+    if ((pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) || q.get("date") || window.location.hash === "#join") {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       let user = false; const mark = () => { user = true; };
       ["wheel", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, mark, { once: true, passive: true }));
       const go = () => { const el = document.getElementById("join"); if (!el || user) return; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "instant" as ScrollBehavior }); };
       [50, 300, 800, 1500, 2500, 4000].forEach((ms) => setTimeout(go, ms));
+    }
+    if (pc && /^[A-Z0-9-]{4,30}$/i.test(pc)) { setPromo(pc.toUpperCase());
       const copy = () => { navigator.clipboard?.writeText(pc.toUpperCase()).catch(() => {}); window.removeEventListener("pointerdown", copy); };
       window.addEventListener("pointerdown", copy); track("promo", "seen", undefined, pc.toUpperCase().slice(0, 20)); fetch(`/api/promo-state?code=${encodeURIComponent(pc)}`).then((r) => r.json()).then((d) => { if (d?.state === "used") setPromoUsed(true); }).catch(() => {}); }
     const tk = q.get("ref"), gr = q.get("vriendin");
