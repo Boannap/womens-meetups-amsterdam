@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { rpc } from "@/lib/supa";
 
 /** Secret part of the webhook URL (?k=...), derived from the server token, so only Resend knows the full address. */
-export const hookKey = () => createHmac("sha256", process.env.PAYMENT_WEBHOOK_TOKEN ?? "x").update("resend-hook").digest("hex").slice(0, 24);
+const hookKey = () => createHmac("sha256", process.env.PAYMENT_WEBHOOK_TOKEN ?? "x").update("resend-hook").digest("hex").slice(0, 24);
 
 const KNOWN: Record<string, string> = {
   "email.sent": "sent", "email.delivered": "delivered", "email.delivery_delayed": "delivery_delayed",
