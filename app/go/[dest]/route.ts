@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { insert } from "@/lib/supa";
-import { COMMUNITY } from "@/lib/site";
+import { COMMUNITY, WHATSAPP } from "@/lib/site";
 
 /** Tracked mail links: /go/<dest>?m=<mail>&c=<code>. Logs one site_events row (type "mail"), then redirects. */
 const DEST: Record<string, (base: string, c: string | null) => string> = {
   community: () => COMMUNITY,
+  whatsapp: (b) => WHATSAPP || `${b}/community`,
   instagram: () => "https://www.instagram.com/womensmeetupsinamsterdam",
   founder: () => "https://www.instagram.com/boannap",
   book: (b, c) => `${b}/${c ? `?code=${encodeURIComponent(c)}` : ""}#join`,

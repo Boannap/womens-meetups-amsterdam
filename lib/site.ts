@@ -20,6 +20,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://womensmeet
 export const SITE_NAME = "Women's Meetups in Amsterdam";
 export const INSTAGRAM = "womensmeetupsinamsterdam";
 export const COMMUNITY = "https://www.facebook.com/groups/womensmeetupsamsterdam";
+/** WhatsApp community invite link (Announcements + groups). Empty = WhatsApp button hidden. */
+export const WHATSAPP = "";
 export const EMAIL = "hello@womensmeetupsinamsterdam.com";
 export const BUSINESS = { name: "Women's Meetups in Amsterdam", owner: "Boanna Pieterse", city: "Amsterdam", kvk: "83223487", vat: "NL003790574B98" } as const;
 export const BOANNA_SOCIALS = [
@@ -60,6 +62,7 @@ export const ROUTES = {
   partners: { en: "/partners", nl: "/nl/samenwerken" },
   contact: { en: "/contact", nl: "/nl/contact" },
   guidelines: { en: "/guidelines", nl: "/nl/huisregels" },
+  community: { en: "/community", nl: "/nl/community" },
 } as const;
 export const homePath = (lang: Lang, from?: Lang) => href(lang, ROUTES.home[lang], from);
 export const hostPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.founder[lang], from);
