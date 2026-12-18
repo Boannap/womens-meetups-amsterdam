@@ -213,7 +213,9 @@ export default function Dashboard() {
         <form onSubmit={(e) => { e.preventDefault(); load(); }}>
           <h1 className="display">Jouw dashboard ☕</h1>
           <p>Alleen voor Boanna.</p>
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Wachtwoord" autoComplete="current-password" />
+          {/* gebruikersnaam voor de wachtwoordkluis, zodat inloggen met Touch ID / Face ID werkt */}
+          <input type="text" name="username" autoComplete="username" defaultValue="Boanna" readOnly aria-hidden="true" tabIndex={-1} style={{ position: "absolute", opacity: 0, pointerEvents: "none", width: 1, height: 1 }} />
+          <input type="password" name="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Wachtwoord" autoComplete="current-password" />
           <button className="btn btn-wine" disabled={busy}>{busy ? "…" : "Open dashboard"}</button>
           {err && <p style={{ color: "var(--tomato)" }}>{err}</p>}
         </form>
