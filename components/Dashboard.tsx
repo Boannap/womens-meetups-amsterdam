@@ -374,7 +374,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <NewsStats news={data.news || []} />
+      <NewsStats news={data.news} />
       <MailLog mails={data.mails || []} subs={data.subs} />
 
       {(data.contacts || []).length > 0 && (
@@ -564,20 +564,40 @@ const MAIL_KINDS: Record<string, string> = {
   morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst", newsletter: "Sunday Sips (nieuwsbrief)",
 };
 const NEWS_LINKS: Record<string, string> = { book: "Plek boeken", video: "Video / reel", review: "Review", cafetip: "Café-tip", story: "Meetup-verhaal", share: "Doorsturen naar vriendin", community: "Facebook-community", "ig-photos": "Instagram-foto's", "ig-link": "Instagram-link", "f-ig": "Instagram (onderaan)", "f-boanna": "Boanna (onderaan)", "f-fb": "Facebook (onderaan)", "f-linkedin": "LinkedIn", boanna: "Volg Boanna", "boanna-photo": "Foto Boanna", tip2: "Tip 2", tip3: "Tip 3" };
-function NewsStats({ news }: { news: any[] }) {
-  if (!news.length) return null;
+function NewsStats({ news }: { news: any }) {
+  if (!news) return null;
+  const sb = news.subs || {}, issues: any[] = news.issues || [];
+  const SRC: Record<string, string> = { signup: "via aanmelding", footer: "via website", site: "via website", "?": "onbekend" };
+  const SEC: Record<string, string> = { top: "Bovenkant", meetups: "Data", join: "Aanmelden", "why-us": "Waarom wij", gallery: "Foto's", host: "Host", faq: "FAQ", how: "Hoe werkt het" };
+  const box = { background: "#FBEFF2", borderRadius: 14, padding: "10px 12px", textAlign: "center" as const, minWidth: 0 };
+  const big = { fontSize: 24, fontWeight: 800, color: "#6E1018", lineHeight: 1.1 };
+  const pill = { background: "#FBEFF2", borderRadius: 99, padding: "3px 10px", fontSize: 13 };
   return (
-    <div className="db-advice db-partners">
-      <h3>Sunday Sips: wat werd er aangeklikt? ☕</h3>
-      <p style={{ margin: "0 0 10px", fontSize: 14, opacity: 0.8 }}>Per nieuwsbrief: aan hoeveel meiden verstuurd en welke knoppen ze aanklikten. Zonder cookies of verborgen pixel, alleen kliks.</p>
-      {news.map((n) => {
+    <div className="db-advice db-partners" id="nieuwsbrief">
+      <h3>Nieuwsbrief: Sunday Sips 💌</h3>
+      <p style={{ margin: "0 0 10px", fontSize: 14, opacity: 0.8 }}>Alles over je nieuwsbrief op één plek. We tellen kliks in de mail en wat lezers daarna op de site doen (scrollen, klikken, aanmelden). Zonder cookies of verborgen pixel, dus openen zelf zie je niet.</p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(90px, 1fr))", gap: 8, marginBottom: 12 }}>
+        <div style={box}><div style={big}>{sb.active ?? 0}</div><small>lezers</small></div>
+        <div style={box}><div style={big}>+{sb.new7 ?? 0}</div><small>nieuw deze week</small></div>
+        <div style={box}><div style={big}>{sb.unsub ?? 0}</div><small>afgemeld</small></div>
+        <div style={box}><div style={big}>{sb.nl ?? 0}/{sb.en ?? 0}</div><small>NL / EN</small></div>
+      </div>
+      {Object.keys(sb.sources || {}).length > 0 && <p style={{ fontSize: 13, margin: "0 0 8px" }}>Ingeschreven: {Object.entries(sb.sources).map(([k, v]) => `${v} ${SRC[k] || k}`).join(" · ")}</p>}
+      {issues.map((n) => {
         const links = Object.entries(n.links || {}).sort((a: any, b: any) => b[1] - a[1]);
         const pct = n.sent ? Math.round((Number(n.clicks) / Number(n.sent)) * 100) : 0;
+        const sc = n.scroll || {}, v = Number(n.visitors) || 0;
+        const secs = Object.entries(n.sections || {}).sort((a: any, b: any) => b[1] - a[1]).slice(0, 6);
         return (
-          <div key={n.send_at} style={{ padding: "10px 0", borderTop: "1px solid rgba(110,16,24,.12)" }}>
-            <b>{new Date(n.send_at).toLocaleDateString("nl-NL", { day: "numeric", month: "short", timeZone: "Europe/Amsterdam" })}</b> · {n.title}
-            <div style={{ fontSize: 14, margin: "4px 0" }}>{n.status === "approved" ? "Nog niet verstuurd" : `Verstuurd aan ${n.sent} · ${n.clicks} kliks (${pct}% per mail) · ${n.mobile} op telefoon`}</div>
-            {links.length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{links.map(([k, v]) => <span key={k} className="db-pill" style={{ background: "#FBEFF2", borderRadius: 99, padding: "3px 10px", fontSize: 13 }}>{NEWS_LINKS[k] || k}: <b>{String(v)}</b></span>)}</div>}
+          <div key={n.send_at} style={{ padding: "12px 0", borderTop: "1px solid rgba(110,16,24,.12)" }}>
+            <b>{new Date(n.send_at).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Amsterdam" })}</b> · {n.title}
+            <div style={{ fontSize: 14, margin: "4px 0 6px" }}>{n.status === "approved" ? "Nog niet verstuurd" : `Verstuurd aan ${n.sent} · ${n.clicks} kliks (${pct}% per mail) · ${n.mobile} op telefoon`}</div>
+            {links.length > 0 && <><small><b>Geklikt in de mail</b></small><div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "4px 0 8px" }}>{links.map(([k, x]) => <span key={k} style={pill}>{NEWS_LINKS[k] || k}: <b>{String(x)}</b></span>)}</div></>}
+            {n.status !== "approved" && <><small><b>Daarna op de site</b></small>
+              <div style={{ fontSize: 14, margin: "4px 0" }}>{v} bezoekers{n.avg_sec ? ` · gem. ${Math.round(n.avg_sec / 6) / 10} min` : ""} · {n.form_start} begonnen met aanmelden · {n.form_submit} aangemeld</div>
+              {v > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "4px 0" }}>{["25", "50", "75", "100"].map((m) => <span key={m} style={pill}>{m}% gescrold: <b>{sc[m] || 0}</b></span>)}</div>}
+              {secs.length > 0 && <div style={{ fontSize: 13, margin: "4px 0" }}>Bekeken: {secs.map(([k, x]) => `${SEC[k] || k} (${x})`).join(" · ")}</div>}
+              {(n.site_clicks || []).length > 0 && <div style={{ fontSize: 13 }}>Aangeklikt op de site: {n.site_clicks.map((c: any) => `${c.l} (${c.n})`).join(" · ")}</div>}</>}
           </div>
         );
       })}

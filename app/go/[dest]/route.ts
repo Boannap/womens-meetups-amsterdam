@@ -28,6 +28,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ dest: st
     to = ok ? raw : base;
     label = (u.searchParams.get("l") || "link").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
   }
+  // Newsletter readers who land on our own site get a tag, so the dashboard can show how they scroll and click there.
+  if (m === "news" && /^https:\/\/womensmeetupsinamsterdam\.(nl|com)/.test(to)) {
+    const [main, hash] = to.split("#");
+    to = `${main}${main.includes("?") ? "&" : "?"}utm_source=newsletter&utm_campaign=${c || "news"}${hash ? `#${hash}` : ""}`;
+  }
   const ua = req.headers.get("user-agent") || "";
   if (!/bot|crawl|spider|preview|scan|proofpoint|mimecast|barracuda|googleimageproxy/i.test(ua)) {
     if (dest === "paage") await insert("site_events", [{ type: "click", label: `paage:${m}`, path: "/me", lang: nl ? "nl" : "en", device: /mobi|iphone|android/i.test(ua) ? "mobile" : "desktop", ref: m, utm: `paage_${m}` }]).catch(() => null);

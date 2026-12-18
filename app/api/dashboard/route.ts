@@ -37,8 +37,8 @@ export async function POST(req: Request) {
     rpc<string>("site_first_event", {}).catch(() => null),
     rpc<unknown[]>("dashboard_mails", { p_password: b.password }).catch(() => []),
     rpc<Record<string, unknown>>("dashboard_subscribers", { p_password: b.password }).catch(() => null),
-    rpc<unknown[]>("dashboard_newsletter", { p_password: b.password }).catch(() => []),
+    rpc<Record<string, unknown>>("dashboard_newsletter", { p_password: b.password }).catch(() => null),
   ]);
   if (!data || data.error) return NextResponse.json({ error: "wrong password" }, { status: 401 });
-  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: Array.isArray(news) ? news : [], priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: news && !("error" in news) ? news : null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
 }
