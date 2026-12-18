@@ -266,11 +266,12 @@ export default function Dashboard() {
 
           <div className="db-advice db-partners">
             <h3>Komende meetups 🪑</h3>
-            <p className="db-hint">Per datum zie je elke tafel met 6 stoelen. Donker = betaald, oranje = genodigd, roze = bezig met betalen. Klik +1 om een tafel erbij te openen (max. 4).</p>
+            <p className="db-hint">Per datum zie je elke tafel met 6 stoelen. Donker = betaald, oranje = genodigd, roze = bezig met betalen. Een nieuwe tafel gaat vanzelf open zodra de vorige vol is (max. 4).</p>
             {upcoming.map((e) => {
               const tb = tbs[e.id] ?? { open: 1, paid: 0, pending: 0, waitlist: 0 };
-              // Never hide girls who already paid: show as many tables as needed for paid + paying, even if fewer were opened.
-              const open = e.soldOut ? e.tables.length : Math.min(Math.max(tb.open ?? 1, Math.ceil(((tb.paid ?? 0) + (tb.pending ?? 0)) / 6)), e.tables.length);
+              // A new table only opens once the previous one is full (6/6): table 2 appears at 6 girls, table 3 at 12, max 4.
+              const filled = (tb.paid ?? 0) + (tb.pending ?? 0);
+              const open = e.soldOut ? e.tables.length : Math.min(e.tables.length, Math.floor(filled / 6) + 1);
               return (
                 <div className="db-ev" key={e.id}>
                   <div className="db-ev-h"><b>{new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long" }).format(new Date(e.date))}</b>
@@ -307,9 +308,7 @@ export default function Dashboard() {
                       </details>
                     );
                   })()}
-                  {!e.soldOut && <div className="db-ev-btns">{open} {open === 1 ? "tafel" : "tafels"} open
-                    <button className="db-toggle" disabled={open >= Math.min(4, e.tables.length)} onClick={() => setTables(e.id, open + 1)}>+1 tafel</button>
-                    <button className="db-toggle" disabled={open <= 1 || tb.paid > (open - 1) * 6} onClick={() => setTables(e.id, open - 1)}>−1 tafel</button></div>}
+                  {!e.soldOut && <div className="db-ev-btns">{open < e.tables.length ? `Tafel ${open + 1} gaat vanzelf open zodra tafel ${open} vol is.` : "Alle tafels zijn open."}</div>}
                 </div>
               );
             })}
