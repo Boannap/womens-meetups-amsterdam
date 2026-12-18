@@ -249,9 +249,10 @@ export default function Dashboard() {
       </header>
 
       {(() => {
-        const tbs = ((data as unknown as { tables?: Record<string, { open: number; paid: number; pending: number; waitlist: number }> }).tables ?? {});
+        const tbs = ((data as unknown as { tables?: Record<string, { open: number; paid: number; guests?: number; pending: number; waitlist: number }> }).tables ?? {});
         const upcoming = EVENTS.filter((e) => new Date(e.end) > new Date());
-        const paidTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.paid ?? 0), 0);
+        const paidTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.paid ?? 0) - (tbs[e.id]?.guests ?? 0), 0); // real payers only, invited guests apart
+        const guestTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.guests ?? 0), 0);
         const waitTot = upcoming.reduce((a, e) => a + (tbs[e.id]?.waitlist ?? 0), 0);
         const sources = group((data.referrers || []).map((x: any) => [x.r, Number(x.n)] as [string, number]), sourceName);
         const found = group(Object.entries((s.found_via || {}) as Record<string, number>).map(([k, v]) => [k, Number(v)] as [string, number]), (k) => ({ "Through a friend": "Via een vriendin", "Something else": "Anders" } as Record<string, string>)[k.split(":")[0].trim()] ?? ((k.split(":")[0].trim().replace(/^\?$/, "")) || "Niet ingevuld"));
@@ -260,7 +261,7 @@ export default function Dashboard() {
             <div className="k1"><small>👀 Bezoekers</small><b>{data.visitors}</b><em>{periodLabel}</em></div>
             <div className="k2"><small>📝 Aanmeldingen</small><b>{f.submitted ?? 0}</b><em>via de site, {periodLabel}</em></div>
             <div className="k3"><small>🎯 Conversie</small><b>{pct(f.submitted, f.visit)}%</b><em>van bezoeker naar aanmelding</em></div>
-            <div className="k4"><small>💳 Betaalde plekken</small><b>{paidTot}</b><em>{waitTot} op de wachtlijst · komende meetups</em></div>
+            <div className="k4"><small>💳 Betaalde plekken</small><b>{paidTot}</b><em>{guestTot ? `+ ${guestTot} genodigd · ` : ""}{waitTot} op de wachtlijst · komende meetups</em></div>
           </div>
 
 
@@ -275,16 +276,19 @@ export default function Dashboard() {
               return (
                 <div className="db-ev" key={e.id}>
                   <div className="db-ev-h"><b>{new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long" }).format(new Date(e.date))}</b>
-                    <span>{tb.paid} betaald{tb.pending ? ` · ${tb.pending} bezig met betalen` : ""}{tb.waitlist ? ` · ${tb.waitlist} wachtlijst` : ""}{e.soldOut ? " · uitverkocht (lancering)" : ""}</span></div>
+                    <span>{tb.paid - (tb.guests ?? 0)} betaald{tb.guests ? ` · ${tb.guests} genodigd` : ""}{tb.pending ? ` · ${tb.pending} bezig met betalen` : ""}{tb.waitlist ? ` · ${tb.waitlist} wachtlijst` : ""}{e.soldOut ? " · uitverkocht (lancering)" : ""}</span></div>
                   <div className="db-tables">
                     {Array.from({ length: open }, (_, ti) => {
                       const invited = e.tables[ti]?.taken ?? 0; // seats filled by hand (e.g. invited girls at the launch)
-                      const paidHere = Math.max(0, Math.min(6 - invited, tb.paid - ti * 6));
-                      const pendHere = Math.max(0, Math.min(6 - invited - paidHere, tb.paid + tb.pending - ti * 6 - paidHere));
+                      // Seats in order: paying girls, then invited guests (orange), then girls busy paying (pink).
+                      const payers = tb.paid - (tb.guests ?? 0), base = ti * 6;
+                      const kind = (si: number) => { if (si < invited) return "inv"; const k = base + si - invited; return k < payers ? "paid" : k < tb.paid ? "inv" : k < tb.paid + tb.pending ? "pend" : ""; };
+                      const seats = Array.from({ length: 6 }, (_, si) => kind(si));
+                      const guestsHere = seats.filter((c) => c === "inv").length, takenHere = seats.filter((c) => c === "paid" || c === "inv").length;
                       return (
                         <div className="db-table" key={ti}>
-                          <div className="db-table-h">Tafel {ti + 1} <b>{invited + paidHere}/6</b>{invited > 0 && <em> · {invited} genodigd</em>}</div>
-                          <div className="db-seats">{Array.from({ length: 6 }, (_, si) => <i key={si} className={si < invited ? "inv" : si < invited + paidHere ? "paid" : si < invited + paidHere + pendHere ? "pend" : ""} />)}</div>
+                          <div className="db-table-h">Tafel {ti + 1} <b>{takenHere}/6</b>{guestsHere > 0 && <em> · {guestsHere} genodigd</em>}</div>
+                          <div className="db-seats">{seats.map((c, si) => <i key={si} className={c} />)}</div>
                         </div>
                       );
                     })}
