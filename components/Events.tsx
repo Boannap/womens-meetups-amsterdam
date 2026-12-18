@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { useSeats, isEventFull, urgency, capacity, takenTotal } from "@/lib/useSeats";
 import type { Dict, Lang, MeetupEvent } from "@/lib/site";
 
-export default function Events({ lang, t, events }: { lang: Lang; t: Dict; events: MeetupEvent[] }) {
+/** linkTo: used by the embed on other sites. Then the button opens our site with that date picked (in the whole tab, not the iframe). */
+export default function Events({ lang, t, events, linkTo }: { lang: Lang; t: Dict; events: MeetupEvent[]; linkTo?: (id: string) => string }) {
   const seats = useSeats();
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => { setNow(Date.now()); const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
@@ -50,7 +51,7 @@ export default function Events({ lang, t, events }: { lang: Lang; t: Dict; event
                 {left > 0 && countdown(e.date)}
                 {left > 0 ? <span className="left">{urgency(e, seats, lang === "nl") || (lang === "nl" ? "Plekken beschikbaar" : "Seats available")}</span> : <span className="left soldout">{t.ev_soldout}</span>}
                 <span className="price">{t.ev_price}</span>
-                {e.waitlistClosed ? <span className="btn btn-wine" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>{lang === "nl" ? "Wachtlijst gesloten" : "Waitlist closed"}</span> : <a className="btn btn-wine" href="#join" onClick={() => window.dispatchEvent(new CustomEvent("wma:pick-event", { detail: e.id }))}>{left > 0 ? (e.urgency ? (lang === "nl" ? "Pak een van de laatste plekken" : "Grab one of the last seats") : t.ev_reserve) : t.ev_full}</a>}
+                {e.waitlistClosed ? <span className="btn btn-wine" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>{lang === "nl" ? "Wachtlijst gesloten" : "Waitlist closed"}</span> : <a className="btn btn-wine" href={linkTo ? linkTo(e.id) : "#join"} target={linkTo ? "_top" : undefined} onClick={linkTo ? undefined : () => window.dispatchEvent(new CustomEvent("wma:pick-event", { detail: e.id }))}>{left > 0 ? (e.urgency ? (lang === "nl" ? "Pak een van de laatste plekken" : "Grab one of the last seats") : t.ev_reserve) : t.ev_full}</a>}
               </div>
             </article>
           );

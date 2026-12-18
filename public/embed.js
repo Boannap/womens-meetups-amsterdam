@@ -14,7 +14,7 @@
     f.src = BASE[lang] + "?src=" + encodeURIComponent(src);
     f.title = "Women's Meetups in Amsterdam";
     f.loading = "lazy";
-    f.style.cssText = "width:100%;max-width:520px;height:420px;border:0;display:block;margin:0 auto;background:transparent;";
+    f.style.cssText = "width:100%;max-width:1100px;height:560px;border:0;display:block;margin:0 auto;background:transparent;";
     f.setAttribute("scrolling", "no");
     el.appendChild(f);
     window.addEventListener("message", function (e) {
