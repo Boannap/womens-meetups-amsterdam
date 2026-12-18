@@ -54,6 +54,12 @@ const ig = (lang: Lang) => `<table width="100%" cellpadding="0" cellspacing="0" 
 <div style="${font};font-size:22px;font-weight:700;color:${C.pink};margin-bottom:6px">${lang === "nl" ? "Volg ons op Instagram" : "Follow us on Instagram"}</div>
 <div style="${sans};font-size:14px;line-height:1.45;color:${C.cream};margin-bottom:14px">${lang === "nl" ? "Zie nieuwe vriendschappen ontstaan ✨" : "See new friendships happen ✨"}</div>
 <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:13px;text-decoration:none;padding:11px 14px;border-radius:999px;word-break:break-all">@womensmeetupsinamsterdam</a>
+</td></tr></table>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FBEFF2;border-radius:16px;margin:12px 0 4px"><tr><td style="padding:20px 22px" align="center">
+<div style="${font};font-size:22px;font-weight:700;color:${C.wine};margin-bottom:6px">${lang === "nl" ? "Join onze community 💛" : "Join our community 💛"}</div>
+<div style="${sans};font-size:14px;line-height:1.45;color:${C.ink};margin-bottom:14px">${lang === "nl" ? "Als eerste nieuwe data, afspreken met andere meiden, housing en offerings." : "New dates first, meet other girls, housing and offerings."}</div>
+<a href="https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez" style="display:inline-block;background:${C.wine};color:${C.cream};${sans};font-weight:700;font-size:13px;text-decoration:none;padding:11px 16px;border-radius:999px;margin:3px">WhatsApp-community</a>
+<a href="https://www.facebook.com/groups/womensmeetupsamsterdam" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:13px;text-decoration:none;padding:11px 16px;border-radius:999px;margin:3px">Facebook-community</a>
 </td></tr></table>`;
 
 function layout(lang: Lang, preheader: string, body: string, withIg = true, m = "mail", c?: string) {
@@ -258,6 +264,8 @@ export function mailReview(lang: Lang, d: MailData) {
 const GO: [RegExp, string][] = [
   [/https:\/\/www\.instagram\.com\/womensmeetupsinamsterdam/g, "instagram"],
   [/https:\/\/www\.instagram\.com\/boannap/g, "founder"],
+  [/https:\/\/chat\.whatsapp\.com\/I1XQBnyLXjt6QEUGwdTQez/g, "whatsapp"],
+  [/https:\/\/www\.facebook\.com\/groups\/womensmeetupsamsterdam/g, "community"],
 ];
 export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
   const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
@@ -353,7 +361,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">💌 Wat je van ons krijgt</b><br>Als eerste de nieuwe data, leuke plekjes in de stad en af en toe iets extra&rsquo;s alleen voor de lijst. Geen spam, beloofd.`),
     p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, steeds 10:30 tot 12:30. €12,50 per keer, geen abonnement.`),
     `<p style="margin:6px 0 10px">${btn(book, "Bekijk de data")}</p>`,
-    p(`Liever eerst kennismaken? Kom in onze <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook-community</a>, ik zie je daar graag ☕`),
+    p(`Liever eerst kennismaken? Kom in onze <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp-community</a> of <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook-community</a>, ik zie je daar graag ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Toch geen mails meer? <a href="${d.unsub}" style="color:${C.soft}">Uitschrijven</a> kan altijd met één klik.</span>`),
   ] : [
     h1(`Welcome${first ? `, ${first}` : ""}! 💕`),
@@ -363,7 +371,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">💌 What you&rsquo;ll get from us</b><br>New dates first, lovely spots in the city and now and then something extra just for the list. No spam, promise.`),
     p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, 10:30 to 12:30. €12.50 per time, no subscription.`),
     `<p style="margin:6px 0 10px">${btn(book, "See the dates")}</p>`,
-    p(`Want to say hi first? Join our <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook community</a>, I&rsquo;d love to see you there ☕`),
+    p(`Want to say hi first? Join our <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp community</a> or <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook community</a>, I&rsquo;d love to see you there ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Rather not get our e-mails? <a href="${d.unsub}" style="color:${C.soft}">Unsubscribe</a> any time with one click.</span>`),
   ]).join("\n");
   return layout(lang, nl ? "Welkom! Zo werken onze tafels van zes" : "Welcome! Here's how our tables of six work", body, true, "welcome");
