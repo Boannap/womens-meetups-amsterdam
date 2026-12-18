@@ -263,15 +263,6 @@ export default function Dashboard() {
             <div className="k4"><small>💳 Betaalde plekken</small><b>{paidTot}</b><em>{waitTot} op de wachtlijst · komende meetups</em></div>
           </div>
 
-          {/* Done on her devices; kept folded away for a new phone, laptop or cleared browser. */}
-          <details className="db-owner db-owner-mini">
-            <summary>🙈 Nieuw apparaat? Tel je eigen bezoeken niet mee</summary>
-            <span>Alleen nodig op een nieuw apparaat of als je je browsergegevens hebt gewist. Open dan beide links één keer op dat apparaat.</span>
-            <div>
-              <a className="db-toggle" href="https://womensmeetupsinamsterdam.nl/?ikben=boanna" target="_blank" rel="noopener">.nl op dit apparaat</a>
-              <a className="db-toggle" href="https://womensmeetupsinamsterdam.com/?ikben=boanna" target="_blank" rel="noopener">.com op dit apparaat</a>
-            </div>
-          </details>
 
           <div className="db-advice db-partners">
             <h3>Komende meetups 🪑</h3>
@@ -520,6 +511,16 @@ export default function Dashboard() {
           {s.found_via && Object.keys(s.found_via).length > 0 && <li>De meeste meiden vinden je via <b>{Object.entries(s.found_via as Record<string, number>).sort((a, b) => b[1] - a[1])[0][0]}</b>.</li>}
         </ul>
       </div>
+
+      {/* Done on her devices; kept folded away for a new phone, laptop or cleared browser. */}
+      <details className="db-owner db-owner-mini">
+        <summary>🙈 Nieuw apparaat? Tel je eigen bezoeken niet mee</summary>
+        <span>Alleen nodig op een nieuw apparaat of als je je browsergegevens hebt gewist. Open dan beide links één keer op dat apparaat.</span>
+        <div>
+          <a className="db-toggle" href="https://womensmeetupsinamsterdam.nl/?ikben=boanna" target="_blank" rel="noopener">.nl op dit apparaat</a>
+          <a className="db-toggle" href="https://womensmeetupsinamsterdam.com/?ikben=boanna" target="_blank" rel="noopener">.com op dit apparaat</a>
+        </div>
+      </details>
 
     </main>
   );

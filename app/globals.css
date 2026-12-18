@@ -639,7 +639,7 @@ footer .ft-k{display:block;opacity:.8}
 .ft-news-form .ft-news-lang button{flex:0 0 auto;width:auto;border:1px solid rgba(243,169,184,.6);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-family:inherit;font-weight:400;font-size:.88rem;cursor:pointer}
 .ft-news-form .ft-news-lang button.on{background:#F9D9DF;color:#6E1018;border-color:#F9D9DF;font-weight:700}
 
-.db-owner-mini{padding:10px 16px !important;border-style:dashed}
+.db-owner-mini{padding:10px 16px !important;border-style:dashed;margin-top:28px}
 .db-owner-mini summary{cursor:pointer;font-size:.9rem;opacity:.75;list-style:none}
 .db-owner-mini summary::-webkit-details-marker{display:none}
 .db-owner-mini[open] summary{margin-bottom:8px;opacity:1;font-weight:700}
