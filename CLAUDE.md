@@ -16,6 +16,10 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
 - Alle andere mails of berichten nooit versturen zonder toestemming van Boanna.
 
+## Mails netjes kaderen (altijd)
+- Links, @handles en websites in mails nooit halverwege laten afbreken: elk op een eigen regel, op één lijn (white-space:nowrap), zo nodig iets kleiner of de foto kleiner.
+- Elke mailwijziging renderen en checken op 360, 390 en 430 px (scrollWidth = breedte), en Boanna een plaatje van het resultaat sturen.
+
 ## Tekst
 - "Zes meiden aan één tafel" (aan tafel = 6 in totaal); "5x nieuwe vriendinnen" mag op het bonnetje.
 - De naam is Women's Meetups in Amsterdam; "Table of Six" is alleen een slogan.
