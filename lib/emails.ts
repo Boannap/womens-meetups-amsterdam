@@ -33,11 +33,12 @@ export type MailData = {
 export function signature(lang: Lang = "nl") {
   const role = lang === "nl" ? "Founder &amp; host" : "Founder &amp; host";
   return `<table cellpadding="0" cellspacing="0" role="presentation" style="margin-top:8px">
-<tr><td style="vertical-align:middle;padding-right:16px"><img src="${MAIL_BASE}/mail/boanna.jpg" width="72" height="72" alt="Boanna" style="display:block;border-radius:50%;object-fit:cover"></td>
+<tr><td style="vertical-align:middle;padding-right:12px"><img src="${MAIL_BASE}/mail/boanna.jpg" width="60" height="60" alt="Boanna" style="display:block;border-radius:50%;object-fit:cover"></td>
 <td style="vertical-align:middle">
 <img src="${MAIL_BASE}/mail/handtekening.png" width="150" height="50" alt="Boanna" style="display:block;margin:0 0 2px -4px">
 <div style="${sans};font-size:13px;color:${C.soft}">${role} · Women's Meetups in Amsterdam</div>
-<div style="${sans};font-size:13px;margin-top:4px;word-break:break-word;overflow-wrap:anywhere"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a> · <a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
+<div style="${sans};font-size:12.5px;line-height:1.5;margin-top:4px;white-space:nowrap"><a href="https://womensmeetupsinamsterdam.com" style="color:${C.tomato};text-decoration:none">womensmeetupsinamsterdam.com</a></div>
+<div style="${sans};font-size:12.5px;line-height:1.5;white-space:nowrap"><a href="https://www.instagram.com/womensmeetupsinamsterdam" style="color:${C.tomato};text-decoration:none">@womensmeetupsinamsterdam</a></div>
 <div style="${sans};font-size:13px;margin-top:2px;color:${C.soft}">Love to be in touch! <a href="https://www.instagram.com/boannap" style="color:${C.tomato};text-decoration:none">@boannap</a></div>
 </td></tr></table>`;
 }
