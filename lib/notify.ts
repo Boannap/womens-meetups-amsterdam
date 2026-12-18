@@ -95,7 +95,7 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   const seatInTable = seat ? ((seat - 1) % SEATS) + 1 : 0;
   const left = MAX_TABLES * SEATS - paidNow;
   const guestCode = (p.table_wish ?? "").match(/^\[Genodigde ([^\]]+)\]/)?.[1] ?? "";
-  const guests = await rpc<number>("guest_count", { p_event: eventId }).catch(() => 0) ?? 0;
+  const guests = await rpc<number>("guest_count2", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_event: eventId }).catch(() => 0) ?? 0;
 
   const headline = guestCode
     ? `🎟️ Genodigde aangemeld voor ${dateNl(eventId)}!`

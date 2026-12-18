@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const v = await rpc<{ ok: boolean; pct?: number; reason?: string }>("promo_validate", { p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) });
     if (!v?.ok) {
       // Zelfde meid die haar eigen code nog eens gebruikt: ze staat er al, gewoon "gelukt" tonen.
-      if (v?.reason === "used" && await rpc<boolean>("promo_mine", { p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) }).catch(() => false))
+      if (v?.reason === "used" && await rpc<boolean>("promo_mine2", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_code: promo, p_email: str(body.email, 160), p_event: str(body.event_id, 40) }).catch(() => false))
         return NextResponse.json({ ok: true, already: true });
       return NextResponse.json({ error: "promo", reason: v?.reason || "unknown" }, { status: 409 });
     }
@@ -98,7 +98,7 @@ export async function POST(req: Request) {
 
   // Same e-mail already on the waitlist for this date (double tap, or signing up again): don't save or mail twice.
   if (row.waitlist) {
-    const dup = await fetch(`${url}/rest/v1/rpc/is_duplicate_waitlist`, { method: "POST", headers: { apikey: key, ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json" }, body: JSON.stringify({ p_email: row.email, p_event: row.event_id }) }).then((r) => r.json()).catch(() => false);
+    const dup = await fetch(`${url}/rest/v1/rpc/is_duplicate_waitlist2`, { method: "POST", headers: { apikey: key, ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json" }, body: JSON.stringify({ p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_email: row.email, p_event: row.event_id }) }).then((r) => r.json()).catch(() => false);
     if (dup === true) return NextResponse.json({ ok: true, stored: true, duplicate: true });
   }
 
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "could not save" }, { status: 502 });
   }
   if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id }).catch((e) => console.error("[promo_use]", e));
-  await rpc("lead_done", { p_email: row.email }).catch(() => null);
+  await rpc("lead_done2", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_email: row.email }).catch(() => null);
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : row.paid ? "paid" : "free", row.event_id, row);
     if (row.waitlist) await sendDue("waitlist", row.event_id).catch((e) => console.error("[waitlist mail]", e));
