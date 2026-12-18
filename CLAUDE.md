@@ -62,7 +62,7 @@ Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: ondera
 
 ## WhatsApp-community (opzet, afgesproken 18 dec 2026)
 Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling). Groepen (Engelse titels):
-1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; max 1-2 berichten per week.
+1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; 3 berichten per week: zondag ~19:15 (week van de tafels + bedankje), donderdag ~12:15 (Sunday Sips), vrijdag ~12:15 (weekendtips). Claude zet ze klaar, Boanna plakt ze zelf.
 2. **☕ Coffee & Chats:** algemene chat, meiden spreken zelf af en delen tips.
 3. **🏡 Housing:** kamers en huizen, aanbod en zoektocht.
 4. **🛍️ Offerings:** spullen verkopen/weggeven, diensten aanbieden.
