@@ -70,3 +70,4 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 6. **Later: groepen per interesse** (hardlopen, wijn, boekenclub, uitgaan) als er vraag naar is.
 7. **🤝 Host Team:** Boanna en helpers, niet zichtbaar voor de meiden.
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
+Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
