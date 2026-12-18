@@ -61,8 +61,12 @@ Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: ondera
 - Testinvullingen of proefrijen die Claude zelf maakt (bijv. naam "Testclaude", boannanp+test@...) altijd direct zelf weer verwijderen, zonder het eerst te vragen.
 
 ## WhatsApp-community (opzet, afgesproken 18 dec 2026)
-Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling):
-1. **Aankondigingen:** alle meiden erin, alleen Boanna post. Nieuwe data, als eerste horen, bedankjes, nieuwsbrief. Rustig houden.
-2. **Koffie & kletsen:** algemene chat, meiden spreken zelf af, delen tips, leren elkaar kennen.
-3. **Later, Offerings:** kamer die vrijkomt, spullen verkopen, plus-one zoeken. Pas aanmaken als de community groot genoeg is.
-4. **Per tafel een groepje van zes:** een paar dagen voor de meetup; daarna kiezen ze zelf of ze de groep houden.
+Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling). Groepen (Engelse titels):
+1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; max 1-2 berichten per week.
+2. **☕ Coffee & Chats:** algemene chat, meiden spreken zelf af en delen tips.
+3. **🏡 Housing:** kamers en huizen, aanbod en zoektocht.
+4. **🛍️ Offerings:** spullen verkopen/weggeven, diensten aanbieden.
+5. **💼 Work & Network:** vacatures, carrière, meedenken.
+6. **Later: groepen per interesse** (hardlopen, wijn, boekenclub, uitgaan) als er vraag naar is.
+7. **🤝 Host Team:** Boanna en helpers, niet zichtbaar voor de meiden.
+Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
