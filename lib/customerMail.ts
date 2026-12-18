@@ -16,7 +16,7 @@ const INBOX = "hello@womensmeetupsinamsterdam.com";
 const UNSUB = { "List-Unsubscribe": `<mailto:${INBOX}?subject=unsubscribe>` };
 type Kind = "confirm" | "waitlist" | "reminder" | "details" | "morning" | "review";
 type Who = { id: string; name: string; email: string; site_lang?: string; contact_pref?: string; event_id: string; quiz?: (number | null)[] | null };
-type Ev = { id: string; date: string; end?: string; cafe?: string; address?: string; maps?: string; tableLang?: string };
+type Ev = { id: string; ownGuests?: boolean; date: string; end?: string; cafe?: string; address?: string; maps?: string; tableLang?: string };
 
 const evById = (id: string) => (events as Ev[]).find((e) => e.id === id);
 const token = () => process.env.PAYMENT_WEBHOOK_TOKEN ?? "";
@@ -78,6 +78,7 @@ export async function runMailSchedule() {
   const today = todayAms();
   const missingCafe: string[] = [];
   for (const ev of events as Ev[]) {
+    if (ev.ownGuests) continue; // a table Boanna filled herself (the launch): she informs these guests herself via WhatsApp
     const until = daysBetween(today, ev.id);
     if (until === 7 || until === 6) out[`reminder_${ev.id}`] = await sendDue("reminder", ev.id); // one week before (catch up a day late)
     if (until === 2 || until === 1) { // 2 days before (catch up the day after if the café came in late)
