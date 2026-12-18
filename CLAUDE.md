@@ -75,6 +75,9 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 7. **🤝 Host Team:** Boanna en helpers, niet zichtbaar voor de meiden.
 - **Meiden betrekken (altijd):** elk Announcements-bericht bevat één meedenk-moment: vragen voor de vragenkaartjes insturen, vraag van de week beantwoorden, mooiste herinneringen delen (van een meetup of uit Amsterdam), café-tips, foto/quote van hun tafel. Afwisselen. Plus bij elk bericht een poll-idee voor Boanna (Boanna vindt polls top).
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
+- **Facebook-community levend houden:** bij elk Announcements-bericht ook een Facebook-versie (iets uitgebreider, eindigt met een open vraag, foto-suggestie, geen hashtags).
+- **Op de nieuwsbriefdag** (meestal donderdag) delen de community-berichten de tips, vraag van de week en lopende kortingen/collabs uit de nieuwsbrief.
+- **Ideeën van Boanna:** alles wat ze in de chat gooit voor de community (tips, nieuwtjes, kortingen, foto's) direct opslaan in `private.community_ideas` (kind, text). De geplande berichten verwerken die en zetten `used_at`.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
 
