@@ -269,7 +269,8 @@ export default function Dashboard() {
             <p className="db-hint">Per datum zie je elke tafel met 6 stoelen. Donker = betaald, oranje = genodigd, roze = bezig met betalen. Klik +1 om een tafel erbij te openen (max. 4).</p>
             {upcoming.map((e) => {
               const tb = tbs[e.id] ?? { open: 1, paid: 0, pending: 0, waitlist: 0 };
-              const open = e.soldOut ? e.tables.length : Math.min(tb.open ?? 1, e.tables.length);
+              // Never hide girls who already paid: show as many tables as needed for paid + paying, even if fewer were opened.
+              const open = e.soldOut ? e.tables.length : Math.min(Math.max(tb.open ?? 1, Math.ceil(((tb.paid ?? 0) + (tb.pending ?? 0)) / 6)), e.tables.length);
               return (
                 <div className="db-ev" key={e.id}>
                   <div className="db-ev-h"><b>{new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long" }).format(new Date(e.date))}</b>
