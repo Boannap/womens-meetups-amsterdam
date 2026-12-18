@@ -73,6 +73,7 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 5. **💼 Work & Network:** vacatures, carrière, meedenken.
 6. **Later: groepen per interesse** (hardlopen, wijn, boekenclub, uitgaan) als er vraag naar is.
 7. **🤝 Host Team:** Boanna en helpers, niet zichtbaar voor de meiden.
+- **Meiden betrekken (altijd):** elk Announcements-bericht bevat één meedenk-moment: vragen voor de vragenkaartjes insturen, vraag van de week beantwoorden, poll (café, buurt, thema, tijd), café-tips, foto/quote van hun tafel. Afwisselen.
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
