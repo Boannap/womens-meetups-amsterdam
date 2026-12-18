@@ -77,3 +77,6 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
+
+## Embed voor andere sites
+- Ticket-widget: <div class="wma-tickets" data-lang="nl" data-src="naam"></div> + <script src="https://womensmeetupsinamsterdam.nl/embed.js" async></script>. Pagina /embed en /nl/embed, ?src= komt als utm_campaign (utm_source=embed) binnen, ?date= kiest de datum in het formulier.

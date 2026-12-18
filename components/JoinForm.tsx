@@ -124,6 +124,8 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const waitlist = isFull(eventId);
   useEffect(() => {
     const pick = (ev: Event) => setEventId((ev as CustomEvent<string>).detail);
+    // ?date=2027-01-10 (from the embed on partner sites) picks that date straight away.
+    try { const d = new URLSearchParams(location.search).get("date"); if (d && upcoming.some((e) => e.id === d)) setEventId(d); } catch {}
     window.addEventListener("wma:pick-event", pick);
     return () => window.removeEventListener("wma:pick-event", pick);
   }, []);

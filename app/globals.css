@@ -664,3 +664,23 @@ footer .ft-k{display:block;opacity:.8}
 .mc-what{font-size:.88rem;opacity:.85;margin:2px 0 6px;overflow-wrap:anywhere}
 .mc-chips{display:flex;flex-wrap:wrap;gap:6px}
 .mc-chip{font-size:.78rem;font-weight:700;border:1.5px solid;border-radius:99px;padding:2px 9px;background:#fff;white-space:nowrap}
+
+/* Ticket widget for other sites (/embed, /nl/embed) */
+.emb-page{background:transparent;padding:2px}
+html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;min-height:0}
+.emb{max-width:520px;margin:0 auto;background:#FBF4EC;border:2px solid #6E1018;border-radius:24px;padding:20px 18px 16px;color:#3A0A0F;font-family:var(--font-dm),system-ui,sans-serif;box-sizing:border-box}
+.emb-kick{font-family:var(--font-caveat),cursive;color:#E8503C;font-size:1.35rem;margin:0;line-height:1}
+.emb-h{font-family:var(--font-gluten),cursive;color:#6E1018;font-size:1.45rem;line-height:1.15;margin:6px 0 4px;font-weight:600}
+.emb-sub{font-size:.92rem;margin:0 0 12px;opacity:.85}
+.emb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.emb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;flex-wrap:wrap}
+.emb-when{display:flex;flex-direction:column;min-width:0;flex:1 1 150px}
+.emb-when b{color:#6E1018}.emb-when b::first-letter{text-transform:uppercase}
+.emb-when span{font-size:.86rem;opacity:.8}
+.emb-when em{font-style:normal;font-size:.78rem;font-weight:700;color:#6E1018;background:#F9D9DF;border-radius:99px;padding:2px 9px;margin-top:4px;align-self:flex-start}
+.emb-when em.full{background:#eee;color:#555}
+.emb-btn{background:#6E1018;color:#F9D9DF;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;font-size:.92rem;white-space:nowrap}
+.emb-btn:hover{filter:brightness(1.1)}
+.emb-logo{display:block;text-align:center;margin-top:14px;text-decoration:none;line-height:1}
+.emb-logo .g{font-family:var(--font-gluten),cursive;color:#6E1018;font-size:1.05rem}
+.emb-logo .c{font-family:var(--font-caveat),cursive;color:#E8503C;font-size:1.2rem}
