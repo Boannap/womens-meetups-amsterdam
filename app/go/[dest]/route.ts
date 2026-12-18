@@ -25,7 +25,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ dest: st
   let label = DEST[dest] ? dest : "home";
   if (dest === "link") {
     const raw = u.searchParams.get("u") || "";
-    const ok = /^mailto:(hello@womensmeetupsinamsterdam\.com)?\?/i.test(raw) || /^https:\/\/((www\.)?instagram\.com|(www\.)?facebook\.com|(www\.)?linkedin\.com|womensmeetupsinamsterdam\.(nl|com))(\/|$)/i.test(raw);
+    const ok = /^mailto:(hello@womensmeetupsinamsterdam\.com)?\?/i.test(raw) || /^https:\/\/((www\.)?instagram\.com|(www\.)?facebook\.com|(www\.)?linkedin\.com|womensmeetupsinamsterdam\.(nl|com)|(www\.)?annethalea\.com|chat\.whatsapp\.com)(\/|$)/i.test(raw);
     to = ok ? raw : base;
     label = (u.searchParams.get("l") || "link").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
   }

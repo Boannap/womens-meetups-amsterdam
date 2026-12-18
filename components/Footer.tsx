@@ -1,7 +1,6 @@
 import Link from "next/link";
 import TopLink from "./TopLink";
-import CommunityJoin from "./CommunityJoin";
-import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, COMMUNITY, type Lang } from "@/lib/site";
+import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, COMMUNITY, WHATSAPP, type Lang } from "@/lib/site";
 import { Icon } from "./SvgDefs";
 import { LANDINGS, LANDING_ROUTES, type LandingKey } from "@/lib/landings";
 import { pubPath } from "@/lib/site";
@@ -46,7 +45,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             <h4>{t.ft_follow}</h4>
             <ul>
               <li><span className="ft-k">Instagram:</span><a className="handle" href={`https://www.instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener">{splitAmsterdam(`@${INSTAGRAM}`)}</a></li>
-              <li><span className="ft-k">Community:</span><a className="handle" href={COMMUNITY} target="_blank" rel="noopener">{lang === "nl" ? "Facebook-groep voor vrouwen" : "Facebook group for women"}</a></li>
+              <li><span className="ft-k">Community:</span><a className="handle" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a> · <a className="handle" href={COMMUNITY} target="_blank" rel="noopener">Facebook</a></li>
               <li><span className="ft-k">{t.ft_contact}:</span><Link className="handle" href={contactPath(lang)}>{splitAmsterdam(EMAIL)}</Link></li>
             </ul>
             <div className="ft-icons">
@@ -56,10 +55,6 @@ export default function Footer({ lang }: { lang: Lang }) {
               <a href="https://www.linkedin.com/company/147034006/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.4 1 2.4 2.7V17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></a>
             </div>
           </div>
-        </div>
-        <div className="ft-comm">
-          <div><h4>{lang === "nl" ? "Join onze community 💛" : "Join our community 💛"}</h4><p>{lang === "nl" ? "Als eerste nieuwe data, afspreken met andere meiden, housing en offerings." : "New dates first, meet other girls, housing and offerings."}</p></div>
-          <CommunityJoin lang={lang} />
         </div>
         <NewsletterForm lang={lang} />
         <nav className="ft-seo" aria-label={lang === "nl" ? "Meer over meetups" : "More about the meetups"}>

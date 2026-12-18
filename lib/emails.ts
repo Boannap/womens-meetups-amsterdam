@@ -277,12 +277,27 @@ export function trackLinks(html: string, lang: Lang, m: string, c?: string) {
 
 // One-off: thank-you mail with a 10% code for the 20 Dec waitlist (sent manually, after Boanna's OK).
 // Weekly newsletter "Sunday Sips" (sent only after Boanna approves each issue).
+export type Collab = { until: string; name: string; img: string; href: string; kicker: Record<Lang, string>; text: Record<Lang, string>; deal: Record<Lang, string>; dealSub: Record<Lang, string>; code: string; note: Record<Lang, string>; cta: Record<Lang, string> };
+/** Current collab, shown automatically in Sunday Sips until `until` (unless an issue sets its own collab or collab: null). */
+export const COLLABS: Collab[] = [{
+  until: "2026-12-26T00:00:00+01:00", name: "Anne Thaléa", img: "https://womensmeetupsinamsterdam.nl/mail/img/collab-annethalea-2026-12", href: "https://annethalea.com",
+  kicker: { nl: "een klein cadeautje voor jullie", en: "a little gift for you" },
+  text: {
+    nl: "Nieuwe sieraden van <b>Anne Thaléa</b>, gemaakt door twee vriendinnen uit Amsterdam die wij kennen. Van stainless steel met een gouden laagje: ze verkleuren niet bij zwemmen of douchen, dus je kunt ze echt altijd omhouden, girls ✨",
+    en: "New jewellery by <b>Anne Thaléa</b>, made by two friends from Amsterdam we know. Stainless steel with a gold coating: it doesn't discolour when you swim or shower, so you can really keep it on all the time, girls ✨",
+  },
+  deal: { nl: "20% korting", en: "20% off" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "XMAS20",
+  note: { nl: "Geldig tot en met kerst", en: "Valid until Christmas" }, cta: { nl: "Bekijk de sieraden", en: "Shop the jewellery" },
+}];
+export const activeCollab = (at = new Date()) => COLLABS.find((c) => new Date(c.until) > at) ?? null;
+
 export type NewsletterIssue = {
   title: string; intro: string; hero?: string;
   tables: { date: string; note: string }[]; tablesCta: string;
   update?: string; // table news: waitlist started, a table is full, new date...
   tip: { title: string; text: string; img?: string };
   tips?: { title: string; text: string; img?: string; href?: string }[]; // extra Amsterdam tips (most valued)
+  collab?: Collab | null; // a partner we love, with a discount code (null = no collab this week)
   fact?: string;
   question: string; quote?: { text: string; who: string };
   me?: { text: string; photo: string };   // one latest post from Boanna's personal Instagram (@boannap), small at the bottom
@@ -320,6 +335,22 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     i.tip.img ? `<img src="${i.tip.img}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px">` : "",
     p(i.tip.text),
     (i.tips || []).map((t, n) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:14px 0 0;background:${C.cream};border-radius:16px"><tr>${t.img ? `<td width="38%" valign="top" style="padding:10px 0 10px 10px"><img src="${t.img}" width="180" alt="" style="display:block;width:100%;height:auto;border-radius:12px"></td>` : ""}<td valign="top" style="padding:12px 14px"><b style="color:${C.wine};font-size:16px">${t.title}</b><br><span style="font-size:14px;line-height:1.45">${t.text}</span>${t.href ? `<br><a href="${T(t.href, "tip" + (n + 2))}" style="color:${C.wine};font-weight:700;font-size:14px">${nl ? "Meer info" : "More info"} →</a>` : ""}</td></tr></table>`).join(""),
+    (() => {
+      const co = i.collab === undefined ? activeCollab() : i.collab;
+      if (!co) return "";
+      const L = nl ? "nl" : "en";
+      return `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:22px 0 10px;background:${C.wine};border-radius:20px;overflow:hidden"><tr><td style="padding:0">
+<a href="${T(co.href, "collab-img")}"><img src="${co.img}" width="560" alt="${co.name}" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
+<tr><td align="center" style="padding:22px 20px 24px;text-align:center">
+<div style="font-family:'Snell Roundhand','Apple Chancery',cursive;font-size:24px;line-height:1.2;color:${C.pink}">${co.kicker[L]}</div>
+<div style="${sans};font-size:14px;line-height:1.55;color:${C.cream};margin:10px 0 14px">${co.text[L]}</div>
+<div style="${font};font-size:40px;line-height:1.05;color:${C.cream}">${co.deal[L]}</div>
+<div style="${sans};font-size:10px;letter-spacing:4px;color:#E9C9CF;margin:8px 0 12px">${co.dealSub[L]}</div>
+<div style="display:inline-block;border:1.5px dashed ${C.pink};padding:12px 28px;${sans};font-size:20px;letter-spacing:6px;color:${C.cream};white-space:nowrap">${co.code}</div>
+<div style="${font};font-style:italic;font-size:14px;color:#E9C9CF;margin-top:12px">${co.note[L]}</div>
+<a href="${T(co.href, "collab")}" style="display:inline-block;margin-top:16px;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:11px 20px;border-radius:999px">${co.cta[L]} →</a>
+</td></tr></table>`;
+    })(),
     i.fact ? `<div style="background:${C.cream};border-radius:16px;padding:14px 16px;margin:6px 0 8px"><b style="color:${C.wine}">${nl ? "Leuk feitje 💡" : "Fun fact 💡"}</b><br>${i.fact}</div>` : "",
     line,
     card(C.wine, `<div style="${sans};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.pink};margin:0 0 8px">${nl ? "Vraag van de week" : "Question of the week"}</div>` + `<p style="margin:0 0 10px;${font};font-size:23px;color:${C.paper};line-height:1.3">&ldquo;${i.question}&rdquo;</p>` + `<p style="margin:0 0 12px;font-size:13px;color:${C.pink}">${nl ? "Uit ons stapeltje gesprekskaartjes. Stel hem deze week eens aan een vriendin (of aan jezelf)." : "From our stack of conversation cards. Ask a friend this week (or yourself)."}</p>`),

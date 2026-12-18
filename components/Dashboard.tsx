@@ -579,7 +579,7 @@ const MAIL_KINDS: Record<string, string> = {
   confirm: "Bevestiging na betaling", waitlist: "Wachtlijst-bevestiging", reminder: "Herinnering 1 week voor", details: "Café-details (2 dagen voor)",
   morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst", newsletter: "Sunday Sips (nieuwsbrief)",
 };
-const NEWS_LINKS: Record<string, string> = { book: "Plek boeken", video: "Video / reel", review: "Review", cafetip: "Café-tip", story: "Meetup-verhaal", share: "Doorsturen naar vriendin", community: "Facebook-community", whatsapp: "WhatsApp-community", "ig-photos": "Instagram-foto's", "ig-link": "Instagram-link", "f-ig": "Instagram (onderaan)", "f-boanna": "Boanna (onderaan)", "f-fb": "Facebook (onderaan)", "f-linkedin": "LinkedIn", boanna: "Volg Boanna", "boanna-photo": "Foto Boanna", tip2: "Tip 2", tip3: "Tip 3" };
+const NEWS_LINKS: Record<string, string> = { book: "Plek boeken", video: "Video / reel", review: "Review", cafetip: "Café-tip", story: "Meetup-verhaal", share: "Doorsturen naar vriendin", community: "Facebook-community", whatsapp: "WhatsApp-community", collab: "Collab (Anne Thaléa)", "collab-img": "Collab-foto", "ig-photos": "Instagram-foto's", "ig-link": "Instagram-link", "f-ig": "Instagram (onderaan)", "f-boanna": "Boanna (onderaan)", "f-fb": "Facebook (onderaan)", "f-linkedin": "LinkedIn", boanna: "Volg Boanna", "boanna-photo": "Foto Boanna", tip2: "Tip 2", tip3: "Tip 3" };
 function NewsStats({ news }: { news: any }) {
   if (!news) return null;
   const sb = news.subs || {}, issues: any[] = news.issues || [];
