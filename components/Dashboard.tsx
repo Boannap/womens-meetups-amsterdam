@@ -170,6 +170,7 @@ function Card({ title, hint, children, wide }: { title: string; hint?: string; c
 
 export default function Dashboard() {
   const [pw, setPw] = useState(""); const [days, setDays] = useState(30);
+  const [view, setView] = useState<"overview" | "mails">("overview");
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
 
   const reqId = useRef(0);
@@ -249,6 +250,13 @@ export default function Dashboard() {
           {busy && <span className="db-loading">⏳ even laden…</span>}
         </div>
       </header>
+
+      <nav className="db-tabs" aria-label="Onderdelen">
+        <button aria-pressed={view === "overview"} onClick={() => setView("overview")}>📊 Overzicht</button>
+        <button aria-pressed={view === "mails"} onClick={() => setView("mails")}>📬 Mails{data.mail2?.mails?.length ? ` (${data.mail2.mails.length})` : ""}</button>
+      </nav>
+
+      {view === "mails" ? <MailCenter m2={data.mail2} mails={data.mails || []} subs={data.subs} /> : <>
 
       {(() => {
         const tbs = ((data as unknown as { tables?: Record<string, { open: number; paid: number; guests?: number; pending: number; waitlist: number }> }).tables ?? {});
@@ -373,7 +381,6 @@ export default function Dashboard() {
       )}
 
       <NewsStats news={data.news} />
-      <MailLog mails={data.mails || []} subs={data.subs} />
 
       {(data.contacts || []).length > 0 && (
         <div className="db-advice db-partners">
@@ -528,6 +535,7 @@ export default function Dashboard() {
         </div>
       </details>
 
+      </>}
     </main>
   );
 }
@@ -647,4 +655,122 @@ function MailLog({ mails, subs }: { mails: any[]; subs?: any }) {
       {list.length > 25 && <button className="db-toggle" onClick={() => setAll(!all)}>{all ? "Toon minder" : `Toon alle ${list.length}`}</button>}
     </div>
   );
+}
+
+
+/* ── Mail centre (own tab) ─────────────────────────────────────────────────────────────────────── */
+const CLICK_KEYS: Record<string, string[]> = { newsletter: ["newsletter", "news"], leadnudge: ["leadnudge", "quiznudge"] };
+const STATUS: Record<string, [string, string]> = {
+  delivered: ["✓ Aangekomen", "#2E7D4F"], opened: ["✓ Geopend", "#2E7D4F"], clicked: ["✓ Geklikt", "#2E7D4F"], sent: ["Onderweg", "#8A6D3B"],
+  delivery_delayed: ["⏳ Vertraagd", "#B26A00"], bounced: ["✕ Niet aangekomen", "#B3261E"], complained: ["⚠ Als spam gemarkeerd", "#B3261E"], failed: ["✕ Mislukt", "#B3261E"],
+};
+const RESULT: Record<string, [string, string]> = {
+  paid: ["💳 Daarna betaald", "#2E7D4F"], paid_code: ["💳 Betaald met code", "#2E7D4F"], signed_up: ["📝 Daarna aangemeld", "#2E7D4F"], unsubscribed: ["👋 Afgemeld", "#8A6D3B"],
+};
+const NUDGE = ["paynudge", "leadnudge", "codereminder"];
+
+function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) {
+  const [kind, setKind] = useState(""); const [focus, setFocus] = useState(""); const [q, setQ] = useState(""); const [all, setAll] = useState(false);
+  if (!m2) return <div className="db-advice db-partners"><p>Even laden… lukt het niet, ververs dan het dashboard.</p><MailLog mails={mails} subs={subs} /></div>;
+  const delivery: any[] | null = m2.delivery;
+  const byId = new Map<string, any>((delivery || []).map((d) => [d.id, d]));
+  const statusOf = (m: any): string => {
+    if (!delivery) return "";
+    const d = (m.resend_id && byId.get(m.resend_id)) || delivery.find((x) => x.to === String(m.email).toLowerCase() && x.subject === m.subject && Math.abs(new Date(x.at).getTime() - new Date(m.at).getTime()) < 5 * 60_000);
+    return d?.status || "";
+  };
+  const rows: any[] = (m2.mails || []).map((m: any) => ({ ...m, status: statusOf(m) }));
+  const clicks = m2.clicks || {};
+  const clicksFor = (k: string) => (CLICK_KEYS[k] || [k]).reduce((a, x) => a + Number(clicks[x]?.n || 0), 0);
+  const bad = rows.filter((m) => ["bounced", "complained", "failed"].includes(m.status));
+  const now = Date.now();
+  const stuck = rows.filter((m) => NUDGE.includes(m.kind) && !m.result && !m.next_at && now - new Date(m.at).getTime() > 5 * 86400_000);
+  const kinds = Object.keys(MAIL_KINDS).filter((k) => rows.some((m) => m.kind === k));
+  const known = rows.filter((m) => m.status);
+  const delivered = known.filter((m) => ["delivered", "opened", "clicked"].includes(m.status)).length;
+  const results = rows.filter((m) => m.result && m.result !== "unsubscribed").length;
+  const totalClicks = Object.values(clicks).reduce((a: number, c: any) => a + Number(c.n || 0), 0);
+  const last30 = rows.filter((m) => now - new Date(m.at).getTime() < 30 * 86400_000).length;
+  const list = rows.filter((m) => (!kind || m.kind === kind)
+    && (!focus || (focus === "bad" ? ["bounced", "complained", "failed"].includes(m.status) : focus === "result" ? !!m.result : focus === "stuck" ? stuck.includes(m) : true))
+    && (!q || `${m.name} ${m.email}`.toLowerCase().includes(q.toLowerCase())));
+  const shown = all ? list : list.slice(0, 40);
+  const dt = (x: string) => new Date(x).toLocaleString("nl-NL", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" });
+  const day = (x: string) => new Date(x).toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Amsterdam" });
+  const chip = (t: string, c: string) => <span className="mc-chip" style={{ color: c, borderColor: c }}>{t}</span>;
+  let lastDay = "";
+  return (<>
+    <div className="db-kpis db-kpis-color">
+      <div className="k1"><small>📬 Verstuurd</small><b>{rows.length}</b><em>{last30} in de afgelopen 30 dagen</em></div>
+      <div className="k2"><small>✓ Aangekomen</small><b>{known.length ? `${Math.round((delivered / known.length) * 100)}%` : "–"}</b><em>{known.length ? `van de ${known.length} recente mails` : "status nog niet beschikbaar"}</em></div>
+      <div className="k3"><small>👆 Kliks</small><b>{totalClicks}</b><em>op knoppen in je mails</em></div>
+      <div className="k4"><small>💳 Resultaat</small><b>{results}</b><em>keer daarna betaald of aangemeld</em></div>
+    </div>
+
+    {(bad.length > 0 || stuck.length > 0) && (
+      <div className="db-advice mc-attn">
+        <h3>Even aandacht 👀</h3>
+        <ul>
+          {bad.map((m, i) => <li key={"b" + i}><b>{m.name || m.email}</b> · {MAIL_KINDS[m.kind] ?? m.kind} is <b>niet aangekomen</b> ({STATUS[m.status]?.[0] ?? m.status}). Klopt het e-mailadres <a href={`mailto:${m.email}`}>{m.email}</a>? Stuur haar anders even een appje.</li>)}
+          {stuck.slice(0, 8).map((m, i) => <li key={"s" + i}><b>{m.name || m.email}</b> kreeg {dt(m.at)} de laatste {(MAIL_KINDS[m.kind] ?? m.kind).toLowerCase()}, maar deed daarna niets. Er gaat geen herinnering meer; misschien een persoonlijk berichtje?</li>)}
+        </ul>
+      </div>
+    )}
+
+    <div className="db-advice db-partners">
+      <h3>Per soort mail</h3>
+      <p className="db-hint">Wat ging er uit, hoeveel werd erop geklikt en wat gebeurde er daarna. Tik op een soort om alleen die mails te zien.</p>
+      <div className="mc-kinds">
+        {kinds.map((k) => {
+          const r = rows.filter((m) => m.kind === k); const ok = r.filter((m) => m.result && m.result !== "unsubscribed").length;
+          const bounced = r.filter((m) => ["bounced", "complained", "failed"].includes(m.status)).length; const c = clicksFor(k);
+          return (
+            <button key={k} className={`mc-kind${kind === k ? " on" : ""}`} onClick={() => setKind(kind === k ? "" : k)}>
+              <b>{MAIL_KINDS[k]}</b>
+              <span>{r.length}× verstuurd{c ? ` · ${c} kliks` : ""}</span>
+              {(ok > 0 || NUDGE.includes(k) || k === "waitlist") && <span>{ok} daarna betaald/aangemeld</span>}
+              {bounced > 0 && <span style={{ color: "#B3261E" }}>{bounced} niet aangekomen</span>}
+              <small>laatst: {dt(r[0].at)}</small>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <div className="db-advice db-partners">
+      <h3>Tijdlijn</h3>
+      <p className="db-hint">Elke mail met wanneer hij ging, of hij aankwam, wat er daarna gebeurde en of er een herinnering op volgde. Antwoorden van meiden staan in je hello@-inbox in Gmail.</p>
+      {subs && <p style={{ margin: "0 0 10px", fontSize: 14 }}>💌 <b>Maillijst: {(subs.footer || 0) + (subs.signups || 0)} meiden</b> ({subs.footer || 0} via de website onderaan, {subs.signups || 0} via het aanmeldformulier).</p>}
+      <div className="mc-filters">
+        <select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">Alle soorten</option>{kinds.map((k) => <option key={k} value={k}>{MAIL_KINDS[k]}</option>)}</select>
+        <select value={focus} onChange={(e) => setFocus(e.target.value)}>
+          <option value="">Alles</option><option value="result">Met resultaat</option><option value="bad">Niet aangekomen</option><option value="stuck">Geen reactie, geen opvolging</option>
+        </select>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek op naam of e-mail" />
+      </div>
+      {list.length === 0 ? <p style={{ opacity: 0.7 }}>Geen mails gevonden.</p> : (
+        <ul className="mc-list">
+          {shown.map((m, i) => {
+            const d = day(m.at); const head = d !== lastDay; lastDay = d;
+            const st = STATUS[m.status]; const res = RESULT[m.result];
+            return (<li key={i}>
+              {head && <div className="mc-day">{d}</div>}
+              <div className="mc-row">
+                <div className="mc-who"><b>{m.name || "(geen naam)"}</b> <a href={`mailto:${m.email}`}>{m.email}</a></div>
+                <div className="mc-what">{new Date(m.at).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" })} · <b>{MAIL_KINDS[m.kind] ?? m.kind}</b>{m.subject ? ` · ${m.subject}` : ""}</div>
+                <div className="mc-chips">
+                  {st ? chip(st[0], st[1]) : chip(delivery ? "Status onbekend (ouder)" : "Status niet opgehaald", "#8a7f79")}
+                  {res && chip(res[0], res[1])}
+                  {m.next_at && chip(`↪ Herinnering ${dt(m.next_at)}`, "#6E1018")}
+                  {NUDGE.includes(m.kind) && !m.result && !m.next_at && now - new Date(m.at).getTime() > 5 * 86400_000 && chip("Laatste herinnering, geen reactie", "#8a7f79")}
+                </div>
+              </div>
+            </li>);
+          })}
+        </ul>
+      )}
+      {list.length > 40 && <button className="db-toggle" onClick={() => setAll(!all)}>{all ? "Toon minder" : `Toon alle ${list.length}`}</button>}
+    </div>
+
+  </>);
 }

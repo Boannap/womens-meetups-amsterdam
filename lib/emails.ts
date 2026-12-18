@@ -132,7 +132,7 @@ export function mailConfirm(lang: Lang, d: MailData) {
     : h1(`Hi ${firstName(d.name)},`) + p("So happy you want to join! We've got your sign-up.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "We'll reveal the café two days before"]]) + cal(lang, d.eventId) +
       p("<b>Here's what happens next:</b>") + `<ul style="margin:0 0 14px;padding-left:20px"><li>We match six girls who'll click at one table.</li><li>Two days before, you'll get an e-mail${d.whatsapp ? " and a WhatsApp" : ""} with the café and the time.</li><li>A host welcomes everyone and gets the conversation going with the question cards, so nobody has to fill the silence.</li></ul>` +
       vibe(lang, d.quiz) + promo(lang) + p(`So everyone feels welcome, we have a few <a href="https://womensmeetupsinamsterdam.com/guidelines" style="color:${C.tomato}">table guidelines</a>. Have a quick read before you come. Our <a href="https://womensmeetupsinamsterdam.com/privacy#cancellation" style="color:${C.tomato}">terms</a> are here.`) + p("Questions? Just reply to this e-mail.") + p("See you at the table,");
-  return { subject, html: layout(lang, nl ? "Je aanmelding is binnen. Dit gebeurt er nu." : "We've got your sign-up. Here's what happens next.", body) };
+  return { subject, html: layout(lang, nl ? "Je aanmelding is binnen. Dit gebeurt er nu." : "We've got your sign-up. Here's what happens next.", body, true, "confirm") };
 }
 
 /** One week before: a warm reminder, the table is being set up. */
@@ -148,7 +148,7 @@ export function mailReminder(lang: Lang, d: MailData) {
       card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "You'll hear the café two days before"]]) + cal(lang, d.eventId) +
       p("We're busy setting up a lovely table for you: matching the group, picking a cosy café and laying out the question cards.") +
       p("Can't make it after all? Let us know as soon as you can, so we can give your seat to someone on the waitlist.") + p("See you next week,");
-  return { subject, html: layout(lang, nl ? "Over een week zit je aan tafel." : "Next week you'll be at the table.", body) };
+  return { subject, html: layout(lang, nl ? "Over een week zit je aan tafel." : "Next week you'll be at the table.", body, true, "reminder") };
 }
 
 /** 2. Two days before: the café is revealed. */
@@ -170,7 +170,7 @@ export function mailDetails(lang: Lang, d: MailData) {
       `<p style="margin:0 0 20px">${btn(d.mapsUrl || "#", "Directions in Google Maps →")}</p>` + cal(lang, d.eventId) +
       p("<b>Good to know</b>") + `<ul style="margin:0 0 14px;padding-left:20px"><li>Ask for the <b>Women's Meetups</b> table when you walk in, or look for the conversation cards.</li><li>Your first coffee is included. Treat yourself to some breakfast or banana bread too! Anything else you order, you pay at the café.</li><li>Can't make it after all? Let us know today, so we can give your seat to someone on the waitlist.</li></ul>` +
       p("We can't wait!");
-  return { subject, html: layout(lang, nl ? `${d.cafe}, ${time(d.date, lang)}. Alles wat je moet weten.` : `${d.cafe}, ${time(d.date, lang)}. Everything you need to know.`, body) };
+  return { subject, html: layout(lang, nl ? `${d.cafe}, ${time(d.date, lang)}. Alles wat je moet weten.` : `${d.cafe}, ${time(d.date, lang)}. Everything you need to know.`, body, true, "details") };
 }
 
 /** 3. The morning itself, around 09:00. */
@@ -182,7 +182,7 @@ export function mailMorning(lang: Lang, d: MailData) {
       `<p style="margin:0 0 20px">${btn(d.mapsUrl || "#", "Route →")}</p>` + cal(lang, d.eventId) + p("Kom gewoon zoals je bent. Wij nemen de vragen mee, jij jezelf.") + p("Tot straks,")
     : h1(`Good morning ${firstName(d.name)}! ☀️`) + p(`Today at <b>${time(d.date, lang)}</b> you'll sit down at a table of six at <b>${d.cafe}</b>.`) + card([["📍", `${d.cafe}, ${d.address}`], ["☕", "Your first coffee is included"], ["🥐", "Treat yourself to breakfast or banana bread"]]) +
       `<p style="margin:0 0 20px">${btn(d.mapsUrl || "#", "Directions →")}</p>` + cal(lang, d.eventId) + p("Just come as you are. We bring the questions, you bring yourself.") + p("See you soon,");
-  return { subject, html: layout(lang, nl ? `Vandaag ${time(d.date, lang)} bij ${d.cafe}.` : `Today ${time(d.date, lang)} at ${d.cafe}.`, body) };
+  return { subject, html: layout(lang, nl ? `Vandaag ${time(d.date, lang)} bij ${d.cafe}.` : `Today ${time(d.date, lang)} at ${d.cafe}.`, body, true, "morning") };
 }
 
 /** 4. The day after: one-tap review poll inside the e-mail. Every option is a link that saves the answer. */
@@ -195,7 +195,7 @@ export function mailWaitlist(lang: Lang, d: MailData) {
       p("Zegt iemand af, dan mail ik je meteen. Wie het eerst reageert, krijgt de plek. Uiterlijk twee dagen van tevoren hoor je in ieder geval of het gelukt is.") + p("Vragen? Beantwoord gewoon deze mail.") + p("Duimen maar,")
     : h1(`Hi ${firstName(d.name)},`) + p("This meetup is full, but you're now on the waitlist.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["💳", "You don't pay anything yet"]]) +
       p("If someone cancels, I'll e-mail you right away. First to reply gets the seat. Either way, you'll hear from me at least two days before.") + p("Questions? Just reply to this e-mail.") + p("Fingers crossed,");
-  return { subject, html: layout(lang, nl ? "Je staat op de wachtlijst. Je betaalt nu nog niets." : "You're on the waitlist. No payment yet.", body) };
+  return { subject, html: layout(lang, nl ? "Je staat op de wachtlijst. Je betaalt nu nog niets." : "You're on the waitlist. No payment yet.", body, true, "waitlist") };
 }
 
 export function mailSpotOpen(lang: Lang, d: MailData & { payUrl?: string }) {
@@ -206,7 +206,7 @@ export function mailSpotOpen(lang: Lang, d: MailData & { payUrl?: string }) {
       `<p style="margin:22px 0 14px">${btn(d.payUrl || "#", "Pak mijn stoel →")}</p>` + p("De plek houden we 24 uur voor je vast. Daarna gaat hij naar de volgende op de wachtlijst.") + p("Tot snel aan tafel,")
     : h1(`Good news, ${firstName(d.name)}!`) + p("A seat just opened up at the table.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["☕", "First coffee included"]]) +
       `<p style="margin:22px 0 14px">${btn(d.payUrl || "#", "Claim my seat →")}</p>` + p("We'll hold it for you for 24 hours. After that it goes to the next person on the waitlist.") + p("See you at the table,");
-  return { subject, html: layout(lang, nl ? "Er is een plekje vrijgekomen. Je hebt 24 uur." : "A seat opened up. You have 24 hours.", body) };
+  return { subject, html: layout(lang, nl ? "Er is een plekje vrijgekomen. Je hebt 24 uur." : "A seat opened up. You have 24 hours.", body, true, "seatoffer") };
 }
 
 export function mailNoSpot(lang: Lang, d: MailData) {
@@ -217,7 +217,7 @@ export function mailNoSpot(lang: Lang, d: MailData) {
       p("Zodra de nieuwe data online staan, hoor jij het als eerste. Nog voordat ze op Instagram staan.") + `<p style="margin:22px 0 14px">${btn(`${MAIL_BASE}/#meetups`, "Bekijk de volgende tafels →")}</p>` + p("Liefs,")
     : h1(`Hi ${firstName(d.name)},`) + p(`Unfortunately no seat opened up for ${day(d.date, lang)}. You haven't paid anything, so there's nothing you need to do.`) +
       p("As soon as new dates are online, you'll be the first to know. Even before they're on Instagram.") + `<p style="margin:22px 0 14px">${btn(`${MAIL_BASE}/#meetups`, "See the next tables →")}</p>` + p("Love,");
-  return { subject, html: layout(lang, nl ? "Deze keer geen plek. Bij nieuwe data hoor jij het als eerste." : "No seat this time. You'll hear about new dates first.", body) };
+  return { subject, html: layout(lang, nl ? "Deze keer geen plek. Bij nieuwe data hoor jij het als eerste." : "No seat this time. You'll hear about new dates first.", body, true, "nospot") };
 }
 
 export function mailPartner(lang: Lang, name = "") {
@@ -258,7 +258,7 @@ export function mailReview(lang: Lang, d: MailData) {
       p("<b>Anything else?</b> Just hit reply and type your sentence. I read every one myself.") +
       `<p style="margin:0 0 14px;font-size:13px;color:#8a6f6f">Okay to share it on the website? <a href="${MAIL_BASE}/review?r=${encodeURIComponent(d.token || "")}&l=${lang}" style="color:#8a6f6f">Write it here instead</a>.</p>` +
       photos("en", d.token) + `<div style="margin:20px 0;padding:16px 18px;border:2px dashed #F3A9B8;border-radius:16px"><p style="margin:0 0 8px;font-weight:700;color:${C.wine}">Up to 15% off: tell 1 or 2 new friends 👯</p><p style="margin:0 0 12px">With 1 friend you both get 10% off, with 2 friends all three of you get 15%. Your link is valid for 2 months and works once.</p><a href="https://womensmeetupsinamsterdam.com/?ref=${encodeURIComponent(d.token || "")}#join" style="display:inline-block;background:${C.wine};color:#F6EEE3;border-radius:999px;padding:10px 18px;${sans};font-weight:700;text-decoration:none">Get your discount</a></div>` + p("Love,");
-  return { subject: nl ? "Hoe was het? (20 seconden) 🤍" : "How was it? (20 seconds) 🤍", html: layout(lang, nl ? "Tik je antwoord aan, meer hoeft niet." : "Just tap your answer, that's all.", body) };
+  return { subject: nl ? "Hoe was het? (20 seconden) 🤍" : "How was it? (20 seconds) 🤍", html: layout(lang, nl ? "Tik je antwoord aan, meer hoeft niet." : "Just tap your answer, that's all.", body, true, "review") };
 }
 
 // Click tracking: links to our own /go/<dest> (logs the click, then redirects). Own domain keeps spam filters happy.

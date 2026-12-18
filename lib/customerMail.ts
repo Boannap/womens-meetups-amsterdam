@@ -22,8 +22,9 @@ const evById = (id: string) => (events as Ev[]).find((e) => e.id === id);
 const token = () => process.env.PAYMENT_WEBHOOK_TOKEN ?? "";
 
 /** Every participant mail from hello@ is logged, so Boanna sees it in her dashboard. */
-async function logMail(email: string, name: string, kind: string, subject: string, ref = "") {
-  await rpc("log_mail", { p_token: token(), p_email: email, p_name: name, p_kind: kind, p_subject: subject, p_ref: ref }).catch(() => null);
+async function logMail(email: string, name: string, kind: string, subject: string, ref = "", resendId = "") {
+  // log_mail2 also keeps Resend's id, so the dashboard can show whether the mail arrived (delivered / bounced).
+  await rpc("log_mail2", { p_token: token(), p_email: email, p_name: name, p_kind: kind, p_subject: subject, p_ref: ref, p_resend_id: resendId }).catch(() => null);
 }
 
 async function resend(to: string, subject: string, html: string, log?: { name: string; kind: string; ref?: string }) {
@@ -35,7 +36,8 @@ async function resend(to: string, subject: string, html: string, log?: { name: s
     body: JSON.stringify({ from: FROM, to: [to], reply_to: INBOX, headers: UNSUB, subject, html }),
   }).catch(() => null);
   if (!r || !r.ok) { console.error("[customerMail]", to, r?.status, r ? await r.text() : "network"); return false; }
-  if (log) await logMail(to, log.name, log.kind, subject, log.ref);
+  const sent = (await r.json().catch(() => null)) as { id?: string } | null;
+  if (log) await logMail(to, log.name, log.kind, subject, log.ref, sent?.id ?? "");
   return true;
 }
 

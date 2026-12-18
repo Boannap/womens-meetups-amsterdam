@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (b.tables) await rpc("dashboard_tables", { p_password: b.password, p_event: b.tables.event, p_open: b.tables.open });
   // Everything at once instead of one after the other: much faster. Google Search Console may take at most 4 seconds.
   const gscQuick = Promise.race([gsc(days).catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
-  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails, subs, news] = await Promise.all([
+  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails, subs, news, mail2, resendList] = await Promise.all([
     rpc<Record<string, unknown>>("dashboard_stats", { p_password: b.password, p_days: days }),
     rpc<Record<string, unknown>>("dashboard_extra", { p_password: b.password, p_days: days }),
     gscQuick,
@@ -38,7 +38,20 @@ export async function POST(req: Request) {
     rpc<unknown[]>("dashboard_mails", { p_password: b.password }).catch(() => []),
     rpc<Record<string, unknown>>("dashboard_subscribers", { p_password: b.password }).catch(() => null),
     rpc<Record<string, unknown>>("dashboard_newsletter", { p_password: b.password }).catch(() => null),
+    rpc<Record<string, unknown>>("dashboard_mails2", { p_password: b.password }).catch(() => null),
+    // Delivery status of the latest mails straight from Resend (max 4 seconds, never blocks the dashboard).
+    Promise.race([
+      fetch("https://api.resend.com/emails?limit=100", { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      new Promise((r) => setTimeout(() => r(null), 4000)),
+    ]),
   ]);
   if (!data || data.error) return NextResponse.json({ error: "wrong password" }, { status: 401 });
-  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: news && !("error" in news) ? news : null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: news && !("error" in news) ? news : null, mail2: mail2 && !("error" in mail2) ? { ...mail2, delivery: deliveryOf(resendList) } : null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
+}
+
+/** Resend's list of recent mails, reduced to what the dashboard needs: id, to, subject, sent time and last status. */
+function deliveryOf(list: unknown) {
+  const rows = (list as { data?: { id?: string; to?: string[] | string; subject?: string; created_at?: string; last_event?: string }[] } | null)?.data;
+  if (!Array.isArray(rows)) return null;
+  return rows.map((e) => ({ id: e.id ?? "", to: (Array.isArray(e.to) ? e.to[0] : e.to ?? "").toLowerCase(), subject: e.subject ?? "", at: e.created_at ?? "", status: e.last_event ?? "" }));
 }
