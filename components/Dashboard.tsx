@@ -420,7 +420,8 @@ export default function Dashboard() {
       <div className="db-grid">
         <Card title="Waar blijven ze hangen" hint="Gemiddelde seconden per sectie"><Bars data={sections} unit="s" /></Card>
         <Card title="Hoe ver scrollen ze" hint="Aantal bezoekers dat zover kwam"><Bars data={Object.fromEntries(Object.entries(data.scroll || {}).map(([k, v]) => [`${k}%`, v as number]))} /></Card>
-        <Card title="Waar klikken ze op"><Bars data={(data.clicks || []).map((x: any) => [x.label, x.n])} /></Card>
+        <Card title="Waar klikken ze op"><Bars data={(data.clicks || []).filter((x: any) => !String(x.label).startsWith("links:")).map((x: any) => [x.label, x.n])} /></Card>
+        <Card title="🔗 Linktree (/links)" hint="Kliks op je linkpagina"><Bars data={(data.clicks || []).filter((x: any) => String(x.label).startsWith("links:")).map((x: any) => [String(x.label).slice(6), x.n])} /></Card>
         <Card title="Waar komen ze vandaan"><Bars data={(data.referrers || []).map((x: any) => [x.r, x.n])} /></Card>
         <Card title="Apparaat"><Bars data={data.by_device} names={{ mobile: "Telefoon", tablet: "Tablet", desktop: "Laptop" }} /></Card>
         <Card title="Taal van de site"><Bars data={data.by_lang} names={{ nl: "Nederlands (.nl)", en: "Engels (.com)" }} /></Card>

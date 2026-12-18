@@ -688,3 +688,20 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .pr-mail{font-size:.9rem;white-space:nowrap}
 .pr-embed-t{margin:26px 0 8px;font-weight:600}
 .pr-embed{background:var(--paper);border:2px dashed var(--wine);border-radius:14px;padding:14px;font-size:.78rem;white-space:pre-wrap;word-break:break-all;margin:0;max-width:100%}
+/* Linktree (/links) */
+.lk{min-height:100vh;background:var(--cream);padding:28px 16px 40px}
+.lk-wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+.lk-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--wine);align-self:center}
+.lk-logo{margin:6px 0 0;line-height:1}
+.lk-logo b{font-family:var(--display);color:var(--wine);font-size:1.7rem;font-weight:800}
+.lk-logo i{font-family:var(--script);color:var(--berry);font-size:1.6rem;font-style:normal;white-space:nowrap}
+.lk-sub{margin:4px 0 10px}
+.lk-h{font-family:var(--script);color:var(--berry);font-size:1.5rem;margin:14px 0 0;font-weight:700}
+.lk-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);color:var(--wine);border:2px solid var(--wine);border-radius:18px;padding:13px 16px;font-weight:700;text-decoration:none;transition:transform .15s;overflow-wrap:anywhere}
+.lk-btn:hover{transform:translateY(-2px)}
+.lk-btn small{font-weight:500;font-size:.85rem;opacity:.85}
+.lk-main{background:var(--wine);color:var(--cream);font-size:1.1rem;padding:16px}
+.lk-cap::first-letter{text-transform:uppercase}
+.lk-news{margin-top:18px;text-align:left}
+.lk-foot{margin-top:14px;font-size:.9rem}
+.lk-foot a{color:var(--wine);white-space:nowrap}
