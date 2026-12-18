@@ -673,3 +673,7 @@ html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;m
 .emb-logo{display:block;text-align:center;margin-top:14px;text-decoration:none;line-height:1}
 .emb-logo .g{font-family:var(--font-gluten),cursive;color:#6E1018;font-size:1.05rem}
 .emb-logo .c{font-family:var(--font-caveat),cursive;color:#E8503C;font-size:1.2rem}
+
+/* Photos: no long-press "save image" on phones and no dragging (see PhotoGuard). */
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.db img{-webkit-touch-callout:default;-webkit-user-drag:auto}

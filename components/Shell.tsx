@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import SvgDefs from "./SvgDefs";
 import Animations from "./Animations";
 import Tracker from "./Tracker";
+import PhotoGuard from "./PhotoGuard";
 import "@/app/globals.css";
 
 const gluten = Gluten({ subsets: ["latin"], variable: "--font-gluten", display: "swap" });
@@ -21,6 +22,7 @@ export default async function Shell({ children }: { children: React.ReactNode })
         {children}
         <Animations />
         <Tracker />
+        <PhotoGuard />
       </body>
     </html>
   );
