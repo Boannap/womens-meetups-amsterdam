@@ -58,7 +58,7 @@ Hashtags: maximaal 5 per post, alleen helemaal onderaan (na de Engelse tekst).
 Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: onderaan "women's meetups" in wit (Gluten), en "in Amsterdam" in roze (Caveat), zonder hartje (subtiel). Een rood hartje alleen als de foto rustig is.
 
 ## Testgegevens
-- Testinvullingen of proefrijen die Claude zelf maakt (bijv. naam "Testclaude", boannanp+test@...) altijd direct zelf weer verwijderen, zonder het eerst te vragen.
+- Alles wat "test" heet (naam of e-mail, ook tests van Boanna zelf: aanmeldingen, nieuwsbrief, quiz) altijd direct verwijderen, zonder het eerst te vragen.
 
 ## WhatsApp-community (opzet, afgesproken 18 dec 2026)
 Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling). Groepen (Engelse titels):
