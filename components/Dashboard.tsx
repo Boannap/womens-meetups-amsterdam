@@ -263,14 +263,15 @@ export default function Dashboard() {
             <div className="k4"><small>💳 Betaalde plekken</small><b>{paidTot}</b><em>{waitTot} op de wachtlijst · komende meetups</em></div>
           </div>
 
-          <div className="db-owner">
-            <b>🙈 Tel mijn eigen bezoeken niet mee</b>
-            <span>Open beide links één keer op elk apparaat waarmee je de site bekijkt (laptop, telefoon, en ook vanuit Instagram). Daarna tellen jouw bezoeken nooit meer mee.</span>
+          {/* Done on her devices; kept folded away for a new phone, laptop or cleared browser. */}
+          <details className="db-owner db-owner-mini">
+            <summary>🙈 Nieuw apparaat? Tel je eigen bezoeken niet mee</summary>
+            <span>Alleen nodig op een nieuw apparaat of als je je browsergegevens hebt gewist. Open dan beide links één keer op dat apparaat.</span>
             <div>
               <a className="db-toggle" href="https://womensmeetupsinamsterdam.nl/?ikben=boanna" target="_blank" rel="noopener">.nl op dit apparaat</a>
               <a className="db-toggle" href="https://womensmeetupsinamsterdam.com/?ikben=boanna" target="_blank" rel="noopener">.com op dit apparaat</a>
             </div>
-          </div>
+          </details>
 
           <div className="db-advice db-partners">
             <h3>Komende meetups 🪑</h3>
