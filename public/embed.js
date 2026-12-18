@@ -4,7 +4,7 @@
  * data-lang: nl or en · data-src: a short name for your site, so we know where bookings came from.
  * No cookies, no tracking of your visitors. */
 (function () {
-  var BASE = { nl: "https://womensmeetupsinamsterdam.nl/nl/embed", en: "https://womensmeetupsinamsterdam.com/embed" };
+  var BASE = { nl: "https://womensmeetupsinamsterdam.nl/embed", en: "https://womensmeetupsinamsterdam.com/embed" };
   function mount(el) {
     if (el.getAttribute("data-wma-done")) return;
     el.setAttribute("data-wma-done", "1");
