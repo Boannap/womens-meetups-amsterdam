@@ -677,3 +677,14 @@ html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;m
 /* Photos: no long-press "save image" on phones and no dragging (see PhotoGuard). */
 img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .db img{-webkit-touch-callout:default;-webkit-user-drag:auto}
+/* In het nieuws & samenwerkingen */
+.pr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.pr-card{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:2px solid var(--wine);border-radius:22px;padding:20px;color:inherit;text-decoration:none;transition:transform .2s}
+.pr-card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.pr-card h3{font-family:var(--display);color:var(--wine);margin:0;font-size:1.45rem}
+.pr-card p{margin:0;flex:1}
+.pr-kind{align-self:flex-start;background:var(--pink);color:var(--wine);border-radius:99px;padding:3px 12px;font-size:.85rem;font-weight:600}
+.pr-cta{font-weight:700;color:var(--wine)}
+.pr-mail{font-size:.9rem;white-space:nowrap}
+.pr-embed-t{margin:26px 0 8px;font-weight:600}
+.pr-embed{background:var(--paper);border:2px dashed var(--wine);border-radius:14px;padding:14px;font-size:.78rem;white-space:pre-wrap;word-break:break-all;margin:0;max-width:100%}

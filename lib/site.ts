@@ -63,10 +63,12 @@ export const ROUTES = {
   contact: { en: "/contact", nl: "/nl/contact" },
   guidelines: { en: "/guidelines", nl: "/nl/huisregels" },
   community: { en: "/community", nl: "/nl/community" },
+  press: { en: "/press", nl: "/nl/in-het-nieuws" },
 } as const;
 export const homePath = (lang: Lang, from?: Lang) => href(lang, ROUTES.home[lang], from);
 export const hostPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.founder[lang], from);
 export const guidelinesPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.guidelines[lang], from);
 export const contactPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.contact[lang], from);
 export const partnerPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.partners[lang], from);
+export const pressPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.press[lang], from);
 export const privacyPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.privacy[lang], from);

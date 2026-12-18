@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TopLink from "./TopLink";
-import { BUSINESS, dict, homePath, hostPath, partnerPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, COMMUNITY, WHATSAPP, type Lang } from "@/lib/site";
+import { BUSINESS, dict, homePath, hostPath, partnerPath, pressPath, contactPath, guidelinesPath, privacyPath, EMAIL, INSTAGRAM, COMMUNITY, WHATSAPP, type Lang } from "@/lib/site";
 import { Icon } from "./SvgDefs";
 import { LANDINGS, LANDING_ROUTES, type LandingKey } from "@/lib/landings";
 import { pubPath } from "@/lib/site";
@@ -31,6 +31,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               <li><TopLink href={hostPath(lang)}>{t.b_founder}</TopLink></li>
               <li><a href={a("#faq")}>{t.nav_faq}</a></li>
               <li><TopLink className="ft-partner" href={partnerPath(lang)}>☕ {lang === "nl" ? "Voor cafés: samenwerken" : "For cafés: partner with us"} →</TopLink></li>
+              <li><TopLink href={pressPath(lang)}>{lang === "nl" ? "In het nieuws & samenwerkingen" : "Press & collaborations"}</TopLink></li>
             </ul>
           </div>
           <div>
