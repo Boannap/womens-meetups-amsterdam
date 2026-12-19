@@ -5,6 +5,7 @@ import { Icon } from "./SvgDefs";
 import { LANDINGS, LANDING_ROUTES, type LandingKey } from "@/lib/landings";
 import { pubPath } from "@/lib/site";
 import NewsletterForm from "./NewsletterForm";
+import CommunityJoin from "./CommunityJoin";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = dict(lang);
@@ -52,12 +53,17 @@ export default function Footer({ lang }: { lang: Lang }) {
             <div className="ft-icons">
               <a href={`https://www.instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
               <TopLink href={contactPath(lang)} aria-label={lang === "nl" ? "Contactformulier" : "Contact form"}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></TopLink>
+              <a href={WHATSAPP} target="_blank" rel="noopener" aria-label={lang === "nl" ? "WhatsApp-community" : "WhatsApp community"} data-track="footer:whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="M9 8.5c.2-.4.6-.5.9-.4l.6 1.4c.1.3 0 .5-.2.7l-.4.4c.5 1 1.3 1.8 2.4 2.4l.4-.4c.2-.2.5-.3.7-.2l1.4.6c.2.2.2.6-.1 1-.6.7-1.5.9-2.4.5A8 8 0 0 1 8.8 11c-.4-.9-.3-1.8.2-2.5z" fill="currentColor"/></svg></a>
               <a href={COMMUNITY} target="_blank" rel="noopener" aria-label={lang === "nl" ? "Facebook-community" : "Facebook community"}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 7.5h-1.7c-1.3 0-2 .8-2 2V21M9.5 13h5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></a>
               <a href="https://www.linkedin.com/company/147034006/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.4 1 2.4 2.7V17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></a>
             </div>
           </div>
         </div>
         <NewsletterForm lang={lang} />
+        <div className="ft-join">
+          <p className="ft-join-t">{lang === "nl" ? "Join onze community 💛" : "Join our community 💛"}</p>
+          <CommunityJoin lang={lang} />
+        </div>
         <nav className="ft-seo" aria-label={lang === "nl" ? "Meer over meetups" : "More about the meetups"}>
           {(Object.keys(LANDINGS) as LandingKey[]).map((k) => <Link key={k} href={pubPath(lang, LANDING_ROUTES[k][lang])}>{LANDINGS[k][lang].nav}</Link>)}
         </nav>
