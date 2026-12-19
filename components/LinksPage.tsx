@@ -40,7 +40,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
         <p className="lk-sub">{nl ? "Zes meiden aan één tafel. Koffie, goede gesprekken en nieuwe vriendinnen ☕" : "Six women at one table. Coffee, good conversations and new friends ☕"}</p>
 
         {next && <Btn main href={own(home, `&date=${next.id}#join`)} track="tickets">{nl ? "Pak je plek" : "Grab your seat"} · <span className="lk-cap">{nextDate}</span></Btn>}
-        <Btn href={own(nl ? "/nl/match" : "/match")} track="quiz">{nl ? "Doe de quiz: wie past bij jou?" : "Take the quiz: who matches you?"}</Btn>
+        <Btn href={own(home, "#how")} track="hoe-werkt-het">{nl ? "Hoe werkt het?" : "How does it work?"}</Btn>
 
         {actions.length > 0 && <h2 className="lk-h">{nl ? "Acties" : "Offers"}</h2>}
         {actions.map((a) => <Btn key={a.id} href={a.href} track={`actie:${a.id}`} ext>🎁 {a.title[lang]}<small>{a.text[lang]}</small></Btn>)}
