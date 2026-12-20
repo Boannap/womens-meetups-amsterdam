@@ -35,7 +35,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
   return (
     <main className="lk" lang={lang}>
       <div className="lk-wrap">
-        <img className="lk-hero" src="/meetups/sfeer-1.jpg" alt={nl ? "Meiden aan tafel bij een meetup" : "Women at a meetup table"} width={900} height={1125} />
+        <img className="lk-hero" src="/meetups/links-hero.jpg" alt={nl ? "Meiden aan tafel bij een meetup" : "Women at a meetup table"} width={1010} height={905} />
         <p className="lk-logo"><b>women&apos;s meetups</b> <i>in Amsterdam</i></p>
         <p className="lk-sub">{nl ? "Zes meiden aan één tafel. Koffie, goede gesprekken en nieuwe vriendinnen ☕" : "Six women at one table. Coffee, good conversations and new friends ☕"}</p>
 
