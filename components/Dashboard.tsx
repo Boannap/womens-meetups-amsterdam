@@ -500,7 +500,7 @@ export default function Dashboard() {
             <ul className="db-list">
               {rv.comments.map((c: any) => (
                 <li key={c.id}>
-                  &ldquo;{c.comment}&rdquo; <small>{c.first_name}{c.rating ? ` · ${c.rating}/5` : ""}</small>
+                  &ldquo;{c.comment}&rdquo; <small>{c.first_name}{c.rating ? ` · ${c.rating}/5` : ""}{c.event_id ? ` · ${c.event_id}` : ""}{c.source ? ` · via ${c.source}` : ""}</small>
                   {c.quote_ok ? <button className="db-toggle" aria-pressed={c.approved} onClick={() => approve(c.id, !c.approved)}>{c.approved ? "Staat op de site ✓" : "Op de site zetten"}</button> : <small className="db-no"> (geen toestemming)</small>}
                 </li>
               ))}

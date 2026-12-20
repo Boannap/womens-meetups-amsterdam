@@ -52,6 +52,8 @@ export default function LinksPage({ lang }: { lang: Lang }) {
         {actions.map((a) => <Btn key={a.id} href={a.href} track={`actie:${a.id}`} ext>🎁 {a.title[lang]}<small>{a.text[lang]}</small></Btn>)}
 
 
+        <Btn href={`/review?src=links${nl ? "" : "&l=en"}`} track="review">⭐ {nl ? "Was je erbij? Schrijf een review" : "Joined a table? Write a review"}</Btn>
+
         <h2 className="lk-h">{nl ? "Volg ons" : "Follow us"}</h2>
         <Btn href={`https://www.instagram.com/${INSTAGRAM}`} track="instagram" ext>Instagram</Btn>
         <Btn href={LINKEDIN} track="linkedin" ext>LinkedIn</Btn>
