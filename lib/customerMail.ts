@@ -138,8 +138,32 @@ export async function sendWeeklyDigest(force = false) {
     ...d.unpaid.filter((p) => !p.next && !p.code).map((p) => `${who(p)} · ${ev(p.event)}<br><small>Was al bij de betaling, kreeg ${p.nudges}x een herinnering. <b>Tip: persoonlijk appje of vragen of er iets misging.</b></small>`),
     ...d.leads.filter((p) => !p.next && (p.page ?? 0) >= 2).map((p) => `${who(p)}<br><small>Kwam tot stap ${(p.page ?? 0) + 1} van 5, kreeg ${p.nudges}x een herinnering. <b>Tip: persoonlijk mailtje.</b></small>`),
   ];
+  // Wat er de komende 7 dagen vanzelf gebeurt, zodat Boanna niets dubbel doet.
+  const soon = (x?: string | null) => !!x && new Date(x).getTime() <= Date.now() + 7 * 864e5;
+  const timed: [number, string][] = [];
+  for (const p of d.leads.filter((p) => soon(p.next))) timed.push([Date.parse(p.next!), `${dag(p.next)}: herinnering "maak je match af" naar <b>${esc(p.name)}</b>`]);
+  for (const p of d.unpaid.filter((p) => !p.code && soon(p.next))) timed.push([Date.parse(p.next!), `${dag(p.next)}: betaalherinnering naar <b>${esc(p.name)}</b> (${ev(p.event)})`]);
+  for (const p of d.promo.filter((p) => !p.reminded && soon(p.next))) timed.push([Date.parse(p.next!), `${dag(p.next)}: "laatste stap"-mail over code ${esc(p.code)} naar <b>${esc(p.name)}</b>`]);
+  const today = todayAms();
+  for (const e of events as Ev[]) {
+    if (e.ownGuests) continue;
+    const ts = (n: number) => Date.parse(`${e.id}T12:00:00Z`) - n * 864e5, at = (n: number) => dag(new Date(ts(n)).toISOString());
+    const u = daysBetween(today, e.id);
+    if (u >= 7 && u <= 13) timed.push([ts(7), `${at(7)}: "nog een week"-mail aan iedereen van ${ev(e.id)}`]);
+    if (u >= 2 && u <= 8) timed.push([ts(2), `${at(2)}: mail met het café en adres voor ${ev(e.id)}${e.cafe ? "" : " <b style='color:#B03A57'>(café nog invullen!)</b>"}`]);
+    if (u >= 0 && u <= 6) timed.push([ts(0), `${at(0)}: goedemorgen-mail voor ${ev(e.id)}`]);
+    if (u >= -1 && u <= 5) timed.push([ts(-1), `${at(-1)}: reviewmail na ${ev(e.id)}`]);
+  }
+  const auto: string[] = timed.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  auto.push("Elke donderdag 09:00: Sunday Sips (proefmail op woensdag in je inbox)");
+  auto.push("Elke nieuwe aanmelding, review of wachtlijst-aanmelding: meteen een mailtje naar jou");
+  auto.push("Community-berichten (WhatsApp + Facebook) klaargezet op zondagavond, de nieuwsbriefdag en vrijdag");
+  const autoHtml = `<h3 style="margin:22px 0 4px;color:#5A0F14">🤖 Dit gaat deze week vanzelf (${auto.length})</h3><p style="margin:0 0 8px;color:#777;font-size:13px">Hier hoef je niets voor te doen. Wie zich intussen aanmeldt of betaalt, krijgt geen herinnering meer.</p><ul style="padding-left:18px;margin:0">${auto.map((r) => `<li style="margin:0 0 6px">${r}</li>`).join("")}</ul>`;
+  const todo = kansen.length ? `<p style="margin:14px 0 0;background:#F9D9DF;border-radius:12px;padding:12px 14px"><b>Jouw to-do deze week:</b> ${kansen.length} ${kansen.length === 1 ? "meid" : "meiden"} een persoonlijk berichtje sturen (zie Kansen). De rest gaat automatisch.</p>` : `<p style="margin:14px 0 0;background:#F9D9DF;border-radius:12px;padding:12px 14px"><b>Jouw to-do deze week:</b> niets dringends, alles gaat automatisch ☕</p>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#3A1A1C;max-width:640px">
 <h2 style="color:#5A0F14;margin:0 0 4px">Weekoverzicht Women's Meetups ☕</h2><p style="margin:0;color:#777">Wie je deze week niet wilt verliezen. Herinneringen gaan automatisch vanaf hello@; hieronder zie je wie wat kreeg en wanneer de volgende komt.</p>
+${todo}
+${autoHtml}
 ${sec("✨ Kansen: hier helpt een persoonlijk berichtje", "Alle automatische herinneringen gehad, maar wel interesse getoond.", kansen)}
 ${sec("Kortingscode nog niet gebruikt", "Kregen een persoonlijke kortingscode maar boekten nog niet.", d.promo.map((p) => `${who(p)}<br><small>Code ${esc(p.code)} (t/m ${dag(p.until)}) · gestuurd ${dag(p.mailed)} · ${p.clicks ? `${p.clicks}x geklikt in mail` : "nog niet geklikt"}${p.seen ? ` · ${p.seen}x boekpagina bekeken` : ""}${p.copied ? " · code gekopieerd" : ""}<br>${p.reminded ? `herinnering &ldquo;laatste stap&rdquo; gestuurd ${dag(p.reminded)}` : next(p.next)}</small>`))}
 ${sec("Aangemeld maar niet betaald", "Kwamen tot de betaling maar rondden die niet af. Gasten staan hier niet in, die betalen niet.", d.unpaid.map((p) => `${who(p)} · ${ev(p.event)}<br><small>${p.nudges ?? 0} van 3 betaalherinneringen gehad${p.last ? ` (laatste ${dag(p.last)})` : ""} · ${p.code ? `krijgt in plaats daarvan de herinnering voor code ${esc(p.code)}` : next(p.next)}</small>`))}
