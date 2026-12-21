@@ -492,7 +492,7 @@ export default function Dashboard() {
 
         <h2 className="db-sub">Reviews na de meetup</h2>
         <Card title="Score (1-5)"><Bars data={rv.rating} /></Card>
-        <Card title="Klikte het met de tafel?"><Bars data={rv.match} names={MATCH_NAMES} /></Card>
+        <Card title="Klikte het met de tafel?" hint={rv.match_pct != null ? `Gemiddeld ${rv.match_pct}% (reviewformulier)` : undefined}><Bars data={rv.match} names={MATCH_NAMES} /></Card>
         <Card title="Komen ze terug?"><Bars data={rv.again} names={AGAIN_NAMES} /></Card>
         <Card title="Het leukst"><Bars data={rv.best} names={BEST_NAMES} /></Card>
         <Card title="Zinnetjes" hint="Zet aan wat op de website mag (alleen als zij toestemming gaven)" wide>
@@ -500,7 +500,7 @@ export default function Dashboard() {
             <ul className="db-list">
               {rv.comments.map((c: any) => (
                 <li key={c.id}>
-                  &ldquo;{c.comment}&rdquo; <small>{c.first_name}{c.rating ? ` · ${c.rating}/5` : ""}{c.event_id ? ` · ${c.event_id}` : ""}{c.source ? ` · via ${c.source}` : ""}</small>
+                  &ldquo;{c.comment}&rdquo; <small>{c.first_name}{c.rating ? ` · ${c.rating}/5` : ""}{c.anonymous ? " (anoniem)" : ""}{c.match_pct != null ? ` · klik ${c.match_pct}%` : ""}{c.event_id ? ` · ${c.event_id}` : ""}{c.source ? ` · via ${c.source}` : ""}{c.best_other ? ` · leukst: ${c.best_other}` : ""}</small>
                   {c.quote_ok ? <button className="db-toggle" aria-pressed={c.approved} onClick={() => approve(c.id, !c.approved)}>{c.approved ? "Staat op de site ✓" : "Op de site zetten"}</button> : <small className="db-no"> (geen toestemming)</small>}
                 </li>
               ))}

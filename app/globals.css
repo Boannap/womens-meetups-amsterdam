@@ -730,3 +730,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .orv-done{font-weight:700;color:var(--wine);font-size:1.1rem}
 .orv-err{color:var(--tomato);margin:0}
 .orv-back{margin:20px 0 0}
+.orv-range{display:flex;align-items:center;gap:14px}
+.orv-range input{flex:1;accent-color:var(--wine);height:28px;padding:0!important;border:0!important;background:none!important}
+.orv-range input.untouched{opacity:.45}
+.orv-range b{min-width:4.5em;text-align:right;font-family:var(--display);color:var(--wine)}
+.orv-miss{border-left:4px solid #E4677A;padding-left:10px}
+.orv-off{opacity:.55}
+.orv-q>input{margin-top:4px}
