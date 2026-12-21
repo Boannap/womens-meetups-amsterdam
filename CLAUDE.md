@@ -38,6 +38,7 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 ## Social-teksten (posts, captions, reels)
 - Altijd eerst Nederlands, dan Engels (met 🇬🇧 ervoor), met daartussen precies deze lijn: `________________________` (24 underscores), met een lege regel erboven en eronder.
 - Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
+- Handjes/wijsvingers altijd met middel-donkere huidskleur (bijv. 👇🏾).
 - Instagram: "🔗 Link in bio". Facebook en LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
 
