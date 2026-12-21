@@ -106,19 +106,40 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* MEETUPS */}
-        <section className="sec" id="meetups">
+        {/* NEW FRIENDS (SEO) */}
+        <section className="sec" id="new-friends" style={{ paddingTop: 40 }}>
           <div className="wrap">
-            <div className="sec-head"><div>
-              <span className="kicker">{t.m_kicker}</span>
-              <h2 className="title">{t.m_title}</h2>
-              <p className="lead" style={{ marginTop: 14 }}>{t.m_text}</p>
-            </div></div>
-            <Events lang={lang} t={t} events={EVENTS} />
+            <span className="kicker">{t.k_kicker}</span>
+            <h2 className="title" style={{ maxWidth: "22ch" }}>{t.k_title}</h2>
+            <p className="lead" style={{ marginTop: 14, maxWidth: "60ch" }}>{t.k_text}</p>
+            <div className="usp-grid" style={{ marginTop: 34 }}>
+              {t.k_items.map(([h, p]) => (
+                <article className="usp reveal" key={h}>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        <Quotes kicker={t.rv_kicker} title={t.rv_title} ant={{ kicker: t.ant_kicker, title: t.ant_title, by: t.ant_by, quotes: t.ant_quotes }} />
+
+        {/* HOW */}
+        <section className="sec" id="how">
+          <div className="wrap">
+            <div className="table-band" style={{ marginBottom: 70 }}>
+              <div><span className="kicker">{t.h_kicker}</span><h2 className="title">{t.h_title}</h2></div>
+              <div>
+                <div className="table-ill" id="tableIll" dangerouslySetInnerHTML={{ __html: tableSvg() }} />
+              </div>
+            </div>
+            <div className="how-grid">
+              {[[t.h1_t, t.h1_p], [t.h2_t, t.h2_p], [t.h3_t, t.h3_p], [t.h4_t, t.h4_p]].map(([h, p], i) => (
+                <div className="step reveal" key={h}><div className="n">{i + 1}</div><h3>{h}</h3><p>{p}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* PREVIOUS MEETUPS */}
         <section className="gallery-sec" id="gallery">
@@ -137,6 +158,35 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* MEETUPS */}
+        <section className="sec" id="meetups">
+          <div className="wrap">
+            <div className="sec-head"><div>
+              <span className="kicker">{t.m_kicker}</span>
+              <h2 className="title">{t.m_title}</h2>
+              <p className="lead" style={{ marginTop: 14 }}>{t.m_text}</p>
+            </div></div>
+            <Events lang={lang} t={t} events={EVENTS} />
+          </div>
+        </section>
+
+
+        {/* JOIN */}
+        <section className="sec" id="join">
+          <div className="wrap join-grid">
+            <div className="sticky-desk">
+              <span className="kicker">{t.j_kicker}</span>
+              <h2 className="title">{t.j_title}</h2>
+              <p className="lead" style={{ marginTop: 14 }}>{t.j_text}</p>
+              <svg viewBox="0 0 200 200" style={{ width: 160, marginTop: 30, color: "var(--tomato)", filter: "url(#wobble)" }} aria-hidden="true"><use href="#cup" /></svg>
+            </div>
+            <JoinForm t={t} lang={lang} />
+          </div>
+        </section>
+
+        {/* REVIEWS */}
+        <Quotes kicker={t.rv_kicker} title={t.rv_title} ant={{ kicker: t.ant_kicker, title: t.ant_title, by: t.ant_by, quotes: t.ant_quotes }} />
+
         {/* USP */}
         <section className="sec" id="why" style={{ paddingBottom: 40 }}>
           <div className="wrap">
@@ -152,23 +202,6 @@ export default function Home({ lang }: { lang: Lang }) {
                   <h3>{h}</h3>
                   <p>{p}</p>
                 </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* HOW */}
-        <section className="sec" id="how">
-          <div className="wrap">
-            <div className="table-band" style={{ marginBottom: 70 }}>
-              <div><span className="kicker">{t.h_kicker}</span><h2 className="title">{t.h_title}</h2></div>
-              <div>
-                <div className="table-ill" id="tableIll" dangerouslySetInnerHTML={{ __html: tableSvg() }} />
-              </div>
-            </div>
-            <div className="how-grid">
-              {[[t.h1_t, t.h1_p], [t.h2_t, t.h2_p], [t.h3_t, t.h3_p], [t.h4_t, t.h4_p]].map(([h, p], i) => (
-                <div className="step reveal" key={h}><div className="n">{i + 1}</div><h3>{h}</h3><p>{p}</p></div>
               ))}
             </div>
           </div>
@@ -193,37 +226,6 @@ export default function Home({ lang }: { lang: Lang }) {
             </div>
           </div>
         </section>
-
-        {/* JOIN */}
-        <section className="sec" id="join">
-          <div className="wrap join-grid">
-            <div className="sticky-desk">
-              <span className="kicker">{t.j_kicker}</span>
-              <h2 className="title">{t.j_title}</h2>
-              <p className="lead" style={{ marginTop: 14 }}>{t.j_text}</p>
-              <svg viewBox="0 0 200 200" style={{ width: 160, marginTop: 30, color: "var(--tomato)", filter: "url(#wobble)" }} aria-hidden="true"><use href="#cup" /></svg>
-            </div>
-            <JoinForm t={t} lang={lang} />
-          </div>
-        </section>
-
-        {/* NEW FRIENDS (SEO) */}
-        <section className="sec" id="new-friends" style={{ paddingTop: 40 }}>
-          <div className="wrap">
-            <span className="kicker">{t.k_kicker}</span>
-            <h2 className="title" style={{ maxWidth: "22ch" }}>{t.k_title}</h2>
-            <p className="lead" style={{ marginTop: 14, maxWidth: "60ch" }}>{t.k_text}</p>
-            <div className="usp-grid" style={{ marginTop: 34 }}>
-              {t.k_items.map(([h, p]) => (
-                <article className="usp reveal" key={h}>
-                  <h3>{h}</h3>
-                  <p>{p}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
 
         {/* FAQ */}
         <section className="sec" id="faq" style={{ paddingTop: 40 }}>
