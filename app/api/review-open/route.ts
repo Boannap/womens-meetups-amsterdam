@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supa";
+import { notifyReview } from "@/lib/notify";
 
 /** Open review form (/review without a personal link): for every guest, also those who did not book through the site. All fields are required. */
 const BEST = ["people", "cards", "cafe", "vibe", "other"];
@@ -12,10 +13,13 @@ export async function POST(req: Request) {
     && ["yes", "maybe", "no"].includes(s("again", 10)) && best.length > 0 && (!best.includes("other") || s("best_other", 80))
     && s("comment", 600) && typeof b.anonymous === "boolean" && !s("website", 50);
   if (!valid) return NextResponse.json({ ok: false }, { status: 400 });
-  const ok = await rpc<boolean>("submit_review_open", {
+  const res = await rpc<string | null>("submit_review_open2", {
     p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_name: s("name", 40), p_event: s("event", 20), p_rating: rating,
     p_match_pct: Math.round(pct), p_again: s("again", 10), p_best: best, p_best_other: s("best_other", 80),
     p_comment: s("comment", 600), p_anonymous: b.anonymous === true, p_source: s("src", 40),
-  }).catch(() => false);
+  }).catch(() => null);
+  const ok = !!res;
+  // Mail to Boanna's own inbox, only for a newly saved review ("dup" = the same review twice: saved once, mailed once).
+  if (res && res !== "dup") await notifyReview({ id: res,  name: s("name", 40), event: s("event", 20), rating, match_pct: Math.round(pct), again: s("again", 10), best, best_other: s("best_other", 80), comment: s("comment", 600), anonymous: b.anonymous === true, src: s("src", 40) }).catch(() => {});
   return NextResponse.json({ ok: !!ok }, { status: ok ? 200 : 400 });
 }
