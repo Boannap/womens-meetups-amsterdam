@@ -203,9 +203,10 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
 /** New review from the open review form: a short mail to Boanna's own inbox. */
 const BEST_NL: Record<string, string> = { people: "De meiden", cards: "De kaartjes", cafe: "Het café", vibe: "De sfeer", other: "Anders" };
 const AGAIN_NL: Record<string, string> = { yes: "Zeker", maybe: "Misschien", no: "Nee" };
-export async function notifyReview(r: { id: string; name: string; event: string; rating: number; match_pct: number; again: string; best: string[]; best_other?: string; comment: string; anonymous: boolean; src?: string }) {
+export async function notifyReview(r: { id: string; name: string; age?: number; event: string; rating: number; match_pct: number; again: string; best: string[]; best_other?: string; comment: string; anonymous: boolean; src?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
+  const who = r.age ? `${r.name} (${r.age})` : r.name;
   const hearts = "♥".repeat(r.rating) + "♡".repeat(5 - r.rating);
   const best = r.best.map((b) => (b === "other" && r.best_other ? `Anders: ${r.best_other}` : BEST_NL[b] ?? b)).join(", ");
   const rows: [string, string][] = [
@@ -215,17 +216,17 @@ export async function notifyReview(r: { id: string; name: string; event: string;
   ];
   const html = `<!doctype html><html><body style="margin:0;background:#F6EEE3"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FCF8F1;border-radius:22px;border:2px solid #5A0F14">
-<tr><td style="padding:26px 28px 8px;font:bold 22px Arial,sans-serif;color:#5A0F14">💌 Nieuwe review van ${esc(r.name)}</td></tr>
+<tr><td style="padding:26px 28px 8px;font:bold 22px Arial,sans-serif;color:#5A0F14">💌 Nieuwe review van ${esc(who)}</td></tr>
 <tr><td style="padding:6px 28px 4px"><div style="background:#F9D9DF;border-radius:16px;padding:16px 18px;font:16px/1.5 Arial,sans-serif;color:#5A0F14">&ldquo;${esc(r.comment)}&rdquo;</div></td></tr>
 <tr><td style="padding:12px 28px 6px"><table cellpadding="0" cellspacing="0" style="font:14px/1.5 Arial,sans-serif;color:#5A0F14">${rows.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;color:#8a6f6f;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:3px 0">${esc(v)}</td></tr>`).join("")}</table></td></tr>
 <tr><td style="background:#5A0F14;border-radius:0 0 20px 20px;padding:18px 28px" align="center">
 <a href="https://womensmeetupsinamsterdam.com/api/review-publish?id=${r.id}&on=1&k=${reviewKey(r.id)}" style="display:inline-block;margin:4px;background:#F3A9B8;color:#5A0F14;border-radius:999px;padding:12px 22px;font:bold 14px Arial,sans-serif;text-decoration:none;white-space:nowrap">✓ Zet op de website</a>
 <a href="https://womensmeetupsinamsterdam.com/api/review-publish?id=${r.id}&on=0&k=${reviewKey(r.id)}" style="display:inline-block;margin:4px;background:#5A0F14;color:#F9D9DF;border:2px solid #F3A9B8;border-radius:999px;padding:10px 20px;font:bold 14px Arial,sans-serif;text-decoration:none;white-space:nowrap">Niet op de website</a>
 </td></tr></table></td></tr></table></body></html>`;
-  const text = [`Nieuwe review van ${r.name}`, "", `"${r.comment}"`, "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
+  const text = [`Nieuwe review van ${who}`, "", `"${r.comment}"`, "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], subject: `💌 Review van ${r.name} · ${hearts}`, text, html }),
+    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], subject: `💌 Review van ${who} · ${hearts}`, text, html }),
   }).catch((e) => console.error("[notify review]", e));
 }

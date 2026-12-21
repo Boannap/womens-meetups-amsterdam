@@ -738,3 +738,4 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .orv-off{opacity:.55}
 .orv-q>input{margin-top:4px}
 .ev-badge{display:inline-block;background:#E4677A;color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.02em;border-radius:999px;padding:4px 12px;margin-bottom:6px;white-space:nowrap}
+.orv-row{display:grid;grid-template-columns:1fr 92px;gap:12px}

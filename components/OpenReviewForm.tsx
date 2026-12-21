@@ -6,31 +6,31 @@ type L = "nl" | "en";
 const T = {
   nl: {
     h: "Hoe was je tafel? 💌", p: "Fijn dat je erbij was! Vertel ons hoe het was, dan maken we elke tafel nog leuker.",
-    name: "Je voornaam", ev: "Bij welke meetup was je?", rate: "Hoe vond je het?", match: "Klikte het met de meiden aan tafel?", drag: "Sleep het balkje",
+    name: "Je voornaam", age: "Je leeftijd", ev: "Bij welke meetup was je?", rate: "Hoe vond je het?", match: "Klikte het met de meiden aan tafel?", drag: "Sleep het balkje",
     again: "Kom je nog eens?", a: { yes: "Zeker", maybe: "Misschien", no: "Nee" },
     best: "Wat was het leukst? Kies er zoveel je wilt", b: { people: "De meiden", cards: "De kaartjes", cafe: "Het café", vibe: "De sfeer", other: "Anders, namelijk…" }, otherPh: "Wat vond je nog meer leuk?",
     c: "Schrijf over je ervaring (kort of lang), we waarderen dit enorm!", ph: "Wat maakte het leuk, wie heb je ontmoet, wat kan beter?",
     pub: "Hoe mag je review op de website?", withName: "Met mijn voornaam", anon: "Alleen anoniem",
     send: "Versturen", busy: "Even laden…", missing: "Vul nog in:", done: "Dankjewel! Je review is ontvangen 🤍 Tot de volgende tafel ☕", err: "Dat lukte niet, probeer het nog eens.",
     back: "Naar de website",
-    f: { name: "voornaam", rating: "hartjes", match: "balkje", again: "nog eens komen", best: "het leukst", best_other: "wat je nog meer leuk vond", comment: "je ervaring", anonymous: "voornaam of anoniem" },
+    f: { name: "voornaam", age: "leeftijd", rating: "hartjes", match: "balkje", again: "nog eens komen", best: "het leukst", best_other: "wat je nog meer leuk vond", comment: "je ervaring", anonymous: "voornaam of anoniem" },
   },
   en: {
     h: "How was your table? 💌", p: "So glad you joined! Tell us how it was, so we can make every table even better.",
-    name: "Your first name", ev: "Which meetup did you join?", rate: "How did you like it?", match: "Did you click with the women at your table?", drag: "Drag the slider",
+    name: "Your first name", age: "Your age", ev: "Which meetup did you join?", rate: "How did you like it?", match: "Did you click with the women at your table?", drag: "Drag the slider",
     again: "Will you come again?", a: { yes: "Definitely", maybe: "Maybe", no: "No" },
     best: "What did you like most? Pick as many as you like", b: { people: "The women", cards: "The cards", cafe: "The café", vibe: "The vibe", other: "Something else…" }, otherPh: "What else did you love?",
     c: "Write about your experience (short or long), we really appreciate it!", ph: "What made it great, who did you meet, what could be better?",
     pub: "How may we show your review on the website?", withName: "With my first name", anon: "Anonymous only",
     send: "Send", busy: "Sending…", missing: "Still to fill in:", done: "Thank you! Your review is in 🤍 See you at the next table ☕", err: "That didn't work, please try again.",
     back: "To the website",
-    f: { name: "first name", rating: "hearts", match: "slider", again: "coming again", best: "liked most", best_other: "what else you loved", comment: "your experience", anonymous: "first name or anonymous" },
+    f: { name: "first name", age: "age", rating: "hearts", match: "slider", again: "coming again", best: "liked most", best_other: "what else you loved", comment: "your experience", anonymous: "first name or anonymous" },
   },
 } as const;
 
 export default function OpenReviewForm({ lang, events, src }: { lang: L; events: { id: string; label: string }[]; src: string }) {
   const t = T[lang];
-  const [name, setName] = useState(""); const [event, setEvent] = useState(events[0]?.id ?? "");
+  const [name, setName] = useState(""); const [age, setAge] = useState(""); const [event, setEvent] = useState(events[0]?.id ?? "");
   const [rating, setRating] = useState(0); const [pct, setPct] = useState<number | null>(null);
   const [again, setAgain] = useState(""); const [best, setBest] = useState<string[]>([]); const [other, setOther] = useState("");
   const [comment, setComment] = useState(""); const [anon, setAnon] = useState<boolean | null>(null);
@@ -38,7 +38,7 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
   const [tried, setTried] = useState(false);
 
   const missing = [
-    !name.trim() && "name", !rating && "rating", pct === null && "match", !again && "again", !best.length && "best",
+    !name.trim() && "name", !(Number(age) >= 16 && Number(age) <= 99) && "age", !rating && "rating", pct === null && "match", !again && "again", !best.length && "best",
     best.includes("other") && !other.trim() && "best_other", !comment.trim() && "comment", anon === null && "anonymous",
   ].filter(Boolean) as (keyof typeof t.f)[];
   const complete = missing.length === 0 && !!event;
@@ -49,7 +49,7 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
     const hp = (e.currentTarget.elements.namedItem("website") as HTMLInputElement)?.value || "";
     setState("busy");
     const r = await fetch("/api/review-open", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, event, rating, match_pct: pct, again, best, best_other: other, comment, anonymous: anon, src, website: hp }) }).catch(() => null);
+      body: JSON.stringify({ name, age: Number(age), event, rating, match_pct: pct, again, best, best_other: other, comment, anonymous: anon, src, website: hp }) }).catch(() => null);
     setState(r && r.ok ? "done" : "err");
   }
   const toggle = (v: string) => setBest((x) => (x.includes(v) ? x.filter((y) => y !== v) : [...x, v]));
@@ -61,7 +61,10 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
       {state === "done" ? <p className="orv-done">{t.done}</p> : (
         <form onSubmit={send} noValidate>
           <p>{t.p}</p>
-          <label className={miss("name")}>{t.name}<input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" /></label>
+          <div className="orv-row">
+            <label className={miss("name")}>{t.name}<input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" /></label>
+            <label className={miss("age")}>{t.age}<input inputMode="numeric" maxLength={2} value={age} onChange={(e) => setAge(e.target.value.replace(/\D/g, ""))} /></label>
+          </div>
           {events.length > 0 && <label>{t.ev}<select value={event} onChange={(e) => setEvent(e.target.value)}>{events.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}</select></label>}
           <div className={`orv-q${miss("rating")}`}>{t.rate}<div className="orv-stars">{[1, 2, 3, 4, 5].map((n) => (
             <button type="button" key={n} aria-label={`${n}/5`} aria-pressed={rating >= n} className={rating >= n ? "on" : ""} onClick={() => setRating(n)}>♥</button>
