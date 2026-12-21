@@ -28,6 +28,7 @@ export async function POST(req: Request) {
   if (!check(id, k)) return page(`<p>Deze link klopt niet.</p>`);
   const name = await rpc<string | null>("review_publish2", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_id: id, p_on: on }).catch(() => null);
   if (name === null) return page(`<p>Dat lukte niet, probeer het nog eens of gebruik je dashboard.</p>`);
-  return page(on ? `<h1 style="font-size:22px;margin:0">Staat op de website ✓</h1><p>De review${name ? ` van ${name}` : ""} komt bij de reviews op de site.</p>`
+  return page(on ? `<h1 style="font-size:22px;margin:0">Staat op de website ✓</h1><p>De review${name ? ` van ${name}` : ""} staat nu live bij de reviews.</p>
+<p style="margin:18px 0 0"><a href="https://womensmeetupsinamsterdam.nl/#review-${id}" style="display:inline-block;background:#5A0F14;color:#F9D9DF;border-radius:999px;padding:13px 24px;font:bold 15px Arial,sans-serif;text-decoration:none">Bekijk hem live op de site →</a></p>`
     : `<h1 style="font-size:22px;margin:0">Niet op de website ✓</h1><p>Je kunt dit altijd nog veranderen in je dashboard.</p>`);
 }
