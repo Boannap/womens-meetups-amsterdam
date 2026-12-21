@@ -87,9 +87,9 @@ export default function Home({ lang }: { lang: Lang }) {
         {/* PROBLEM / SOLUTION */}
         <section className="sec ps" id="why-us">
           <div className="wrap">
-            <div style={{ textAlign: "center", marginBottom: 34 }}>
+            <div style={{ textAlign: "center", marginBottom: 22 }}>
               <span className="kicker">{t.ps_kicker}</span>
-              <h2 className="title" style={{ margin: "0 auto", maxWidth: "18ch" }}>{t.ps_title}</h2>
+              <h2 className="title ps-title">{t.ps_title}</h2>
             </div>
             <div className="ps-grid">
               <div className="ps-card ps-prob reveal">
