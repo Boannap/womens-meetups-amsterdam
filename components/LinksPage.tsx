@@ -42,7 +42,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
         <h2 className="lk-h">{nl ? "Komende meetups" : "Upcoming meetups"}</h2>
         {upcoming.map((e) => e.soldOut
           ? <Btn key={e.id} href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`}><span className="lk-cap">{fmt(e.id)}</span><small>{nl ? "Vol, zet je op de wachtlijst" : "Full, join the waitlist"}</small></Btn>
-          : <Btn key={e.id} main href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`}><span className="lk-cap">{fmt(e.id)}</span><small>{nl ? "10:30 tot 12:30 · pak je plek" : "10:30 to 12:30 · grab your seat"}</small></Btn>)}
+          : <Btn key={e.id} main href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`}><span className="lk-cap">{e.badge ? `✨ ${e.badge[lang]} · ` : ""}{fmt(e.id)}</span><small>{nl ? "10:30 tot 12:30 · pak je plek" : "10:30 to 12:30 · grab your seat"}</small></Btn>)}
         <Btn href={own(home, "#how")} track="hoe-werkt-het">{nl ? "Hoe werkt het?" : "How does it work?"}</Btn>
         <h2 className="lk-h">Community</h2>
         <Btn href={WHATSAPP} track="whatsapp" ext>{nl ? "WhatsApp-community" : "WhatsApp community"}</Btn>
