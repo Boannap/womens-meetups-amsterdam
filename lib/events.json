@@ -77,5 +77,33 @@
         "taken": 0
       }
     ]
+  },
+  {
+    "id": "2027-03-21",
+    "date": "2027-03-21T10:30:00+01:00",
+    "end": "2027-03-21T12:30:00+01:00",
+    "title": {
+      "en": "Women's Meetups: fourth edition",
+      "nl": "Women's Meetups: vierde editie"
+    },
+    "areas": "Amsterdam",
+    "tables": [
+      {
+        "lang": "mix",
+        "taken": 0
+      },
+      {
+        "lang": "nl",
+        "taken": 0
+      },
+      {
+        "lang": "en",
+        "taken": 0
+      },
+      {
+        "lang": "mix",
+        "taken": 0
+      }
+    ]
   }
 ]
