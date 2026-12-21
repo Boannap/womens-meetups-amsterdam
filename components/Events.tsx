@@ -41,6 +41,7 @@ export default function Events({ lang, t, events, linkTo }: { lang: Lang; t: Dic
                 {left > 0 && now !== null && <span className="ev-days">{nl ? `nog ${daysLeft(e.date)} dagen` : `${daysLeft(e.date)} days to go`}</span>}
               </div>
               <div>
+                {e.badge && <span className="ev-badge">✨ {e.badge[lang]}</span>}
                 <h3>{e.title[lang]}</h3>
                 <div className="meta">
                   <span>🕑 <time dateTime={e.date}>{fmt(e.date, { weekday: "long" })} {fmt(e.date, { hour: "2-digit", minute: "2-digit" })}</time> - {fmt(e.end, { hour: "2-digit", minute: "2-digit" })}</span>

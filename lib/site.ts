@@ -14,6 +14,7 @@ export type MeetupEvent = {
   soldOut?: boolean;
   waitlistClosed?: boolean; // full and no waitlist any more
   urgency?: { nl: string; en: string }; // fixed urgency text for this date
+  badge?: { nl: string; en: string }; // small label on the card, e.g. "New table"
 };
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://womensmeetupsinamsterdam.nl").replace(/\/$/, "");

@@ -104,6 +104,10 @@
         "lang": "mix",
         "taken": 0
       }
-    ]
+    ],
+    "badge": {
+      "nl": "Nieuwe tafel",
+      "en": "New table"
+    }
   }
 ]
