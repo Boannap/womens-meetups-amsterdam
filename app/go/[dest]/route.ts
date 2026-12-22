@@ -10,7 +10,7 @@ const DEST: Record<string, (base: string, c: string | null) => string> = {
   founder: () => "https://www.instagram.com/boannap",
   book: (b, c) => `${b}/${c ? `?code=${encodeURIComponent(c)}` : ""}#join`,
   home: (b) => b,
-  paage: () => "https://paa.ge/boanna/en",
+  paage: () => "https://boanna-portfolio.com/links?utm_source=womensmeetups", // Boanna's eigen linkpagina (was paa.ge)
 };
 
 export async function GET(req: Request, { params }: { params: Promise<{ dest: string }> }) {

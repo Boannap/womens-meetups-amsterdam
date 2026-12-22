@@ -21,7 +21,7 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 307);
   }
 
-  // Boanna's own link page (paa.ge), counted per source: /me/fb, /me/ig, /me/li, /me/tt, /me/yt ...
+  // Boanna's own link page (boanna-portfolio.com/links), counted per source: /me/fb, /me/ig, /me/li, /me/tt, /me/yt ...
   const me = pathname.match(/^\/(?:nl\/)?me(?:\/([a-z0-9-]{1,20}))?\/?$/i);
   if (me) { const url = req.nextUrl.clone(); url.pathname = "/go/paage"; url.search = `?m=${(me[1] || "direct").toLowerCase()}`; return NextResponse.rewrite(url); }
   // /community is now a page with the WhatsApp and Facebook community buttons (app/(en)/community, app/(nl)/nl/community).
