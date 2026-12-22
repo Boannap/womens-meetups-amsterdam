@@ -28,7 +28,7 @@ const COPY: Record<Lang, { title: string; updated: string; who: string; privTitl
     terms: [
       ["Voor wie deze voorwaarden gelden", "Deze voorwaarden gelden voor elke aanmelding en elk ticket voor een meetup van Women's Meetups in Amsterdam. Je gaat ermee akkoord als je je aanmeldt. Je kunt ze altijd hier teruglezen en opslaan."],
       ["Wat je krijgt", "Een plek aan een tafel van zes in een café in Amsterdam, op de datum en tijd die je kiest. Inclusief een host, de vragenkaartjes en je eerste koffietje. Wat je verder bestelt, reken je zelf af bij het café. Welk café het wordt en wie je tafelgenoten zijn, hoor je uiterlijk twee dagen van tevoren."],
-      ["Prijs en betalen", "Een ticket kost €12,50, inclusief btw en servicekosten. Je betaalt bij je aanmelding via Stripe, met iDEAL/Wero, je kaart of Apple Pay. Sta je op de wachtlijst, dan betaal je pas als er een plek voor je vrijkomt."],
+      ["Prijs en betalen", "Een ticket kost €15,13, inclusief btw en servicekosten. Je betaalt bij je aanmelding via Stripe, met iDEAL/Wero, je kaart of Apple Pay. Sta je op de wachtlijst, dan betaal je pas als er een plek voor je vrijkomt."],
       ["Geen bedenktijd", "Een ticket is voor een vaste datum. Daarom geldt er geen wettelijke bedenktijd van 14 dagen."],
       ["Zelf annuleren", "Kun je niet? Laat het ons minstens 48 uur van tevoren weten, dan verplaatsen we je plek kosteloos naar een volgende datum. Later annuleren of niet komen kunnen we helaas niet terugbetalen of verplaatsen."],
       ["Als wij iets moeten veranderen", "Moeten wij een meetup afzeggen, dan bieden we je altijd een andere datum aan. Past die je niet, dan krijg je je geld volledig terug. Verandert het café of de tijd, dan laten we het je zo snel mogelijk weten; past het je dan niet meer, dan krijg je ook je geld terug."],
@@ -62,7 +62,7 @@ const COPY: Record<Lang, { title: string; updated: string; who: string; privTitl
     terms: [
       ["Who these terms apply to", "These terms apply to every sign-up and ticket for a Women's Meetups in Amsterdam meetup. You accept them when you sign up. You can always read and save them here."],
       ["What you get", "A seat at a table of six in a café in Amsterdam, on the date and time you choose. Including a host, the question cards and your first coffee. Anything else you order, you pay at the café. You'll hear which café and who your tablemates are at least two days before."],
-      ["Price and payment", "A ticket costs €12.50 including VAT and service costs. You pay when you sign up, through Stripe, with iDEAL/Wero, your card or Apple Pay. If you're on the waitlist, you only pay once a seat opens up for you."],
+      ["Price and payment", "A ticket costs €15.13 including VAT and service costs. You pay when you sign up, through Stripe, with iDEAL/Wero, your card or Apple Pay. If you're on the waitlist, you only pay once a seat opens up for you."],
       ["No cooling-off period", "A ticket is for a fixed date, so the legal 14-day cooling-off period does not apply."],
       ["Cancelling yourself", "Can't make it? Let us know at least 48 hours before and we'll move your seat to a later date for free. Later cancellations or no-shows can't be refunded or moved."],
       ["If we have to change something", "If we have to cancel a meetup, we'll always offer you another date. If that doesn't suit you, you get your money back in full. If the café or time changes, we'll let you know as soon as possible; if it no longer works for you, you also get your money back."],

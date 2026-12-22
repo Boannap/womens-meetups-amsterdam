@@ -27,7 +27,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       ],
       faq: [
         ["Hoe maak ik nieuwe vriendinnen in Amsterdam?", "Zoek een plek waar je dezelfde soort mensen vaker ziet en waar je echt kunt praten. Bij Women's Meetups zit je met zes meiden aan één tafel, gematcht op persoonlijkheid, met vragenkaartjes en een host, zodat het gesprek vanzelf gaat."],
-        ["Wat kost het?", "€12,50 per meetup, inclusief btw en servicekosten. Je eerste koffietje krijg je van ons! Geen abonnement."],
+        ["Wat kost het?", "€15,13 per meetup, inclusief btw en servicekosten. Je eerste koffietje krijg je van ons! Geen abonnement."],
         ["Wanneer zijn de meetups?", "Meestal op zondag rond 10.30, perfect voor een brunch (die bestel en betaal je zelf in het café). De data staan op de homepage."],
       ],
       cta: "Bekijk de volgende tafels",
@@ -47,7 +47,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       ],
       faq: [
         ["How do I make friends in Amsterdam?", "Find a place where you see the same kind of people more than once and can actually talk. At Women's Meetups you sit with six women at one table, matched on personality, with question cards and a host, so the conversation flows."],
-        ["How much does it cost?", "€12.50 per meetup, incl. VAT and service costs. Your first coffee is included. No subscription."],
+        ["How much does it cost?", "€15.13 per meetup, incl. VAT and service costs. Your first coffee is included. No subscription."],
         ["When are the meetups?", "Usually on Sunday around 10:30, perfect for brunch (you order and pay for that yourself at the café). Dates are on the homepage."],
       ],
       cta: "See the next tables",
@@ -107,7 +107,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
         { h: "Nederlands, Engels of gemengd", p: "Je kiest zelf in welke taal je aan tafel wilt zitten. Er zijn Nederlandse tafels, Engelse tafels en gemengde tafels, dus ook als je net hier woont en nog geen Nederlands spreekt, kun je meedoen." },
         { h: "Ontdek de stad via haar cafés", p: "Elke meetup is in een ander gezellig café of hidden spot, van De Pijp tot Noord. Zo leer je niet alleen mensen kennen, maar ook de plekken waar je daarna zelf weer heen gaat." },
         { h: "Iedereen aan tafel is nieuw", p: "Niemand komt met een vriendin of een vaste groep. Iedereen schuift alleen aan, dus niemand valt erbuiten." },
-        { h: "Zonder gedoe", p: "Je meldt je aan, doet een korte quiz en betaalt €12,50. Twee dagen van tevoren krijg je het adres en de namen. Een host zorgt dat het gesprek loopt." },
+        { h: "Zonder gedoe", p: "Je meldt je aan, doet een korte quiz en betaalt €15,13. Twee dagen van tevoren krijg je het adres en de namen. Een host zorgt dat het gesprek loopt." },
       ],
       faq: [
         ["Ik spreek geen Nederlands, kan ik meedoen?", "Ja. Kies een Engelse of gemengde tafel bij je aanmelding."],
@@ -127,7 +127,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
         { h: "English, Dutch or mixed", p: "You choose the language of your table. There are English tables, Dutch tables and mixed tables, so you can join even if you just moved here and don't speak Dutch yet." },
         { h: "Discover the city through its cafés", p: "Every meetup is in a different cosy café or hidden spot, from De Pijp to Noord. You don't just meet people, you also find the places you'll go back to on your own." },
         { h: "Everyone at the table is new", p: "Nobody brings a friend or a group. Everyone joins on their own, so nobody is left out." },
-        { h: "No hassle", p: "Sign up, take a short quiz and pay €12.50. Two days before, you get the address and first names. A host keeps the conversation flowing." },
+        { h: "No hassle", p: "Sign up, take a short quiz and pay €15.13. Two days before, you get the address and first names. A host keeps the conversation flowing." },
       ],
       faq: [
         ["I don't speak Dutch, can I join?", "Yes. Choose an English or mixed table when you sign up."],
