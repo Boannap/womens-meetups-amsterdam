@@ -327,7 +327,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     card("#F9E3E8", `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:4px 0 10px">${nl ? "Nieuws van de tafels" : "News from the tables"}</div>`
       + (i.update ? p(i.update) : "")
       + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:6px 0 4px">${i.tables.map((t) => `<tr><td style="padding:8px 6px 8px 0;border-top:1px solid #f1c6cf;font-weight:700;font-size:15px;color:${C.ink}">💌&nbsp;${t.date}</td><td align="right" style="padding:7px 0;border-top:1px solid #f1c6cf;white-space:nowrap">${t.note ? `<span style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap">${t.note}</span>` : ""}</td></tr>`).join("")}</table>`
-      + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €15,13 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €15.13 · first coffee on us"}</p>`
+      + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €12,50 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €12.50 · first coffee on us"}</p>`
       + `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=news&c=${cc}`, i.tablesCta)}</p>`),
     line,
     `<div style="${sans};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.tomato};font-weight:700;margin:24px 0 0">${nl ? "Amsterdam-tips van de week 📍" : "Amsterdam tips of the week 📍"}</div>`,
@@ -391,7 +391,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Eén keer per maand (binnenkort elke twee weken) openen we tafels van zes meiden in een van de gezelligste cafés of hidden spots van Amsterdam. Je vult een kort formulier en een quiz in, wij matchen je aan tafel met vijf meiden die bij je passen.`),
     p(`<b style="color:${C.wine}">🙋‍♀️ Een host aan tafel</b><br>Er is altijd een host die je welkom heet en het gesprek op gang helpt met onze vragenkaartjes. Geen ongemakkelijke stiltes, je eerste koffie is van ons.`),
     p(`<b style="color:${C.wine}">💌 Wat je van ons krijgt</b><br>Als eerste de nieuwe data, leuke plekjes in de stad en af en toe iets extra&rsquo;s alleen voor de lijst. Geen spam, beloofd.`),
-    p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, steeds 10:30 tot 12:30. €15,13 per keer, geen abonnement.`),
+    p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, steeds 10:30 tot 12:30. €12,50 per keer, geen abonnement.`),
     `<p style="margin:6px 0 10px">${btn(book, "Bekijk de data")}</p>`,
     p(`Liever eerst kennismaken? Kom in onze <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp-community</a> of <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook-community</a>, ik zie je daar graag ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Toch geen mails meer? <a href="${d.unsub}" style="color:${C.soft}">Uitschrijven</a> kan altijd met één klik.</span>`),
@@ -401,7 +401,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Once a month (soon every two weeks) we open tables of six girls in one of Amsterdam&rsquo;s cosiest cafés or hidden spots. You fill in a short form and a quiz, and we match you with five girls who fit you.`),
     p(`<b style="color:${C.wine}">🙋‍♀️ A host at the table</b><br>There&rsquo;s always a host who welcomes you and gets the conversation going with our question cards. No awkward silences, and your first coffee is on us.`),
     p(`<b style="color:${C.wine}">💌 What you&rsquo;ll get from us</b><br>New dates first, lovely spots in the city and now and then something extra just for the list. No spam, promise.`),
-    p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, 10:30 to 12:30. €15.13 per time, no subscription.`),
+    p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, 10:30 to 12:30. €12.50 per time, no subscription.`),
     `<p style="margin:6px 0 10px">${btn(book, "See the dates")}</p>`,
     p(`Want to say hi first? Join our <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp community</a> or <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook community</a>, I&rsquo;d love to see you there ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Rather not get our e-mails? <a href="${d.unsub}" style="color:${C.soft}">Unsubscribe</a> any time with one click.</span>`),

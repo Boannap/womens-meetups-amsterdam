@@ -59,13 +59,13 @@ export default function Home({ lang }: { lang: Lang }) {
               <div className="receipt" id="receipt">
                 <div className="c"><b>{t.r_head}</b><br />{t.r_table}<br />{new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Amsterdam" }).format(new Date(EVENTS[0].date)).toUpperCase().replace(",", "")} · {new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }).format(new Date(EVENTS[0].date))}</div>
                 <hr />
-                <div className="row"><span>{t.r_seat}</span><span>€15.13</span></div>
+                <div className="row"><span>{t.r_seat}</span><span>€12.50</span></div>
                 <div className="row"><span>{t.r_coffee}</span><span className="free">{t.r_free}</span></div>
                 <div className="row"><span>{t.r_cards}</span><span className="free">{t.r_free}</span></div>
                 <div className="row"><span>{t.r_talks}</span><span className="free">{t.r_free}</span></div>
                 <div className="row"><span>{t.r_friends}</span><span className="free">{t.r_free}</span></div>
                 <hr />
-                <div className="row tot"><span>{t.r_total}</span><span>€15.13</span></div>
+                <div className="row tot"><span>{t.r_total}</span><span>€12.50</span></div>
                 <div className="row"><span>{t.r_mood}</span><span>{t.r_incl}</span></div>
                 <hr />
                 <div className="c">*** {t.r_thanks} ***</div>

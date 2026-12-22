@@ -7,9 +7,9 @@ import { quizType, quizTraits, type TypeKey } from "@/lib/quiz";
 import { useSeats, isEventFull } from "@/lib/useSeats";
 import { track } from "./Tracker";
 
-// €15.13 incl. 21% VAT (€12.50 + 21%): VAT = 15.13 - 15.13/1.21 = 2.63; service costs = Stripe iDEAL fee. First coffee included.
+// €12.50 incl. 21% VAT: VAT = 12.50 - 12.50/1.21 = 2.17; service costs = Stripe iDEAL fee. First coffee included.
 const PAGES = 5;
-const PRICE = { total: "15.13", vat: "2.63", service: "0.32", seat: "12.18" };
+const PRICE = { total: "12.50", vat: "2.17", service: "0.32", seat: "10.01" };
 
 function linkify(text: string, lang: Lang) {
   const links: [string, string][] = lang === "nl"
