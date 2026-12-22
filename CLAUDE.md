@@ -36,7 +36,8 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 4. Test op mobiele data (met "Extra Veilig" aan) of de site gewoon opent.
 
 ## Social-teksten (posts, captions, reels)
-- Altijd eerst Nederlands, dan Engels (met 🇬🇧 ervoor), met daartussen precies deze lijn: `________________________` (24 underscores), met een lege regel erboven en eronder.
+- Altijd eerst Nederlands, dan Engels, met daartussen precies deze lijn: `________________________` (24 underscores), met een lege regel erboven en eronder.
+- De post begint altijd met 🇬🇧👇🏾 vóór de eerste Nederlandse zin (zodat Engelstaligen weten dat ze naar beneden moeten). Het Engelse deel onder de lijn krijgt géén vlag meer.
 - Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
 - Handjes/wijsvingers altijd met middel-donkere huidskleur (bijv. 👇🏾).
 - Instagram: "🔗 Link in bio". Facebook en LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
