@@ -17,7 +17,7 @@ const ACTIONS: { until: string; title: L; text: L; href: string; id: string }[] 
     id: "cyclechef-meetup",
     until: "2099-12-31T00:00:00+01:00", // tijdelijke actie, einddatum nog onbekend
     title: { nl: "2 weken gratis CycleChef", en: "2 weeks free CycleChef" },
-    text: { nl: "Code MEETUP · eten op het ritme van je cyclus · alleen iPhone", en: "Code MEETUP · eat in sync with your cycle · iPhone only" },
+    text: { nl: "Tijdelijke actie · code MEETUP · eten op het ritme van je cyclus · alleen iPhone", en: "Limited-time offer · code MEETUP · eat in sync with your cycle · iPhone only" },
     href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
   },
 ];

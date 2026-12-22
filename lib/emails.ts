@@ -297,7 +297,7 @@ export const COLLABS: Collab[] = [{
     en: "One week you're craving everything, the next you're full of energy? That's your cycle. <b>CycleChef</b> tells you what to eat in every phase, plans your meals for the week in one tap and scores every meal you scan.",
   },
   deal: { nl: "2 weken gratis", en: "2 weeks free" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "MEETUP",
-  note: { nl: "Daarna €49,99 per jaar, tenzij je opzegt. Alleen voor iPhone.", en: "Then €49.99 a year unless you cancel. iPhone only." }, cta: { nl: "Probeer CycleChef", en: "Try CycleChef" },
+  note: { nl: "Tijdelijke actie. Daarna €49,99 per jaar, tenzij je opzegt. Alleen voor iPhone.", en: "Limited-time offer. Then €49.99 a year unless you cancel. iPhone only." }, cta: { nl: "Probeer CycleChef", en: "Try CycleChef" },
 }];
 export const activeCollab = (at = new Date()) => COLLABS.find((c) => new Date(c.until) > at) ?? null;
 export const activeCollabs = (at = new Date()) => COLLABS.filter((c) => new Date(c.until) > at);
