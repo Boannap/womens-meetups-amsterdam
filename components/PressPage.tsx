@@ -32,6 +32,16 @@ export const COLLABS: Item[] = [
     href: "https://annethalea.com",
     cta: { nl: "Bekijk de sieraden", en: "See the jewellery" },
   },
+  {
+    name: "CycleChef",
+    kind: { nl: "App: eten op het ritme van je cyclus", en: "App: eat in sync with your cycle" },
+    text: {
+      nl: "Een app die je vertelt wat je in elke fase van je cyclus het beste kunt eten, met maaltijdplanner en scanner. Onze meiden krijgen 2 weken gratis met de code MEETUP.",
+      en: "An app that tells you what to eat in every phase of your cycle, with a meal planner and scanner. Our members get 2 weeks free with the code MEETUP.",
+    },
+    href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
+    cta: { nl: "Probeer 2 weken gratis", en: "Try 2 weeks free" },
+  },
 ];
 
 const T = {

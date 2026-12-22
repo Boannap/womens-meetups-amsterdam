@@ -288,8 +288,19 @@ export const COLLABS: Collab[] = [{
   },
   deal: { nl: "20% korting", en: "20% off" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "XMAS20",
   note: { nl: "Geldig tot en met kerst", en: "Valid until Christmas" }, cta: { nl: "Bekijk de sieraden", en: "Shop the jewellery" },
+}, {
+  // Temporary offer, no end date yet: Boanna will say when it stops.
+  until: "2099-12-31T00:00:00+01:00", name: "CycleChef", img: "https://womensmeetupsinamsterdam.nl/mail/news/collab-cyclechef.jpg", href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
+  kicker: { nl: "een cadeautje voor jullie", en: "a gift for you" },
+  text: {
+    nl: "De ene week heb je overal trek in, de andere week zit je vol energie? Dat is je cyclus. <b>CycleChef</b> vertelt je wat je in elke fase het beste kunt eten, plant je maaltijden voor de week met één tik en geeft een score aan elke maaltijd die je scant.",
+    en: "One week you're craving everything, the next you're full of energy? That's your cycle. <b>CycleChef</b> tells you what to eat in every phase, plans your meals for the week in one tap and scores every meal you scan.",
+  },
+  deal: { nl: "2 weken gratis", en: "2 weeks free" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "MEETUP",
+  note: { nl: "Daarna €49,99 per jaar, tenzij je opzegt. Alleen voor iPhone.", en: "Then €49.99 a year unless you cancel. iPhone only." }, cta: { nl: "Probeer CycleChef", en: "Try CycleChef" },
 }];
 export const activeCollab = (at = new Date()) => COLLABS.find((c) => new Date(c.until) > at) ?? null;
+export const activeCollabs = (at = new Date()) => COLLABS.filter((c) => new Date(c.until) > at);
 
 export type NewsletterIssue = {
   title: string; intro: string; hero?: string;
@@ -336,10 +347,9 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     p(i.tip.text),
     (i.tips || []).map((t, n) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:14px 0 0;background:${C.cream};border-radius:16px"><tr>${t.img ? `<td width="38%" valign="top" style="padding:10px 0 10px 10px"><img src="${t.img}" width="180" alt="" style="display:block;width:100%;height:auto;border-radius:12px"></td>` : ""}<td valign="top" style="padding:12px 14px"><b style="color:${C.wine};font-size:16px">${t.title}</b><br><span style="font-size:14px;line-height:1.45">${t.text}</span>${t.href ? `<br><a href="${T(t.href, "tip" + (n + 2))}" style="color:${C.wine};font-weight:700;font-size:14px">${nl ? "Meer info" : "More info"} →</a>` : ""}</td></tr></table>`).join(""),
     (() => {
-      const co = i.collab === undefined ? activeCollab() : i.collab;
-      if (!co) return "";
+      const list = i.collab === undefined ? activeCollabs() : i.collab ? [i.collab] : [];
       const L = nl ? "nl" : "en";
-      return `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:22px 0 10px;background:${C.wine};border-radius:20px;overflow:hidden"><tr><td style="padding:0">
+      return list.map((co) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:22px 0 10px;background:${C.wine};border-radius:20px;overflow:hidden"><tr><td style="padding:0">
 <a href="${T(co.href, "collab-img")}"><img src="${co.img}" width="560" alt="${co.name}" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
 <tr><td align="center" style="padding:22px 20px 24px;text-align:center">
 <div style="font-family:'Snell Roundhand','Apple Chancery',cursive;font-size:24px;line-height:1.2;color:${C.pink}">${co.kicker[L]}</div>
@@ -349,7 +359,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
 <div style="display:inline-block;border:1.5px dashed ${C.pink};padding:12px 28px;${sans};font-size:20px;letter-spacing:6px;color:${C.cream};white-space:nowrap">${co.code}</div>
 <div style="${font};font-style:italic;font-size:14px;color:#E9C9CF;margin-top:12px">${co.note[L]}</div>
 <a href="${T(co.href, "collab")}" style="display:inline-block;margin-top:16px;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:11px 20px;border-radius:999px">${co.cta[L]} →</a>
-</td></tr></table>`;
+</td></tr></table>`).join("");
     })(),
     i.fact ? `<div style="background:${C.cream};border-radius:16px;padding:14px 16px;margin:6px 0 8px"><b style="color:${C.wine}">${nl ? "Leuk feitje 💡" : "Fun fact 💡"}</b><br>${i.fact}</div>` : "",
     line,

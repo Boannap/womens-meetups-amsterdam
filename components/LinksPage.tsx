@@ -13,6 +13,13 @@ const ACTIONS: { until: string; title: L; text: L; href: string; id: string }[] 
     text: { nl: "Code XMAS20, geldig t/m kerst", en: "Code XMAS20, valid until Christmas" },
     href: "https://annethalea.com",
   },
+  {
+    id: "cyclechef-meetup",
+    until: "2099-12-31T00:00:00+01:00", // tijdelijke actie, einddatum nog onbekend
+    title: { nl: "2 weken gratis CycleChef", en: "2 weeks free CycleChef" },
+    text: { nl: "Code MEETUP · eten op het ritme van je cyclus · alleen iPhone", en: "Code MEETUP · eat in sync with your cycle · iPhone only" },
+    href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
+  },
 ];
 
 const LINKEDIN = "https://www.linkedin.com/company/147034006/";
