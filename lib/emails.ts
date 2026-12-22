@@ -306,6 +306,8 @@ export type NewsletterIssue = {
   title: string; intro: string; hero?: string;
   tables: { date: string; note: string }[]; tablesCta: string;
   update?: string; // table news: waitlist started, a table is full, new date...
+  tablePhoto?: string; // real photo from a recent meetup, shown in the table news
+  reviews?: { text: string; name: string }[]; // short quotes from guests (approved, quote_ok)
   tip: { title: string; text: string; img?: string };
   tips?: { title: string; text: string; img?: string; href?: string }[]; // extra Amsterdam tips (most valued)
   collab?: Collab | null; // a partner we love, with a discount code (null = no collab this week)
@@ -337,6 +339,8 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     p(`${first ? (nl ? `Hoi ${first},` : `Hi ${first},`) + "<br>" : ""}${i.intro}`),
     card("#F9E3E8", `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:4px 0 10px">${nl ? "Nieuws van de tafels" : "News from the tables"}</div>`
       + (i.update ? p(i.update) : "")
+      + (i.tablePhoto ? `<img src="${i.tablePhoto}" width="460" alt="" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 12px">` : "")
+      + (i.reviews || []).map((r) => `<div style="background:#fff;border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:14px;line-height:1.45;color:${C.ink}"><span style="color:${C.tomato};letter-spacing:1px">★★★★★</span><br><i>“${r.text}”</i><br><b style="color:${C.wine};font-size:13px">${r.name}</b></div>`).join("")
       + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:6px 0 4px">${i.tables.map((t) => `<tr><td style="padding:8px 6px 8px 0;border-top:1px solid #f1c6cf;font-weight:700;font-size:15px;color:${C.ink}">💌&nbsp;${t.date}</td><td align="right" style="padding:7px 0;border-top:1px solid #f1c6cf;white-space:nowrap">${t.note ? `<span style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap">${t.note}</span>` : ""}</td></tr>`).join("")}</table>`
       + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €12,50 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €12.50 · first coffee on us"}</p>`
       + `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=news&c=${cc}`, i.tablesCta)}</p>`),
