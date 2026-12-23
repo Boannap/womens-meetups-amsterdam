@@ -789,7 +789,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
 }
 
 /* ── Agents (own tab): what each agent does, and everything waiting for Boanna's yes ───────────── */
-const PLATFORM: Record<string, string> = { facebook: "Facebook", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", intern: "Intern", mail: "Mail" };
+const PLATFORM: Record<string, string> = { tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", intern: "Intern", mail: "Mail" };
 const ITEM_STATUS: Record<string, string> = { klaar: "Wacht op jou", goedgekeurd: "Goedgekeurd, wordt geplaatst", geplaatst: "Geplaatst", afgewezen: "Afgewezen", gedaan: "Zelf gedaan" };
 
 export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => void }) {
@@ -829,9 +829,9 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
             {i.note && i.status === "klaar" && <p className="ag-link">{i.note}</p>}
             {i.target_url && <p className="ag-link">Bij: <a href={i.target_url} target="_blank" rel="noopener">{i.target_url}</a></p>}
             <div className="ag-btns">
-              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "whatsapp" ? "✓ Zelf geplakt" : "✓ Goedkeuren en plaatsen"}</button>
+              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "whatsapp" || i.kind === "zelf" ? "✓ Zelf geplaatst" : "✓ Goedkeuren en plaatsen"}</button>
               <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
-              {i.kind !== "whatsapp" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
+              {i.kind !== "whatsapp" && i.kind !== "zelf" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
               <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Afwijzen"}</button>
             </div>
           </article>
