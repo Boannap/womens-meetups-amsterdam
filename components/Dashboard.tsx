@@ -173,6 +173,7 @@ export default function Dashboard() {
   const [view, setView] = useState<"overview" | "mails" | "agents">("overview");
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
 
+  const formRef = useRef<HTMLFormElement>(null); const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reqId = useRef(0);
   const cache = useRef<Record<number, Data>>({});
   async function fetchPeriod(p: string, d: number) {
@@ -195,6 +196,8 @@ export default function Dashboard() {
     // Fetch the other periods in the background, so switching is instant.
     for (const other of [7, 30, 90, 365]) if (other !== d && !cache.current[other]) fetchPeriod(p, other).then((x) => { if (x) cache.current[other] = x; });
     try { sessionStorage.setItem("wma-db", p); localStorage.setItem("wma-owner", "1"); } catch {}
+    // Chrome/Android: bewaar in de wachtwoordkluis (Safari biedt dat zelf aan na het formulier).
+    try { const PC = (window as any).PasswordCredential; if (PC && fresh === false) navigator.credentials.store(new PC({ id: "Boanna", password: p })).catch(() => {}); } catch {}
   }
   useEffect(() => { try { const s = sessionStorage.getItem("wma-db"); if (s) { setPw(s); load(s, days); } } catch {} }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -211,12 +214,19 @@ export default function Dashboard() {
   if (!data) {
     return (
       <main className="db-login">
-        <form onSubmit={(e) => { e.preventDefault(); load(); }}>
+        <form ref={formRef} onSubmit={(e) => { e.preventDefault(); if (autoTimer.current) clearTimeout(autoTimer.current); load(); }}>
           <h1 className="display">Jouw dashboard ☕</h1>
           <p>Alleen voor Boanna.</p>
           {/* gebruikersnaam voor de wachtwoordkluis, zodat inloggen met Touch ID / Face ID werkt */}
           <input type="text" name="username" autoComplete="username" defaultValue="Boanna" readOnly aria-hidden="true" tabIndex={-1} style={{ position: "absolute", opacity: 0, pointerEvents: "none", width: 1, height: 1 }} />
-          <input type="password" name="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Wachtwoord" autoComplete="current-password" />
+          <input type="password" name="password" id="password" value={pw} autoFocus enterKeyHint="go" placeholder="Wachtwoord" autoComplete="current-password"
+            onChange={(e) => {
+              const v = e.target.value; const jumped = v.length - pw.length > 1; // filled in at once = wachtwoordkluis / Face ID
+              setPw(v);
+              if (autoTimer.current) clearTimeout(autoTimer.current);
+              // Automatisch openen zodra het wachtwoord erin staat: meteen bij invullen via de kluis, anders na een korte pauze in het typen.
+              if (v.length >= 4) autoTimer.current = setTimeout(() => formRef.current?.requestSubmit(), jumped ? 50 : 900);
+            }} />
           <button className="btn btn-wine" disabled={busy}>{busy ? "…" : "Open dashboard"}</button>
           {err && <p style={{ color: "var(--tomato)" }}>{err}</p>}
         </form>
