@@ -66,6 +66,7 @@ export const ROUTES = {
   community: { en: "/community", nl: "/nl/community" },
   press: { en: "/press", nl: "/nl/in-het-nieuws" },
   links: { en: "/links", nl: "/nl/links" },
+  newsletter: { en: "/newsletter", nl: "/nl/nieuwsbrief" },
 } as const;
 export const homePath = (lang: Lang, from?: Lang) => href(lang, ROUTES.home[lang], from);
 export const hostPath = (lang: Lang, from?: Lang) => href(lang, ROUTES.founder[lang], from);

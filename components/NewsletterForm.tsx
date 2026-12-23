@@ -4,7 +4,7 @@ import { track } from "./Tracker";
 import type { Lang } from "@/lib/site";
 
 /** Footer mailing list: name + e-mail, welcome mail goes out right away. */
-export default function NewsletterForm({ lang }: { lang: Lang }) {
+export default function NewsletterForm({ lang, source = "footer" }: { lang: Lang; source?: string }) {
   const nl = lang === "nl";
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [mailLang, setMailLang] = useState<Lang>(lang); // which language she wants the newsletter in
@@ -14,7 +14,7 @@ export default function NewsletterForm({ lang }: { lang: Lang }) {
     const f = new FormData(e.currentTarget);
     setState("sending");
     const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: f.get("name"), email: f.get("email"), website: f.get("website"), lang: mailLang, source: "footer" }) }).catch(() => null);
+      body: JSON.stringify({ name: f.get("name"), email: f.get("email"), website: f.get("website"), lang: mailLang, source }) }).catch(() => null);
     if (r?.ok) { setState("done"); track("newsletter", "signup"); } else setState("error");
   }
   return (
