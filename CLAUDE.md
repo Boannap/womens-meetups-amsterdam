@@ -27,7 +27,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 ## Instagram-beelden
 - Reels/stories 1080x1920: geen tekst in de bovenste ~250 px en onderste ~420 px, rechts ~120 px vrij, belangrijke tekst tussen y=300 en 1350, midden vrij (play-knop).
 - TikTok-foto's (feed/carrousel): altijd 1080x1440 (3:4), want het TikTok-profielraster snijdt alles bij tot 3:4. Alle tekst ruim binnen de randen, logo onderaan. Geen bedragen noemen op TikTok.
-- TikTok-captions: begint met "🇳🇱/🇬🇧 " + hook in HOOFDLETTERS, alleen Engels, altijd "Dutch & English tables", "🔗 Link in bio", 5 hashtags. Altijd kort (max 4 regels), speels en jeugdig.
+- TikTok-captions: begint met "🇳🇱/🇬🇧 " + hook in HOOFDLETTERS, alleen Engels, altijd "Dutch & English tables", "🔗 Link in bio", 5 hashtags. Altijd kort, speels en jeugdig. Alles achter elkaar als één doorlopende tekst (geen losse regels/enters), bijv.: "🇳🇱/🇬🇧 Say less girls! Six women, one cosy café, matched on your vibe. No membership, no pressure, first coffee included ☕🔗 Link in bio", hashtags er direct achteraan.
 - Nooit slidenummers (1/4) op carrousels. Niet te veel wijnrood; afwisselen met crème en zachtroze.
 
 ## Nieuw domein (altijd standaard doen)
