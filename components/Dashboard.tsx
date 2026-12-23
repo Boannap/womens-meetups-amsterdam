@@ -246,7 +246,7 @@ export default function Dashboard() {
           <p>Women&apos;s Meetups in Amsterdam · eigen statistieken, zonder cookies{sinceNl ? ` · we tellen sinds ${sinceNl}` : ""}</p>
         </div>
         <div className={`db-days${busy ? " busy" : ""}`}>
-          {([[7, "Afgelopen week"], [30, "Afgelopen maand"], [90, "3 maanden"], [365, "Afgelopen jaar"]] as const).map(([d, l]) => <button key={d} aria-pressed={days === d} onClick={() => { setDays(d); load(pw, d); }}>{l}</button>)}
+          {([[7, "Week"], [30, "Maand"], [90, "3 maanden"], [365, "Jaar"]] as const).map(([d, l]) => <button key={d} aria-pressed={days === d} onClick={() => { setDays(d); load(pw, d); }}>{l}</button>)}
           {busy && <span className="db-loading">⏳ even laden…</span>}
         </div>
       </header>

@@ -833,3 +833,16 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:22ch;line-height:1.04}
 .ag-log{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
 .ag-log li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;border-bottom:1px solid #f0e4e0;padding-bottom:6px}
 .ag-log li span{flex:1 1 180px;min-width:0}.ag-log em{font-style:normal;color:#8a6a66;font-size:.8rem}
+/* Dashboard: periode klein (segmented) en echte tabbladen op één rij */
+.db-days{flex-wrap:nowrap;gap:0;border:1.5px solid var(--wine);border-radius:999px;padding:2px;background:#fff;align-self:flex-start}
+.db-days button{border:0;font-size:.82rem;padding:.35em .85em;white-space:nowrap;background:none}
+.db-days button[aria-pressed=true]{background:var(--wine);color:var(--pink)}
+.db-days .db-loading{font-size:.78rem;margin:0 6px;white-space:nowrap}
+.db-tabs{flex-wrap:nowrap;gap:0;border-bottom:2px solid var(--wine);margin:0 0 20px}
+.db-tabs button{flex:1 1 0;min-width:0;border:2px solid transparent;border-bottom:0;border-radius:14px 14px 0 0;padding:.6em .4em;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;margin-bottom:-2px}
+.db-tabs button[aria-pressed=true]{background:var(--wine);color:var(--pink);border-color:var(--wine)}
+.db-tabs button:not([aria-pressed=true]):hover{background:var(--blush)}
+@media (max-width:600px){
+  .db-head{gap:10px;margin-bottom:14px}.db-head h1{font-size:2rem}.db-head p{font-size:.85rem}
+  .db-tabs button{font-size:.85rem}
+}
