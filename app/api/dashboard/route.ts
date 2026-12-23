@@ -4,7 +4,7 @@ import { gsc } from "@/lib/gsc";
 
 /** Password-protected stats. The password is checked inside the database (bcrypt), never stored in the site. */
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => ({}))) as { password?: string; days?: number; approve?: { id: string; approved: boolean }; photos?: { action: "list" | "delete"; id?: string }; tables?: { event: string; open: number } };
+  const b = (await req.json().catch(() => ({}))) as { password?: string; days?: number; approve?: { id: string; approved: boolean }; photos?: { action: "list" | "delete"; id?: string }; tables?: { event: string; open: number }; agent?: { id: number; action: string; body?: string } };
   if (!b.password) return NextResponse.json({ error: "wrong password" }, { status: 401 });
   if (b.photos) {
     const r = await fetch(`${process.env.SUPABASE_URL}/functions/v1/meetup-photos`, {
@@ -13,6 +13,10 @@ export async function POST(req: Request) {
     }).catch(() => null);
     const d = r ? await r.json().catch(() => ({})) : {};
     return NextResponse.json(d, { status: r?.status ?? 502, headers: { "Cache-Control": "no-store" } });
+  }
+  if (b.agent) {
+    const ok = await rpc<boolean>("dashboard_agent_action", { p_password: b.password, p_id: b.agent.id, p_action: b.agent.action, p_body: b.agent.body ?? null });
+    return NextResponse.json({ ok: !!ok }, { headers: { "Cache-Control": "no-store" } });
   }
   if (b.approve) {
     const ok = await rpc<boolean>("dashboard_approve", { p_password: b.password, p_review: b.approve.id, p_approved: b.approve.approved });
@@ -23,7 +27,7 @@ export async function POST(req: Request) {
   if (b.tables) await rpc("dashboard_tables", { p_password: b.password, p_event: b.tables.event, p_open: b.tables.open });
   // Everything at once instead of one after the other: much faster. Google Search Console may take at most 4 seconds.
   const gscQuick = Promise.race([gsc(days).catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
-  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails, subs, news, mail2, resendList] = await Promise.all([
+  const [data, extra, google, partners, contacts, priority, photos, tables, referrals, plan, first, mails, subs, news, mail2, resendList, agents] = await Promise.all([
     rpc<Record<string, unknown>>("dashboard_stats", { p_password: b.password, p_days: days }),
     rpc<Record<string, unknown>>("dashboard_extra", { p_password: b.password, p_days: days }),
     gscQuick,
@@ -44,9 +48,10 @@ export async function POST(req: Request) {
       fetch("https://api.resend.com/emails?limit=100", { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       new Promise((r) => setTimeout(() => r(null), 4000)),
     ]),
+    rpc<Record<string, unknown>>("dashboard_agents", { p_password: b.password }).catch(() => null),
   ]);
   if (!data || data.error) return NextResponse.json({ error: "wrong password" }, { status: 401 });
-  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: news && !("error" in news) ? news : null, mail2: mail2 && !("error" in mail2) ? { ...mail2, delivery: deliveryOf(resendList) } : null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {} }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...data, since: first, extra: extra ?? {}, google, partners: Array.isArray(partners) ? partners : [], contacts: Array.isArray(contacts) ? contacts : [], mails: Array.isArray(mails) ? mails : [], subs: subs ?? null, news: news && !("error" in news) ? news : null, mail2: mail2 && !("error" in mail2) ? { ...mail2, delivery: deliveryOf(resendList) } : null, priority: Array.isArray(priority) ? priority : [], photos: Array.isArray(photos) ? photos : [], tables: tables && !("error" in tables) ? tables : {}, referrals: Array.isArray(referrals) ? referrals : [], plan: plan && typeof plan === "object" ? plan : {}, agents: agents && !("error" in agents) ? agents : null }, { headers: { "Cache-Control": "no-store" } });
 }
 
 /** Resend's list of recent mails, reduced to what the dashboard needs: id, to, subject, sent time and last status. */

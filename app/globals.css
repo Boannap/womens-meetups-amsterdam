@@ -805,3 +805,31 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:22ch;line-height:1.04}
 .usp-grid{gap:16px}
 /* Footer community: Facebook links, WhatsApp rechts */
 .ft-join .comm-btn.fb{order:-1}
+/* Dashboard: Agents */
+.ag{display:grid;gap:18px}
+.ag-empty{color:#7a5c58;margin:.4em 0 0}
+.ag-item{border:1.5px solid #ead7d2;border-radius:18px;padding:14px;margin-top:12px;background:#fffdf9}
+.ag-item-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:#7a5c58}
+.ag-item-h em{font-style:normal;font-size:.82rem}
+.ag-item h4{margin:.4em 0;color:var(--wine);font-size:1.05rem}
+.ag-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--blush);color:var(--wine);font-size:.75rem;font-weight:700;font-style:normal}
+.ag-body{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ag-body img{width:96px;height:120px;object-fit:cover;border-radius:10px;flex:none}
+.ag-body textarea{flex:1 1 220px;min-width:0;width:100%;font:inherit;font-size:.9rem;line-height:1.4;padding:10px;border:1.5px solid #ead7d2;border-radius:12px;background:#fff;color:var(--wine);resize:vertical}
+.ag-link{font-size:.8rem;overflow-wrap:anywhere;margin:.5em 0 0}
+.ag-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ag-btns button{font:inherit;font-size:.88rem;font-weight:700;padding:.5em 1em;border-radius:999px;border:1.5px solid var(--wine);background:#fff;color:var(--wine);cursor:pointer}
+.ag-btns button:disabled{opacity:.55;cursor:wait}
+.ag-btns .ag-ok{background:var(--wine);color:var(--pink)}
+.ag-btns .ag-no{border-color:#c9a9a6;color:#8a6a66}
+.ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.ag-agent{border:1.5px solid #ead7d2;border-radius:18px;padding:14px;background:#fffdf9;font-size:.88rem;line-height:1.45;min-width:0}
+.ag-agent.s-binnenkort{opacity:.8;background:#faf6f0}
+.ag-agent-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ag-agent-h div{flex:1;min-width:0}.ag-agent-h b{display:block;color:var(--wine)}.ag-agent-h small{color:#8a6a66}
+.ag-emoji{font-size:1.5rem}
+.ag-agent p{margin:.35em 0}
+.ag-yes{color:#3f6b3f}.ag-not{color:#9a4a4a}.ag-last{color:#8a6a66;font-size:.8rem}
+.ag-log{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ag-log li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;border-bottom:1px solid #f0e4e0;padding-bottom:6px}
+.ag-log li span{flex:1 1 180px;min-width:0}.ag-log em{font-style:normal;color:#8a6a66;font-size:.8rem}

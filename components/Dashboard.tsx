@@ -170,7 +170,7 @@ function Card({ title, hint, children, wide }: { title: string; hint?: string; c
 
 export default function Dashboard() {
   const [pw, setPw] = useState(""); const [days, setDays] = useState(30);
-  const [view, setView] = useState<"overview" | "mails">("overview");
+  const [view, setView] = useState<"overview" | "mails" | "agents">("overview");
   const [data, setData] = useState<Data | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
 
   const reqId = useRef(0);
@@ -254,9 +254,10 @@ export default function Dashboard() {
       <nav className="db-tabs" aria-label="Onderdelen">
         <button aria-pressed={view === "overview"} onClick={() => setView("overview")}>📊 Overzicht</button>
         <button aria-pressed={view === "mails"} onClick={() => setView("mails")}>📬 Mails{data.mail2?.mails?.length ? ` (${data.mail2.mails.length})` : ""}</button>
+        <button aria-pressed={view === "agents"} onClick={() => setView("agents")}>🤖 Agents{(() => { const n = ((data as any).agents?.items || []).filter((i: any) => i.status === "klaar").length; return n ? ` (${n})` : ""; })()}</button>
       </nav>
 
-      {view === "mails" ? <MailCenter m2={data.mail2} mails={data.mails || []} subs={data.subs} /> : <>
+      {view === "agents" ? <Agents a={(data as any).agents} pw={pw} reload={() => load(pw, days, true)} /> : view === "mails" ? <MailCenter m2={data.mail2} mails={data.mails || []} subs={data.subs} /> : <>
 
       {(() => {
         const tbs = ((data as unknown as { tables?: Record<string, { open: number; paid: number; guests?: number; pending: number; waitlist: number }> }).tables ?? {});
@@ -775,4 +776,77 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
     </div>
 
   </>);
+}
+
+/* ── Agents (own tab): what each agent does, and everything waiting for Boanna's yes ───────────── */
+const PLATFORM: Record<string, string> = { facebook: "Facebook", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", intern: "Intern", mail: "Mail" };
+const ITEM_STATUS: Record<string, string> = { klaar: "Wacht op jou", goedgekeurd: "Goedgekeurd, wordt geplaatst", geplaatst: "Geplaatst", afgewezen: "Afgewezen", gedaan: "Zelf gedaan" };
+
+export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => void }) {
+  const [busy, setBusy] = useState<Record<number, string>>({});
+  const [edits, setEdits] = useState<Record<number, string>>({});
+  const [copied, setCopied] = useState<number | null>(null);
+  if (!a) return <div className="db-advice db-partners"><p>Even laden… lukt het niet, ververs dan het dashboard.</p></div>;
+  const agents: any[] = a.agents || []; const items: any[] = a.items || [];
+  const byKey = new Map(agents.map((g) => [g.key, g]));
+  const waiting = items.filter((i) => i.status === "klaar");
+  const done = items.filter((i) => i.status !== "klaar");
+  async function act(id: number, action: string) {
+    if (busy[id]) return; // never twice
+    setBusy((b) => ({ ...b, [id]: action }));
+    await fetch("/api/dashboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, agent: { id, action, body: edits[id] } }) }).catch(() => null);
+    reload();
+    setBusy((b) => { const c = { ...b }; delete c[id]; return c; });
+  }
+  async function copy(i: any) {
+    try { await navigator.clipboard.writeText(edits[i.id] ?? i.body); setCopied(i.id); setTimeout(() => setCopied(null), 1800); } catch {}
+  }
+  const dt = (x?: string) => x ? new Date(x).toLocaleString("nl-NL", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }) : "";
+  return (
+    <div className="ag">
+      <section className="db-card wide">
+        <h3>Wacht op jou {waiting.length ? `(${waiting.length})` : ""}</h3>
+        <p className="db-hint">Alles wat de agents klaarzetten komt hier. Niets gaat naar buiten zonder jouw goedkeuring.</p>
+        {!waiting.length && <p className="ag-empty">Alles is bij ☕ Er staat niets klaar.</p>}
+        {waiting.map((i) => { const g = byKey.get(i.agent); return (
+          <article className="ag-item" key={i.id}>
+            <div className="ag-item-h"><span>{g?.emoji} {g?.name}</span><b className="ag-chip">{PLATFORM[i.platform] ?? i.platform}</b>{i.plan_at && <em>gepland {dt(i.plan_at)}</em>}</div>
+            {i.title && <h4>{i.title}</h4>}
+            <div className="ag-body">
+              {i.image_url && <img src={i.image_url} alt="" loading="lazy" />}
+              <textarea value={edits[i.id] ?? i.body} onChange={(e) => setEdits((x) => ({ ...x, [i.id]: e.target.value }))} rows={8} aria-label="Tekst" />
+            </div>
+            {i.target_url && <p className="ag-link">Bij: <a href={i.target_url} target="_blank" rel="noopener">{i.target_url}</a></p>}
+            <div className="ag-btns">
+              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.platform === "whatsapp" ? "✓ Goed zo" : "✓ Goedkeuren en plaatsen"}</button>
+              <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
+              <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>
+              <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Afwijzen"}</button>
+            </div>
+          </article>
+        ); })}
+      </section>
+
+      <section className="db-card wide">
+        <h3>Je agents</h3>
+        <p className="db-hint">Wat elke agent doet, wat hij wel en niet mag, en wanneer hij werkt.</p>
+        <div className="ag-grid">
+          {agents.map((g) => (
+            <div className={`ag-agent s-${String(g.status).replace(/\s+/g, "-")}`} key={g.key}>
+              <div className="ag-agent-h"><span className="ag-emoji">{g.emoji}</span><div><b>{g.name}</b><small>{g.schedule}</small></div><i className="ag-chip">{g.status}</i></div>
+              <p>{g.concept}</p>
+              {g.can_do && <p className="ag-yes">✓ {g.can_do}</p>}
+              {g.cannot_do && <p className="ag-not">✕ {g.cannot_do}</p>}
+              {g.last_run_at && <p className="ag-last">Laatst: {dt(g.last_run_at)}{g.last_note ? ` · ${g.last_note}` : ""}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {done.length > 0 && <section className="db-card wide">
+        <h3>Afgelopen 2 weken</h3>
+        <ul className="ag-log">{done.map((i) => <li key={i.id}><span>{byKey.get(i.agent)?.emoji} {i.title || i.body.slice(0, 60)}</span><b className="ag-chip">{PLATFORM[i.platform] ?? i.platform}</b><em>{ITEM_STATUS[i.status] ?? i.status}{i.posted_url ? <> · <a href={i.posted_url} target="_blank" rel="noopener">bekijk</a></> : null} · {dt(i.posted_at || i.decided_at || i.created_at)}</em></li>)}</ul>
+      </section>}
+    </div>
+  );
 }
