@@ -1,4 +1,4 @@
-import { dict, EVENTS, baseUrl, absUrl, ROUTES, SITE_NAME, INSTAGRAM, PRICE_EUR, BOANNA_SOCIALS, type Lang } from "@/lib/site";
+import { dict, EVENTS, baseUrl, absUrl, ROUTES, SITE_NAME, INSTAGRAM, TIKTOK, PRICE_EUR, BOANNA_SOCIALS, type Lang } from "@/lib/site";
 
 /** Structured data for Google and AI answer engines: Organization, Person (host), Events, FAQ. */
 export default function JsonLd({ lang }: { lang: Lang }) {
@@ -16,7 +16,7 @@ export default function JsonLd({ lang }: { lang: Lang }) {
     description: t.meta_desc,
     areaServed: { "@type": "City", name: "Amsterdam" },
     founder: { "@id": `${SITE_URL}/#boanna` },
-    sameAs: [`https://www.instagram.com/${INSTAGRAM}`],
+    sameAs: [`https://www.instagram.com/${INSTAGRAM}`, TIKTOK],
     knowsAbout: ["women's meetups in Amsterdam", "making friends in Amsterdam", "hidden spots in Amsterdam", "cosy cafés in Amsterdam", "koffiemeetups voor vrouwen"],
   };
   const person = {

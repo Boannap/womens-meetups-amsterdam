@@ -20,6 +20,7 @@ export type MeetupEvent = {
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://womensmeetupsinamsterdam.nl").replace(/\/$/, "");
 export const SITE_NAME = "Women's Meetups in Amsterdam";
 export const INSTAGRAM = "womensmeetupsinamsterdam";
+export const TIKTOK = "https://www.tiktok.com/@womensmeetupsinamsterdam";
 export const COMMUNITY = "https://www.facebook.com/groups/womensmeetupsamsterdam";
 /** WhatsApp community invite link (Announcements + groups). Empty = WhatsApp button hidden. */
 export const WHATSAPP = "https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez";

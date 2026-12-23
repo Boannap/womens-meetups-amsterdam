@@ -330,7 +330,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
   const card = (bg: string, inner: string) => `<div style="background:${bg};border-radius:20px;padding:18px 16px 8px;margin:10px 0 6px">${inner}</div>`;
   const grid = (photos: string[], href: string) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 12px"><tr>${photos.slice(0, 3).map((src) => `<td width="33%" style="padding:0 3px"><a href="${href}"><img src="${src}" width="160" alt="" style="display:block;width:100%;height:auto;border-radius:12px"></a></td>`).join("")}</tr></table>`;
   const igMe = "https://www.instagram.com/boannap", igWm = "https://www.instagram.com/womensmeetupsinamsterdam";
-  const fb = `${d.base}/go/community?m=newsletter`, li = "https://www.linkedin.com/company/147034006/";
+  const fb = `${d.base}/go/community?m=newsletter`, li = "https://www.linkedin.com/company/147034006/", tt = "https://www.tiktok.com/@womensmeetupsinamsterdam";
   const linkBtn = (href: string, t: string) => `<a href="${href}" style="display:inline-block;background:${C.pink};color:${C.wine};${sans};font-weight:700;font-size:14px;text-decoration:none;padding:9px 18px;border-radius:999px;margin:0 6px 6px 0">${t}</a>`;
   const body = [
     i.hero ? `<img src="${i.hero}" width="496" alt="" style="display:block;width:100%;height:auto;border-radius:18px;margin:0 0 18px">` : "",
@@ -387,7 +387,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
 ${linkBtn(T(fb, "community"), nl ? "Word lid van de community" : "Join the community")}</div>`,
     i.extra ? p(i.extra) : "",
     `<p style="margin:14px 0 4px;font-size:14px;color:${C.soft}">${nl ? "Volg ons ook hier:" : "Follow us here too:"}</p>`,
-    `<p style="margin:0 0 6px">${linkBtn(T(igWm, "f-ig"), "Instagram")}${linkBtn(T(igMe, "f-boanna"), nl ? "Boanna op Instagram" : "Boanna on Instagram")}${linkBtn(T(fb, "f-fb"), "Facebook")}${linkBtn(T(li, "f-linkedin"), "LinkedIn")}</p>`,
+    `<p style="margin:0 0 6px">${linkBtn(T(igWm, "f-ig"), "Instagram")}${linkBtn(T(igMe, "f-boanna"), nl ? "Boanna op Instagram" : "Boanna on Instagram")}${linkBtn(T(fb, "f-fb"), "Facebook")}${linkBtn(T(tt, "f-tiktok"), "TikTok")}${linkBtn(T(li, "f-linkedin"), "LinkedIn")}</p>`,
     i.me ? `<table cellpadding="0" cellspacing="0" role="presentation" style="margin:18px 0 0"><tr><td width="64" valign="top"><a href="${T(igMe, "boanna-photo")}"><img src="${i.me.photo}" width="56" height="70" alt="" style="display:block;width:56px;height:70px;object-fit:cover;border-radius:10px"></a></td><td valign="middle" style="font-size:13px;line-height:1.45;color:${C.soft};padding-left:6px">${i.me.text}<br><a href="${T(igMe, "boanna")}" style="color:${C.wine};font-weight:700">${nl ? "Volg Boanna op Instagram" : "Follow Boanna on Instagram"} @boannap</a></td></tr></table>` : "",
     `<p style="margin:18px 0 0;font-size:13px;color:${C.soft}">${nl ? "Liever geen Sunday Sips meer?" : "Rather not get Sunday Sips?"} <a href="${d.unsub}" style="color:${C.soft}">${nl ? "Uitschrijven" : "Unsubscribe"}</a></p>`,
   ].join("\n");

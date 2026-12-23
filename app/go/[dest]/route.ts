@@ -7,6 +7,7 @@ const DEST: Record<string, (base: string, c: string | null) => string> = {
   community: () => COMMUNITY,
   whatsapp: (b) => WHATSAPP || `${b}/community`,
   instagram: () => "https://www.instagram.com/womensmeetupsinamsterdam",
+  tiktok: () => "https://www.tiktok.com/@womensmeetupsinamsterdam",
   founder: () => "https://www.instagram.com/boannap",
   book: (b, c) => `${b}/${c ? `?code=${encodeURIComponent(c)}` : ""}#join`,
   home: (b) => b,
@@ -25,7 +26,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ dest: st
   let label = DEST[dest] ? dest : "home";
   if (dest === "link") {
     const raw = u.searchParams.get("u") || "";
-    const ok = /^mailto:(hello@womensmeetupsinamsterdam\.com)?\?/i.test(raw) || /^https:\/\/((www\.)?instagram\.com|(www\.)?facebook\.com|(www\.)?linkedin\.com|womensmeetupsinamsterdam\.(nl|com)|(www\.)?annethalea\.com|apps\.apple\.com|chat\.whatsapp\.com)(\/|$)/i.test(raw);
+    const ok = /^mailto:(hello@womensmeetupsinamsterdam\.com)?\?/i.test(raw) || /^https:\/\/((www\.)?instagram\.com|(www\.)?facebook\.com|(www\.)?linkedin\.com|(www\.)?tiktok\.com|womensmeetupsinamsterdam\.(nl|com)|(www\.)?annethalea\.com|apps\.apple\.com|chat\.whatsapp\.com)(\/|$)/i.test(raw);
     to = ok ? raw : base;
     label = (u.searchParams.get("l") || "link").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
   }
