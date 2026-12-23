@@ -816,11 +816,12 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
               {i.image_url && <img src={i.image_url} alt="" loading="lazy" />}
               <textarea value={edits[i.id] ?? i.body} onChange={(e) => setEdits((x) => ({ ...x, [i.id]: e.target.value }))} rows={8} aria-label="Tekst" />
             </div>
+            {i.note && i.status === "klaar" && <p className="ag-link">{i.note}</p>}
             {i.target_url && <p className="ag-link">Bij: <a href={i.target_url} target="_blank" rel="noopener">{i.target_url}</a></p>}
             <div className="ag-btns">
-              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.platform === "whatsapp" ? "✓ Goed zo" : "✓ Goedkeuren en plaatsen"}</button>
+              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "whatsapp" ? "✓ Zelf geplakt" : "✓ Goedkeuren en plaatsen"}</button>
               <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
-              <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>
+              {i.kind !== "whatsapp" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
               <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Afwijzen"}</button>
             </div>
           </article>
