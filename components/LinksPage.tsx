@@ -81,7 +81,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
     <main className="lk" lang={lang}>
       <div className="lk-bg" aria-hidden="true"><i /><i /><i /></div>
       <div className="lk-wrap">
-        <div className="lk-avatar"><img src="/mail/news/2026-12-20-cards.jpg" alt={nl ? "Koffie en vragenkaartjes bij onze eerste meetup" : "Coffee and question cards at our first meetup"} width={120} height={120} /></div>
+        <div className="lk-avatar"><img src="/meetups/links-hero.jpg" alt={nl ? "Zes meiden aan één tafel aan de gracht" : "Six women at one table by the canal"} width={120} height={120} /></div>
         <p className="lk-logo"><b>women&apos;s meetups</b> <i>in Amsterdam</i></p>
         <p className="lk-sub">{nl ? "Zes meiden aan één tafel. Koffie, goede gesprekken en nieuwe vriendinnen ☕" : "Six women at one table. Coffee, good conversations and new friends ☕"}</p>
         <nav className="lk-soc" aria-label={nl ? "Socials" : "Socials"}>
