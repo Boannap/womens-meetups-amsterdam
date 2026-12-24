@@ -589,7 +589,7 @@ function PhotoInbox({ pw }: { pw: string }) {
 
 const MAIL_KINDS: Record<string, string> = {
   confirm: "Bevestiging na betaling", waitlist: "Wachtlijst-bevestiging", reminder: "Herinnering 1 week voor", details: "Café-details (2 dagen voor)",
-  morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst", newsletter: "Sunday Sips (nieuwsbrief)",
+  morning: "Goedemorgen-mail", review: "Review (dag erna)", paynudge: "Betaalherinnering", leadnudge: "Formulier afmaken", gift: "Kortingscode (cadeau)", codereminder: "Code: laatste stap", welcome: "Welkomstmail maillijst", newsletter: "Sunday Sips (nieuwsbrief)", persoonlijk: "Persoonlijk berichtje (Mail-agent)",
 };
 const NEWS_LINKS: Record<string, string> = { book: "Plek boeken", video: "Video / reel", review: "Review", cafetip: "Café-tip", story: "Meetup-verhaal", share: "Doorsturen naar vriendin", community: "Facebook-community", whatsapp: "WhatsApp-community", collab: "Collab (Anne Thaléa)", "collab-img": "Collab-foto", "ig-photos": "Instagram-foto's", "ig-link": "Instagram-link", "f-ig": "Instagram (onderaan)", "f-boanna": "Boanna (onderaan)", "f-fb": "Facebook (onderaan)", "f-linkedin": "LinkedIn", boanna: "Volg Boanna", "boanna-photo": "Foto Boanna", tip2: "Tip 2", tip3: "Tip 3" };
 function NewsStats({ news }: { news: any }) {
@@ -832,6 +832,7 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
                 <article className="ag-item" key={i.id}>
             <div className="ag-item-h"><span>{g?.emoji} {g?.name}</span><b className="ag-chip">{PLATFORM[i.platform] ?? i.platform}</b>{i.plan_at && <em>gepland {dt(i.plan_at)}</em>}</div>
             {i.title && <h4>{i.title}</h4>}
+            {i.kind === "mail" && i.mail_to && <p className="ag-link">Aan: {i.mail_name} &lt;{i.mail_to}&gt;{i.mail_subject ? <> · Onderwerp: <b>{i.mail_subject}</b></> : null}</p>}
             <div className="ag-body">
               {i.image_url && <img src={i.image_url} alt="" loading="lazy" />}
               <textarea value={edits[i.id] ?? i.body} onChange={(e) => setEdits((x) => ({ ...x, [i.id]: e.target.value }))} rows={8} aria-label="Tekst" />
@@ -839,9 +840,9 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
             {i.note && i.status === "klaar" && <p className="ag-link">{i.note}</p>}
             {i.target_url && <p className="ag-link">Bij: <a href={i.target_url} target="_blank" rel="noopener">{i.target_url}</a></p>}
             <div className="ag-btns">
-              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "info" ? "✓ Gelezen" : i.kind === "whatsapp" || i.kind === "zelf" ? "✓ Zelf gedaan" : "✓ Goedkeuren en plaatsen"}</button>
+              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "mail" ? "✓ Goedkeuren en versturen" : i.kind === "info" ? "✓ Gelezen" : i.kind === "whatsapp" || i.kind === "zelf" ? "✓ Zelf gedaan" : "✓ Goedkeuren en plaatsen"}</button>
               <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
-              {i.kind !== "whatsapp" && i.kind !== "zelf" && i.kind !== "info" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
+              {i.kind !== "whatsapp" && i.kind !== "zelf" && i.kind !== "info" && i.kind !== "mail" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
               <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Afwijzen"}</button>
             </div>
           </article>

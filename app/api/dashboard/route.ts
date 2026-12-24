@@ -1,3 +1,4 @@
+import { sendPersonal } from "@/lib/customerMail";
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supa";
 import { gsc } from "@/lib/gsc";
@@ -16,6 +17,15 @@ export async function POST(req: Request) {
   }
   if (b.agent) {
     const ok = await rpc<boolean>("dashboard_agent_action", { p_password: b.password, p_id: b.agent.id, p_action: b.agent.action, p_body: b.agent.body ?? null });
+    // A personal mail from the Mail-agent goes out right after Boanna's approval: claimed first, so a double click never sends twice.
+    if (ok && b.agent.action === "goedkeuren") {
+      const m = await rpc<{ mail_to: string; mail_name: string; mail_subject: string; mail_lang: string; body: string } | null>("dashboard_agent_mail_claim", { p_password: b.password, p_id: b.agent.id });
+      if (m?.mail_to) {
+        const sent = await sendPersonal(m).catch(() => false);
+        await rpc("dashboard_agent_mail_done", { p_password: b.password, p_id: b.agent.id, p_ok: !!sent });
+        return NextResponse.json({ ok: !!sent, sent: !!sent }, { headers: { "Cache-Control": "no-store" } });
+      }
+    }
     return NextResponse.json({ ok: !!ok }, { headers: { "Cache-Control": "no-store" } });
   }
   if (b.approve) {

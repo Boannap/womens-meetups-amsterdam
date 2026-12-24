@@ -6,7 +6,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailNewsletterWelcome, mailNewsletter, type NewsletterIssue, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailPersonal, mailNewsletterWelcome, mailNewsletter, type NewsletterIssue, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -306,4 +306,11 @@ export async function sendNewsletters() {
     await new Promise((ok) => setTimeout(ok, 600));
   }
   return sent;
+}
+
+/** One personal follow-up from the Mail-agent, sent only after Boanna approved it in her dashboard. Logged like every mail. */
+export async function sendPersonal(m: { mail_to: string; mail_name?: string | null; mail_subject?: string | null; mail_lang?: string | null; body: string }) {
+  const lang: Lang = m.mail_lang === "nl" ? "nl" : "en";
+  const subject = m.mail_subject || (lang === "nl" ? "Even een berichtje van Boanna" : "A little note from Boanna");
+  return resend(m.mail_to, subject, mailPersonal(lang, { text: m.body }), { name: m.mail_name ?? "", kind: "persoonlijk" });
 }
