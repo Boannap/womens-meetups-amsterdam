@@ -847,5 +847,6 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:22ch;line-height:1.04}
   .db-tabs button{font-size:.85rem}
 }
 
-.ag-filter{flex-wrap:wrap;margin:0 0 12px}
+
 .ag-subs{margin:8px 0}.ag-subs summary{cursor:pointer;font-weight:600;color:var(--wine)}.ag-subs ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.ag-subs li{background:#fff;border-radius:12px;padding:8px 10px;font-size:.92em;line-height:1.35}.ag-subs li b{display:block}
+.ag-group{margin-top:14px}.ag-group-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--wine)}.ag-plat{margin:10px 0 4px;font-weight:700;font-size:.85em;text-transform:uppercase;letter-spacing:.04em;color:var(--berry)}

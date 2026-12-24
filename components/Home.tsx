@@ -1,4 +1,5 @@
 import HeroCta from "./HeroCta";
+import Ab from "./Ab";
 import Quotes from "./Quotes";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -40,15 +41,15 @@ export default function Home({ lang }: { lang: Lang }) {
                     </span>
                   ))}
                 </span>
-                <span className="sub">{t.hero_h1sub}</span>
+                <span className="sub"><Ab slot="hero_sub" lang={lang} def={t.hero_h1sub} /></span>
               </h1>
-              <p className="lead">{t.hero_lead}</p>
+              <p className="lead"><Ab slot="hero_lead" lang={lang} def={t.hero_lead} /></p>
               <div className="ctas">
-                <HeroCta a={t.hero_cta1} b={t.hero_cta1_b} />
+                <HeroCta a={t.hero_cta1} lang={lang} />
                 <a href="#meetups" className="btn btn-ghost">{t.hero_cta2}</a>
               </div>
               <NextTable lang={lang} events={EVENTS} />
-              <p className="note"><Icon id="cup" style={{ color: "var(--tomato)" }} />{t.hero_note}</p>
+              <p className="note"><Icon id="cup" style={{ color: "var(--tomato)" }} /><Ab slot="hero_note" lang={lang} def={t.hero_note} /></p>
             </div>
 
             <div className="hero-art" aria-hidden="true">
