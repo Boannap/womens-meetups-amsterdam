@@ -79,7 +79,10 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 5. **💼 Work & Network:** vacatures, carrière, meedenken.
 6. **Later: groepen per interesse** (hardlopen, wijn, boekenclub, uitgaan) als er vraag naar is.
 7. **🤝 Host Team:** Boanna en helpers, niet zichtbaar voor de meiden.
-- **Meiden betrekken (altijd):** elk Announcements-bericht bevat één meedenk-moment: vragen voor de vragenkaartjes insturen, vraag van de week beantwoorden, mooiste herinneringen delen (van een meetup of uit Amsterdam), café-tips, foto/quote van hun tafel. Afwisselen. Plus bij elk bericht een poll-idee voor Boanna (Boanna vindt polls top).
+- **In Announcements kunnen de meiden NIET reageren** (alleen Boanna post). Dus daar nooit "reageer hieronder", "laat een hartje achter" of "deel het hier" vragen; stuur ze voor reacties naar ☕ Coffee & Chats (of een poll). In Coffee & Chats, Housing, Offerings, Work & Network, Dutch practice en de Facebook-community juist wel om reacties vragen.
+- **Appjes netjes opbouwen (altijd):** lege regel tussen elk blokje (aanhef, nieuws, tafels, vraag, link, afsluiting); de groet ("Fijne feestdagen!") en "Boanna 💛" elk apart onderaan, nooit alles achter elkaar.
+- **Stand van de tafels:** nooit aantal vrije plekken of aanmeldingen noemen, alleen hoeveel tafels er al zijn (betaald / 6, naar boven, max 4; 1 = "de eerste tafel is er al").
+- **Meiden betrekken (altijd):** elk Announcements-bericht bevat één meedenk-moment (met de oproep om het in Coffee & Chats te delen): vragen voor de vragenkaartjes insturen, vraag van de week beantwoorden, mooiste herinneringen delen (van een meetup of uit Amsterdam), café-tips, foto/quote van hun tafel. Afwisselen. Plus bij elk bericht een poll-idee voor Boanna (Boanna vindt polls top).
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 - **Facebook-community levend houden:** bij elk Announcements-bericht ook een Facebook-versie (iets uitgebreider, eindigt met een open vraag, foto-suggestie, geen hashtags).
 - **Op de nieuwsbriefdag** (meestal donderdag) delen de community-berichten de tips, vraag van de week en lopende kortingen/collabs uit de nieuwsbrief.
