@@ -796,11 +796,14 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
   const [busy, setBusy] = useState<Record<number, string>>({});
   const [edits, setEdits] = useState<Record<number, string>>({});
   const [copied, setCopied] = useState<number | null>(null);
+  const [pf, setPf] = useState<string>("alle");
   if (!a) return <div className="db-advice db-partners"><p>Even laden… lukt het niet, ververs dan het dashboard.</p></div>;
   const agents: any[] = a.agents || []; const items: any[] = a.items || [];
   const byKey = new Map(agents.map((g) => [g.key, g]));
-  const waiting = items.filter((i) => i.status === "klaar");
-  const done = items.filter((i) => i.status !== "klaar");
+  const plats = Array.from(new Set(items.map((i) => i.platform).filter(Boolean))) as string[];
+  const shown = pf === "alle" ? items : items.filter((i) => i.platform === pf);
+  const waiting = shown.filter((i) => i.status === "klaar");
+  const done = shown.filter((i) => i.status !== "klaar");
   async function act(id: number, action: string) {
     if (busy[id]) return; // never twice
     setBusy((b) => ({ ...b, [id]: action }));
@@ -814,6 +817,9 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
   const dt = (x?: string) => x ? new Date(x).toLocaleString("nl-NL", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }) : "";
   return (
     <div className="ag">
+      {plats.length > 1 && <div className="db-days ag-filter" role="group" aria-label="Per platform">
+        {["alle", ...plats].map((p) => <button key={p} aria-pressed={pf === p} onClick={() => setPf(p)}>{p === "alle" ? "Alles" : PLATFORM[p] ?? p}{(() => { const n = items.filter((i) => i.status === "klaar" && (p === "alle" || i.platform === p)).length; return n ? ` (${n})` : ""; })()}</button>)}
+      </div>}
       <section className="db-card wide">
         <h3>Wacht op jou {waiting.length ? `(${waiting.length})` : ""}</h3>
         <p className="db-hint">Alles wat de agents klaarzetten komt hier. Niets gaat naar buiten zonder jouw goedkeuring.</p>

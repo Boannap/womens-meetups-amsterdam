@@ -846,3 +846,5 @@ h2.title{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:22ch;line-height:1.04}
   .db-head{gap:10px;margin-bottom:14px}.db-head h1{font-size:2rem}.db-head p{font-size:.85rem}
   .db-tabs button{font-size:.85rem}
 }
+
+.ag-filter{flex-wrap:wrap;margin:0 0 12px}
