@@ -835,9 +835,9 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
             {i.note && i.status === "klaar" && <p className="ag-link">{i.note}</p>}
             {i.target_url && <p className="ag-link">Bij: <a href={i.target_url} target="_blank" rel="noopener">{i.target_url}</a></p>}
             <div className="ag-btns">
-              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "whatsapp" || i.kind === "zelf" ? "✓ Zelf geplaatst" : "✓ Goedkeuren en plaatsen"}</button>
+              <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "goedkeuren")}>{busy[i.id] === "goedkeuren" ? "even laden…" : i.kind === "info" ? "✓ Gelezen" : i.kind === "whatsapp" || i.kind === "zelf" ? "✓ Zelf gedaan" : "✓ Goedkeuren en plaatsen"}</button>
               <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
-              {i.kind !== "whatsapp" && i.kind !== "zelf" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
+              {i.kind !== "whatsapp" && i.kind !== "zelf" && i.kind !== "info" && <button disabled={!!busy[i.id]} onClick={() => act(i.id, "gedaan")}>{busy[i.id] === "gedaan" ? "even laden…" : "Zelf geplaatst"}</button>}
               <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Afwijzen"}</button>
             </div>
           </article>
@@ -854,6 +854,7 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
               <p>{g.concept}</p>
               {g.can_do && <p className="ag-yes">✓ {g.can_do}</p>}
               {g.cannot_do && <p className="ag-not">✕ {g.cannot_do}</p>}
+              {Array.isArray(g.subs) && g.subs.length > 0 && <details className="ag-subs"><summary>Bekijk de {g.subs.length} onderdelen</summary><ul>{g.subs.map((x: any) => <li key={x.n}><b>{x.e} {x.n}</b> {x.t}</li>)}</ul></details>}
               {g.last_run_at && <p className="ag-last">Laatst: {dt(g.last_run_at)}{g.last_note ? ` · ${g.last_note}` : ""}</p>}
             </div>
           ))}
