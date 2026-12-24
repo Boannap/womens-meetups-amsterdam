@@ -92,3 +92,15 @@ Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetu
 
 ## Embed voor andere sites
 - Ticket-widget: <div class="wma-tickets" data-lang="nl" data-src="naam"></div> + <script src="https://womensmeetupsinamsterdam.nl/embed.js" async></script>. Pagina /embed en /nl/embed, ?src= komt als utm_campaign (utm_source=embed) binnen, ?date= kiest de datum in het formulier.
+
+## Agents (team, afgesproken 24 dec 2026)
+Elke nieuwe taak die Boanna geeft, deel je altijd in bij de juiste agent. Is het iets dat terugkomt, dan wordt het een onderdeel van die agent: zet het in de opdracht van zijn geplande taak, voeg het toe aan `private.agents.subs` (uitklapbare onderdelen in het dashboard, tabblad Agents) en geef de geplande taak de naam "<emoji> <Agent> · <wat> (<wanneer>)". Geen losse taken zonder agent. Wat de agent klaarzet, komt in `private.agent_items` met de juiste `agent` en `platform`.
+- 📱 **Social media** (`social`): posts voor Facebook, LinkedIn, Instagram en TikTok, elk in eigen stijl; Facebook/LinkedIn plaatsen na goedkeuring; reacties beantwoorden.
+- 💌 **Mail** (`mail`): deelnemersmails, Sunday Sips, persoonlijke opvolging (alleen na klik "Goedkeuren en versturen"), later de inbox van hello@.
+- 🫶 **Community** (`whatsapp`): alle WhatsApp-groepen (Announcements, Coffee & Chats, Housing, Offerings, Work & Network, Dutch practice) en de Facebook-community.
+- 🪑 **Tafels** (`tafels`): aanmeldingen van site, Eventbrite, Luma, Weeknights en Hipsy tellen, bijna-vol-waarschuwing, Luma-feedbackmail automatisch inplannen.
+- 📈 **Cijfers** (`cijfers`): weekoverzicht op maandag.
+- 🤝 **Collabs** (`collabs`): acties die aflopen, bedankjes en DM's aan partners.
+- 🎯 **Conversie** (`conversie`): trechter, bronnen, mails, zelf A/B-tests op de hero-teksten (`public.experiments`), grotere ideeën na Boanna's ja.
+- 🎨 **Portfolio**: Boanna's eigen portfolio, boekhouding en Complimentenmakers. Hoort niet bij Women's Meetups en niet in dit dashboard.
+Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste bestaande) en vraag het kort.
