@@ -526,7 +526,7 @@ export function mailQuizNudge(lang: Lang, d: { name: string; link: string; hot?:
 // Personal follow-up written by the Mail-agent and approved by Boanna in her dashboard (one mail per click, never automatic).
 export function mailPersonal(lang: Lang, d: { text: string; preheader?: string }) {
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const link = (s: string) => s.replace(/(https:\/\/womensmeetupsinamsterdam\.(?:nl|com)[^\s<]*)/g, `<a href="$1" style="color:${C.tomato};white-space:nowrap">$1</a>`);
+  const link = (s: string) => s.replace(/(https:\/\/womensmeetupsinamsterdam\.(?:nl|com)[^\s<]*)/g, `<a href="$1" style="color:${C.tomato};white-space:nowrap;font-size:13.5px">$1</a>`);
   const body = d.text.trim().split(/\n{2,}/).map((para) => p(link(esc(para)).replace(/\n/g, "<br>"))).join("\n");
   return layout(lang, d.preheader ?? d.text.slice(0, 90), body, false, "persoonlijk");
 }
