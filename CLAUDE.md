@@ -116,6 +116,13 @@ Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
   Boanna 💛
   ```
 - **Leden privé appen mag wel (afgesproken 27 dec 2026):** het werkt goed (leuke, uitgebreide antwoorden). Houd het licht en vrijblijvend ("hoeft natuurlijk niet"), want stille/introverte meiden mogen ook gewoon meelezen. Antwoorden altijd opslaan in `private.community_members`. Elke persoonlijke reactie aan een lid bevat altijd de websitelink (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN) en Instagram (https://instagram.com/womensmeetupsinamsterdam), elk op een eigen regel, met een korte uitleg wat we doen met de tafels.
+- **Stijl persoonlijke reactie op antwoorden (goedgekeurd 28 dec 2026):** in haar taal, opbouw:
+  1. "Hey girl! / Hee girl!" + bedankje met haar naam 💕
+  2. Haar hobby's/interesses letterlijk benoemen en zeggen dat je haar matcht met meiden die dezelfde dingen leuk vinden (plus haar speciale wens, bv. taal) ✨
+  3. Subtiel uitleggen hoe het werkt, in één zin: korte quiz over je vibe, ik match je met vijf andere vrouwen die bij je passen, samen aan één tafel in een knus café in Amsterdam 🥰 (geen verkooppraat)
+  4. "Have a peek here:" + website (.com/.nl) en Instagram, elk op eigen regel
+  5. Iets persoonlijks over haar situatie (rooster, verhuizen, skiën), geen druk
+  6. "Love, and see you at the table soon," / "Liefs en tot snel aan tafel," + "Boanna 💛"
 - **Ideeën van Boanna:** alles wat ze in de chat gooit voor de community (tips, nieuwtjes, kortingen, foto's) direct opslaan in `private.community_ideas` (kind, text). De geplande berichten verwerken die en zetten `used_at`.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
