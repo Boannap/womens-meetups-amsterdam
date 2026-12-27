@@ -114,7 +114,7 @@ Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
   Love,
   Boanna 💛
   ```
-- **Bestaande leden nooit ongevraagd privé appen (afgesproken 27 dec 2026):** iemand ging uit de community na een privé-appje met vragen. Wil Boanna meer weten over de leden, dan luchtig in de groep (poll, vraag van de week); wie stil wil meelezen, mag dat.
+- **Leden privé appen mag wel (afgesproken 27 dec 2026):** het werkt goed (leuke, uitgebreide antwoorden). Houd het licht en vrijblijvend ("hoeft natuurlijk niet"), want stille/introverte meiden mogen ook gewoon meelezen. Antwoorden altijd opslaan in `private.community_members`.
 - **Ideeën van Boanna:** alles wat ze in de chat gooit voor de community (tips, nieuwtjes, kortingen, foto's) direct opslaan in `private.community_ideas` (kind, text). De geplande berichten verwerken die en zetten `used_at`.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
