@@ -5,6 +5,13 @@ import { planTables, toGuest, LANG_NL } from "@/lib/tables";
 import { useEffect, useRef, useState } from "react";
 import { partnerMail, partnerMailText } from "@/lib/partnerMail";
 
+/** Opens a new mail in Gmail, sent from hello@ (Boanna's Women's Meetups inbox). */
+const gmail = (o: { to?: string; bcc?: string; su?: string; body?: string }) =>
+  "https://mail.google.com/mail/?authuser=" + encodeURIComponent("hello@womensmeetupsinamsterdam.com") + "&view=cm&fs=1" +
+  (o.to ? "&to=" + encodeURIComponent(o.to) : "") + (o.bcc ? "&bcc=" + encodeURIComponent(o.bcc) : "") +
+  (o.su ? "&su=" + encodeURIComponent(o.su) : "") + (o.body ? "&body=" + encodeURIComponent(o.body) : "");
+
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Data = any;
 
@@ -371,7 +378,7 @@ export default function Dashboard() {
         <div className="db-advice db-partners">
           <h3>Eerst mailen bij nieuwe data ⏳</h3>
           <p className="db-hint">Deze meiden stonden op de wachtlijst en kregen geen plek. Zodra je nieuwe data online zet, mail je hen als eerste.</p>
-          <p>{data.priority.length} meiden · <a className="db-toggle" href={`mailto:?bcc=${data.priority.map((p: any) => p.email).join(",")}&subject=${encodeURIComponent("Nieuwe data! Jij hoort het als eerste ☕")}&body=${encodeURIComponent("Hoi!\n\nJe stond op de wachtlijst, dus jij hoort het als eerste: de nieuwe data staan online. Kies je tafel via womensmeetupsinamsterdam.com voordat we ze op Instagram zetten.\n\nLiefs,\nBoanna")}`}>Open mail (BCC) ✉️</a></p>
+          <p>{data.priority.length} meiden · <a className="db-toggle" href={gmail({ bcc: data.priority.map((p: any) => p.email).join(","), su: "Nieuwe data! Jij hoort het als eerste ☕", body: "Hoi!\n\nJe stond op de wachtlijst, dus jij hoort het als eerste: de nieuwe data staan online. Kies je tafel via womensmeetupsinamsterdam.com voordat we ze op Instagram zetten.\n\nLiefs,\nBoanna" })} target="_blank" rel="noopener">Open mail (BCC) ✉️</a></p>
           <small>{data.priority.map((p: any) => `${p.name} (${p.event_id})`).join(" · ")}</small>
         </div>
       )}
@@ -401,7 +408,7 @@ export default function Dashboard() {
               <li key={c.id}>
                 <b>{c.name}</b> · {TOPIC_NAMES[c.topic] ?? c.topic} <small>({new Date(c.created_at).toLocaleDateString("nl-NL")}{c.lang === "en" ? ", Engels" : ""})</small><br />
                 <em>&ldquo;{c.message}&rdquo;</em><br />
-                <a className="db-toggle" href={`mailto:${c.email}?subject=${encodeURIComponent(c.lang === "en" ? "Re: your message to Women's Meetups" : "Re: je bericht aan Women's Meetups")}`}>Beantwoorden ({c.email})</a>
+                <a className="db-toggle" href={gmail({ to: c.email, su: c.lang === "en" ? "Re: your message to Women's Meetups" : "Re: je bericht aan Women's Meetups", body: `\n\n\n> ${String(c.message ?? "").split("\n").join("\n> ")}` })} target="_blank" rel="noopener">Beantwoorden ({c.email})</a>
               </li>
             ))}
           </ul>
@@ -415,9 +422,9 @@ export default function Dashboard() {
             {data.partners.map((p: any) => (
               <li key={p.id}>
                 <b>{p.cafe}</b>{p.neighbourhood ? ` · ${p.neighbourhood}` : ""} · {PKG_NAMES[p.package] ?? p.package} <small>({new Date(p.created_at).toLocaleDateString("nl-NL")})</small><br />
-                {p.contact} · <a href={`mailto:${p.email}`}>{p.email}</a>{p.phone ? ` · ${p.phone}` : ""}{p.link ? <> · <a href={p.link.startsWith("http") ? p.link : `https://${p.link}`} target="_blank" rel="noopener">{p.link}</a></> : null}
+                {p.contact} · <a href={gmail({ to: p.email })} target="_blank" rel="noopener">{p.email}</a>{p.phone ? ` · ${p.phone}` : ""}{p.link ? <> · <a href={p.link.startsWith("http") ? p.link : `https://${p.link}`} target="_blank" rel="noopener">{p.link}</a></> : null}
                 {p.message && <><br /><em>&ldquo;{p.message}&rdquo;</em></>}
-                <br /><a className="db-toggle" href={`mailto:${p.email}?subject=${encodeURIComponent(partnerMail(p.lang === "en" ? "en" : "nl").subject)}&body=${encodeURIComponent(partnerMailText(p.lang === "en" ? "en" : "nl", p.contact))}`}>Open mail met prijzen ✉️</a>
+                <br /><a className="db-toggle" href={gmail({ to: p.email, su: partnerMail(p.lang === "en" ? "en" : "nl").subject, body: partnerMailText(p.lang === "en" ? "en" : "nl", p.contact) })} target="_blank" rel="noopener">Open mail met prijzen ✉️</a>
               </li>
             ))}
           </ul>
@@ -658,7 +665,7 @@ function MailLog({ mails, subs }: { mails: any[]; subs?: any }) {
         <ul className="db-list">
           {shown.map((m, i) => (
             <li key={i}>
-              <b>{m.name || "(geen naam)"}</b> · <a href={`mailto:${m.email}`}>{m.email}</a><br />
+              <b>{m.name || "(geen naam)"}</b> · <a href={gmail({ to: m.email })} target="_blank" rel="noopener">{m.email}</a><br />
               <small>{dt(m.at)} · <b>{MAIL_KINDS[m.kind] ?? m.kind}</b>{m.ref ? ` · ${ref(m.ref)}` : ""}{m.subject ? ` · ${m.subject}` : ""}</small>
             </li>
           ))}
@@ -724,7 +731,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
       <div className="db-advice mc-attn">
         <h3>Even aandacht 👀</h3>
         <ul>
-          {bad.map((m, i) => <li key={"b" + i}><b>{m.name || m.email}</b> · {MAIL_KINDS[m.kind] ?? m.kind} is <b>niet aangekomen</b> ({STATUS[m.status]?.[0] ?? m.status}). Klopt het e-mailadres <a href={`mailto:${m.email}`}>{m.email}</a>? Stuur haar anders even een appje.</li>)}
+          {bad.map((m, i) => <li key={"b" + i}><b>{m.name || m.email}</b> · {MAIL_KINDS[m.kind] ?? m.kind} is <b>niet aangekomen</b> ({STATUS[m.status]?.[0] ?? m.status}). Klopt het e-mailadres <a href={gmail({ to: m.email })} target="_blank" rel="noopener">{m.email}</a>? Stuur haar anders even een appje.</li>)}
           {stuck.slice(0, 8).map((m, i) => <li key={"s" + i}><b>{m.name || m.email}</b> kreeg {dt(m.at)} de laatste {(MAIL_KINDS[m.kind] ?? m.kind).toLowerCase()}, maar deed daarna niets. Er gaat geen herinnering meer; misschien een persoonlijk berichtje?</li>)}
         </ul>
       </div>
@@ -769,7 +776,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
             return (<li key={i}>
               {head && <div className="mc-day">{d}</div>}
               <div className="mc-row">
-                <div className="mc-who"><b>{m.name || "(geen naam)"}</b> <a href={`mailto:${m.email}`}>{m.email}</a></div>
+                <div className="mc-who"><b>{m.name || "(geen naam)"}</b> <a href={gmail({ to: m.email })} target="_blank" rel="noopener">{m.email}</a></div>
                 <div className="mc-what">{new Date(m.at).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" })} · <b>{MAIL_KINDS[m.kind] ?? m.kind}</b>{m.subject ? ` · ${m.subject}` : ""}</div>
                 <div className="mc-chips">
                   {st ? chip(st[0], st[1]) : chip("Status nog onbekend", "#8a7f79")}
