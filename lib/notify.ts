@@ -230,3 +230,24 @@ export async function notifyReview(r: { id: string; name: string; age?: number; 
     body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], subject: `💌 Review van ${who} · ${hearts}`, text, html }),
   }).catch((e) => console.error("[notify review]", e));
 }
+
+/** New message via the contact form: a short note to Boanna's own inbox (reply goes straight to the sender). */
+const TOPIC_NL: Record<string, string> = { meetup: "Vraag over meetup", aanmelding: "Vraag over boeking", samenwerken: "Samenwerken", host: "Wil host worden", idee: "Idee of tip", anders: "Iets anders" };
+export async function notifyContact(m: { name: string; email: string; topic: string; message: string; lang: string }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const topic = TOPIC_NL[m.topic] ?? (m.topic || "Bericht");
+  const html = `<!doctype html><html><body style="margin:0;background:#F6EEE3"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FCF8F1;border-radius:22px;border:2px solid #5A0F14">
+<tr><td style="padding:26px 28px 8px;font:bold 22px Arial,sans-serif;color:#5A0F14">✉️ Nieuw bericht van ${esc(m.name)}</td></tr>
+<tr><td style="padding:2px 28px 8px;font:14px Arial,sans-serif;color:#8a6f6f">${esc(topic)} · ${m.lang === "en" ? "Engels" : "Nederlands"}</td></tr>
+<tr><td style="padding:6px 28px 4px"><div style="background:#F9D9DF;border-radius:16px;padding:16px 18px;font:16px/1.5 Arial,sans-serif;color:#5A0F14;white-space:pre-wrap">${esc(m.message)}</div></td></tr>
+<tr><td style="padding:12px 28px 22px;font:14px/1.5 Arial,sans-serif;color:#5A0F14">Beantwoorden kan gewoon met "Beantwoorden" in je mail, dan gaat het naar:<br><span style="white-space:nowrap;font-size:13.5px">${esc(m.email)}</span></td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [`Nieuw bericht van ${m.name} (${topic})`, "", m.message, "", `Antwoorden naar: ${m.email}`].join("\n");
+  await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], reply_to: m.email, subject: `✉️ Contactformulier: ${m.name} · ${topic}`, text, html }),
+  }).catch((e) => console.error("[notify contact]", e));
+}
