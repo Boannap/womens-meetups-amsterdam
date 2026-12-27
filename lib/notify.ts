@@ -233,21 +233,49 @@ export async function notifyReview(r: { id: string; name: string; age?: number; 
 
 /** New message via the contact form: a short note to Boanna's own inbox (reply goes straight to the sender). */
 const TOPIC_NL: Record<string, string> = { meetup: "Vraag over meetup", aanmelding: "Vraag over boeking", samenwerken: "Samenwerken", host: "Wil host worden", idee: "Idee of tip", anders: "Iets anders" };
-export async function notifyContact(m: { name: string; email: string; topic: string; message: string; lang: string }) {
+
+/** Quick, simple check of a contact message, so Boanna sees at a glance whether it looks real. */
+export function contactCheck(m: { email: string; message: string; topic: string }): { spam: boolean; why: string[] } {
+  const t = m.message.toLowerCase();
+  const why: string[] = [];
+  const sales = [
+    [/add your business|list your business|free listing|catalogue|directory|vermelding/, "biedt een (gratis) vermelding in een gids of lijst aan, een bekende spamtruc"],
+    [/reply ["“']?yes|antwoord ["“']?ja/, "vraagt om alleen \"yes\" terug te mailen, zo checken spammers of je adres werkt"],
+    [/\bseo\b|backlink|guest post|google ranking|first page of google|website design|web design|redesign your/, "verkoopt marketing of websitediensten"],
+    [/crypto|bitcoin|investment|loan|lening|forex/, "gaat over geld, beleggen of leningen"],
+    [/no commission|costs you nothing|100% free|limited offer|act now/, "gebruikt standaard verkooppraatjes"],
+  ] as const;
+  for (const [re, w] of sales) if (re.test(t)) why.push(w);
+  const links = (m.message.match(/https?:\/\/|www\.|\.(com|net|io|co)\b/gi) || []).length;
+  if (links >= 2) why.push("bevat meerdere links");
+  if (m.topic === "meetup" && why.length && !/meetup|table|tafel|friends|vriendin|amsterdam/.test(t)) why.push("staat bij \"Vraag over meetup\", maar gaat niet over je meetups");
+  const domain = m.email.split("@")[1] ?? "";
+  if (why.length && domain && t.includes(domain)) why.push(`stuurt je naar de eigen site van de afzender (${domain})`);
+  return { spam: why.length >= 2, why };
+}
+
+export async function notifyContact(m: { name: string; email: string; topic: string; message: string; lang: string; when?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
   const topic = TOPIC_NL[m.topic] ?? (m.topic || "Bericht");
+  const chk = contactCheck(m);
+  const when = m.when ? new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: TZ }).format(new Date(m.when)) : whenNl();
+  const verdict = chk.spam
+    ? `<div style="background:#FBE3E1;border:2px solid #C0392B;border-radius:16px;padding:14px 18px;font:15px/1.5 Arial,sans-serif;color:#7A1D14"><b style="font-size:16px">⚠️ Dit lijkt spam, niet op reageren</b><br>Waarom: ${chk.why.map(esc).join("; ")}.<br>Klik niet op de links en mail niet terug. Je kunt dit gewoon negeren.</div>`
+    : `<div style="background:#E8F3EA;border:2px solid #3B7A4A;border-radius:16px;padding:14px 18px;font:15px/1.5 Arial,sans-serif;color:#24502F"><b style="font-size:16px">✅ Dit lijkt een echt bericht</b><br>${chk.why.length ? `Let wel op: ${chk.why.map(esc).join("; ")}.` : "Geen verkooppraatjes of rare links gevonden."}</div>`;
   const html = `<!doctype html><html><body style="margin:0;background:#F6EEE3"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FCF8F1;border-radius:22px;border:2px solid #5A0F14">
-<tr><td style="padding:26px 28px 8px;font:bold 22px Arial,sans-serif;color:#5A0F14">✉️ Nieuw bericht van ${esc(m.name)}</td></tr>
-<tr><td style="padding:2px 28px 8px;font:14px Arial,sans-serif;color:#8a6f6f">${esc(topic)} · ${m.lang === "en" ? "Engels" : "Nederlands"}</td></tr>
-<tr><td style="padding:6px 28px 4px"><div style="background:#F9D9DF;border-radius:16px;padding:16px 18px;font:16px/1.5 Arial,sans-serif;color:#5A0F14;white-space:pre-wrap">${esc(m.message)}</div></td></tr>
-<tr><td style="padding:12px 28px 22px;font:14px/1.5 Arial,sans-serif;color:#5A0F14">Beantwoorden kan gewoon met "Beantwoorden" in je mail, dan gaat het naar:<br><span style="white-space:nowrap;font-size:13.5px">${esc(m.email)}</span></td></tr>
+<tr><td style="padding:26px 28px 6px;font:bold 22px Arial,sans-serif;color:#5A0F14">✉️ Nieuw bericht van ${esc(m.name)}</td></tr>
+<tr><td style="padding:0 28px 4px;font:14px Arial,sans-serif;color:#5A0F14">Van: <span style="white-space:nowrap;font-size:13.5px">${esc(m.email)}</span></td></tr>
+<tr><td style="padding:2px 28px 12px;font:14px Arial,sans-serif;color:#8a6f6f">${esc(topic)} · ${m.lang === "en" ? "Engels" : "Nederlands"} · ${esc(when)}</td></tr>
+<tr><td style="padding:0 28px 12px">${verdict}</td></tr>
+<tr><td style="padding:0 28px 4px"><div style="background:#F9D9DF;border-radius:16px;padding:16px 18px;font:16px/1.5 Arial,sans-serif;color:#5A0F14;white-space:pre-wrap">${esc(m.message)}</div></td></tr>
+<tr><td style="padding:12px 28px 22px;font:14px/1.5 Arial,sans-serif;color:#5A0F14">${chk.spam ? "Niet beantwoorden." : `Beantwoorden kan met "Beantwoorden" in je mail, dan gaat het naar:<br><span style="white-space:nowrap;font-size:13.5px">${esc(m.email)}</span>`}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [`Nieuw bericht van ${m.name} (${topic})`, "", m.message, "", `Antwoorden naar: ${m.email}`].join("\n");
+  const text = [`Nieuw bericht van ${m.name} <${m.email}> (${topic})`, "", chk.spam ? `LIJKT SPAM: ${chk.why.join("; ")}` : "Lijkt een echt bericht.", "", m.message].join("\n");
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], reply_to: m.email, subject: `✉️ Contactformulier: ${m.name} · ${topic}`, text, html }),
+    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], reply_to: m.email, subject: `${chk.spam ? "⚠️ Spam? " : "✉️ "}Contactformulier: ${m.name} (${m.email})`, text, html }),
   }).catch((e) => console.error("[notify contact]", e));
 }
