@@ -5,9 +5,9 @@ import { planTables, toGuest, LANG_NL } from "@/lib/tables";
 import { useEffect, useRef, useState } from "react";
 import { partnerMail, partnerMailText } from "@/lib/partnerMail";
 
-/** Opens a new mail in Gmail, sent from hello@ (Boanna's Women's Meetups inbox). */
+/** Opens a new mail in Gmail, in Boanna's Gmail (choose hello@ as sender). */
 const gmail = (o: { to?: string; bcc?: string; su?: string; body?: string }) =>
-  "https://mail.google.com/mail/?authuser=" + encodeURIComponent("hello@womensmeetupsinamsterdam.com") + "&view=cm&fs=1" +
+  "https://mail.google.com/mail/?authuser=" + encodeURIComponent("boannanp@gmail.com") + "&view=cm&fs=1" +
   (o.to ? "&to=" + encodeURIComponent(o.to) : "") + (o.bcc ? "&bcc=" + encodeURIComponent(o.bcc) : "") +
   (o.su ? "&su=" + encodeURIComponent(o.su) : "") + (o.body ? "&body=" + encodeURIComponent(o.body) : "");
 
