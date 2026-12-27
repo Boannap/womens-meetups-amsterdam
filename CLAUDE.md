@@ -91,40 +91,30 @@ Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 - **Facebook-community levend houden:** bij elk Announcements-bericht ook een Facebook-versie (iets uitgebreider, eindigt met een open vraag, foto-suggestie, geen hashtags).
 - **Op de nieuwsbriefdag** (meestal donderdag) delen de community-berichten de tips, vraag van de week en lopende kortingen/collabs uit de nieuwsbrief.
 - **Geen zelfpromotie (afgesproken 25 dec 2026):** in de community en de Facebook-groep geen reclame voor andere clubs, groepen of bedrijfjes. Wie dat doet, krijgt eerst een lief privéberichtje; Boanna beslist of iemand eruit gaat. Moderatielijst: `private.moderation_list` (naam, nummer, community, reden, status). Een aanmelding van iemand op die lijst geeft automatisch een "Let op" in het dashboard (niets wordt automatisch geweigerd). Agents signaleren zelfpromotie in reacties en zetten een voorstel klaar, maar verbergen of verwijderen nooit zelf.
-- **Nieuwe aanvragen voor de community (afgesproken 25 dec 2026):** eerst het vaste welkomstbericht (NL + EN) sturen met de vraag om voornaam, waar je woont en hoe je ons vond; pas goedkeuren na een passend antwoord. Verdacht (geen naam, zakelijk account, alleen "Hi", geen antwoord): blokkeren en verzoek afwijzen. Nooit zelf proberen te achterhalen wie er achter een nummer zit. Het welkomstbericht vraagt ook: 3 woorden over jezelf of iets wat je graag doet, wat voor vriendinnen je zoekt, en of je al een tafel op het oog hebt. Antwoorden die Boanna in de chat plakt, sla je op in `private.community_members` (first_name, phone, lives, found_us, about, looking_for, table_wish, notes); gebruik ze om vrije plekken aan tafels te matchen. Alleen voor Boanna, nooit delen.
-- **Vast welkomstbericht voor aanvragen (goedgekeurd 27 dec 2026), altijd precies zo:**
+- **Nieuwe aanvragen voor de community (afgesproken 25 dec 2026):** eerst het vaste welkomstbericht (NL + EN) sturen met de vraag om voornaam en hoe je ons vond; pas goedkeuren na een passend antwoord. Verdacht (geen naam, zakelijk account, alleen "Hi", geen antwoord): blokkeren en verzoek afwijzen. Nooit zelf proberen te achterhalen wie er achter een nummer zit. Alleen voornaam en hoe ze ons vond zijn nodig; iets over jezelf of wat voor vriendinnen je zoekt is vrijblijvend. Niet vragen naar een tafel. Antwoorden die Boanna in de chat plakt, sla je op in `private.community_members` (first_name, phone, lives, found_us, about, looking_for, table_wish, notes); gebruik ze om vrije plekken aan tafels te matchen. Alleen voor Boanna, nooit delen.
+- **Vast welkomstbericht voor aanvragen (goedgekeurd 27 dec 2026, licht gehouden voor stille/introverte meiden), altijd precies zo:**
   ```
   🇬🇧👇🏾 Hee girl! Superleuk dat je bij de Women's Meetups community wilt 💕
 
-  Ik leer iedereen graag wat beter kennen voordat ze in de community komen, zo kan ik je straks aan de leukste tafel zetten ✨
+  Mag ik even je voornaam weten en hoe je ons hebt gevonden? Dan laat ik je er meteen in ✨
 
-  1. Wat is je voornaam?
-  2. Waar woon je?
-  3. Hoe heb je ons gevonden?
-  4. Drie woorden die bij je passen, of iets wat je graag doet
-  5. Wat voor vriendinnen hoop je te ontmoeten?
-  6. Heb je al een tafel op het oog? (zo 10 jan, zo 7 feb, of nog geen idee)
+  Vind je het leuk, vertel dan ook iets over jezelf of wat voor vriendinnen je zoekt. Dat hoeft natuurlijk niet, je mag ook gewoon lekker meelezen en genieten 🥰
 
-  Liefs en tot snel aan tafel,
+  Liefs,
   Boanna 💛
 
   ________________________
 
-  Hey girl! Thank you so much for your request to join the Women's Meetups community 💕
+  Hey girl! So lovely that you want to join the Women's Meetups community 💕
 
-  I love getting to know everyone a little better before they join, so I can find you the best match at the table ✨
+  Could you tell me your first name and how you found us? Then I'll let you right in ✨
 
-  1. What's your first name?
-  2. Where do you live?
-  3. How did you find us?
-  4. Three words that describe you, or something you love doing
-  5. What kind of friends are you hoping to meet?
-  6. Do you already have a table in mind? (Sun 10 Jan, Sun 7 Feb, or not sure yet)
+  If you like, share a little about yourself or what kind of friends you're looking for. No pressure at all, you're also very welcome to just read along and enjoy 🥰
 
-  Love, and see you at the table soon,
+  Love,
   Boanna 💛
   ```
-  (Datums bij vraag 6 bijwerken naar de eerstvolgende twee tafels.)
+- **Bestaande leden nooit ongevraagd privé appen (afgesproken 27 dec 2026):** iemand ging uit de community na een privé-appje met vragen. Wil Boanna meer weten over de leden, dan luchtig in de groep (poll, vraag van de week); wie stil wil meelezen, mag dat.
 - **Ideeën van Boanna:** alles wat ze in de chat gooit voor de community (tips, nieuwtjes, kortingen, foto's) direct opslaan in `private.community_ideas` (kind, text). De geplande berichten verwerken die en zetten `used_at`.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
