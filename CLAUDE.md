@@ -115,6 +115,48 @@ Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
   Love,
   Boanna 💛
   ```
+- **Welkomstbericht voor meiden die al zijn toegelaten (goedgekeurd 28 dec 2026), altijd zo:**
+  ```
+  🇬🇧👇🏾 Hee girl! Welkom in de Women's Meetups community, superleuk dat je erbij bent 💕
+
+  Zo werkt het: je doet een korte quiz over je vibe, en dan match ik je met vijf andere vrouwen die bij je passen. Samen zit je aan één tafel in een knus café in Amsterdam, met een host en vragenkaartjes, zodat het gesprek vanzelf gaat ☕ In de community kun je daarnaast lekker kletsen, tips delen en zelf afspreken.
+
+  Ik ben zo benieuwd wie je bent! Vertel je me iets over jezelf? Bijvoorbeeld:
+
+  1. Je voornaam en hoe je ons hebt gevonden
+  2. Drie woorden die bij je passen, of iets wat je graag doet
+  3. Wat voor vriendinnen je hoopt te ontmoeten
+
+  Het hoeft natuurlijk niet, je mag ook gewoon lekker meelezen en genieten 🥰
+
+  Kijk hier gerust even rond:
+  https://womensmeetupsinamsterdam.nl
+  https://instagram.com/womensmeetupsinamsterdam
+
+  Liefs en tot snel,
+  Boanna 💛
+
+  ________________________
+
+  Hey girl! Welcome to the Women's Meetups community, so lovely to have you here 💕
+
+  Here's how it works: you do a short quiz about your vibe, and I match you with five other women who fit you. Then you meet at one table in a cosy café in Amsterdam, with a host and conversation cards, so the chat flows naturally ☕ In the community you can also chat, share tips and make your own plans.
+
+  I'm so curious who you are! Would you tell me a little about yourself? For example:
+
+  1. Your first name and how you found us
+  2. Three words that describe you, or something you love doing
+  3. What kind of friends you're hoping to meet
+
+  No pressure at all, you're also very welcome to just read along and enjoy 🥰
+
+  Have a peek here:
+  https://womensmeetupsinamsterdam.com
+  https://instagram.com/womensmeetupsinamsterdam
+
+  Love, and see you soon,
+  Boanna 💛
+  ```
 - **Leden privé appen mag wel (afgesproken 27 dec 2026):** het werkt goed (leuke, uitgebreide antwoorden). Houd het licht en vrijblijvend ("hoeft natuurlijk niet"), want stille/introverte meiden mogen ook gewoon meelezen. Antwoorden altijd opslaan in `private.community_members`. Elke persoonlijke reactie aan een lid bevat altijd de websitelink (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN) en Instagram (https://instagram.com/womensmeetupsinamsterdam), elk op een eigen regel, met een korte uitleg wat we doen met de tafels.
 - **Stijl persoonlijke reactie op antwoorden (goedgekeurd 28 dec 2026):** in haar taal, opbouw:
   1. "Hey girl! / Hee girl!" + bedankje met haar naam 💕
