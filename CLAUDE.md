@@ -14,6 +14,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 
 ## Mails
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
+- Persoonlijke opvolgmails van de Mail-agent (aan meiden die zich aanmeldden, het formulier niet afmaakten of hun code niet gebruikten) gaan ook automatisch (afgesproken 28 dec 2026). Ze gaan mee met de dagelijkse ronde (`/api/cleanup`), elk maar één keer.
 - Alle andere mails of berichten nooit versturen zonder toestemming van Boanna.
 
 ## Mails netjes kaderen (altijd)
@@ -73,7 +74,7 @@ Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: ondera
 
 ## WhatsApp-community (opzet, afgesproken 18 dec 2026)
 Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling). Groepen (Engelse titels):
-1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; 3 berichten per week: zondag ~19:15 (week van de tafels + bedankje), donderdag ~12:15 (Sunday Sips), vrijdag ~12:15 (weekendtips). Claude zet ze klaar, Boanna plakt ze zelf.
+1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; 3 berichten per week: zondag ~19:15 (week van de tafels + bedankje), donderdag ~12:15 (Sunday Sips), vrijdag ~12:15 (weekendtips). Boanna vraagt de tekst op wanneer ze wil en plakt hem zelf (geen opdracht in het dashboard).
 2. **☕ Coffee & Chats:** algemene chat, meiden spreken zelf af en delen tips.
 3. **🏡 Housing:** kamers en huizen, aanbod en zoektocht.
 4. **🛍️ Offerings:** spullen verkopen/weggeven, diensten aanbieden.
@@ -124,8 +125,11 @@ Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetu
 
 ## Agents (team, afgesproken 24 dec 2026)
 Elke nieuwe taak die Boanna geeft, deel je altijd in bij de juiste agent. Is het iets dat terugkomt, dan wordt het een onderdeel van die agent: zet het in de opdracht van zijn geplande taak, voeg het toe aan `private.agents.subs` (uitklapbare onderdelen in het dashboard, tabblad Agents) en geef de geplande taak de naam "<emoji> <Agent> · <wat> (<wanneer>)". Geen losse taken zonder agent. Wat de agent klaarzet, komt in `private.agent_items` met de juiste `agent` en `platform`.
+- **Agents doen alles vanzelf (afgesproken 28 dec 2026).** Geen extra werk voor Boanna: zet niets als opdracht in het dashboard wat een agent zelf kan doen. Opvolgmails gaan automatisch; Facebook/LinkedIn-posts plaatst de Social media-agent zelf.
+- **Teksten om te plakken (WhatsApp, Instagram, TikTok, Facebook-community) zijn géén opdracht.** Boanna vraagt ze op wanneer ze ze wil. Agents zetten ze niet meer als taak (status 'klaar') in het dashboard. Bewaar ze hooguit als stijlvoorbeeld met status `voorbeeld` (onzichtbaar in het dashboard), zodat de stijl en vorm vastliggen en agents ze later zelf kunnen plaatsen. Stijl en vorm staan in dit bestand (Social-teksten, WhatsApp-community, Instagram-beelden).
+- In het dashboard alleen wat echt Boanna's beslissing is (grotere ideeën, iets dat een agent niet zelf kan of mag).
 - 📱 **Social media** (`social`): posts voor Facebook, LinkedIn, Instagram en TikTok, elk in eigen stijl; Facebook/LinkedIn plaatsen na goedkeuring; reacties beantwoorden.
-- 💌 **Mail** (`mail`): deelnemersmails, Sunday Sips, persoonlijke opvolging (alleen na klik "Goedkeuren en versturen"), later de inbox van hello@.
+- 💌 **Mail** (`mail`): deelnemersmails, Sunday Sips, persoonlijke opvolging (gaat automatisch, geen klik nodig), later de inbox van hello@.
 - 🫶 **Community** (`whatsapp`): alle WhatsApp-groepen (Announcements, Coffee & Chats, Housing, Offerings, Work & Network, Dutch practice) en de Facebook-community.
 - 🪑 **Tafels** (`tafels`): aanmeldingen van site, Eventbrite, Luma, Weeknights en Hipsy tellen, bijna-vol-waarschuwing, Luma-feedbackmail automatisch inplannen.
 - 📈 **Cijfers** (`cijfers`): weekoverzicht op maandag.

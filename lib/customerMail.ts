@@ -308,9 +308,22 @@ export async function sendNewsletters() {
   return sent;
 }
 
-/** One personal follow-up from the Mail-agent, sent only after Boanna approved it in her dashboard. Logged like every mail. */
+/** One personal follow-up from the Mail-agent (since 28 Dec 2026 automatic, Boanna: "de agents doen alles vanzelf"). Logged like every mail. */
 export async function sendPersonal(m: { mail_to: string; mail_name?: string | null; mail_subject?: string | null; mail_lang?: string | null; body: string }) {
   const lang: Lang = m.mail_lang === "nl" ? "nl" : "en";
   const subject = m.mail_subject || (lang === "nl" ? "Even een berichtje van Boanna" : "A little note from Boanna");
   return resend(m.mail_to, subject, mailPersonal(lang, { text: m.body }), { name: m.mail_name ?? "", kind: "persoonlijk" });
+}
+
+/** Sends the Mail-agent's personal mails that are waiting. Each is claimed first (sent_at), so it never goes out twice. */
+export async function sendAgentMails() {
+  const list = (await rpc<{ id: number; mail_to: string; mail_name: string; mail_subject: string; mail_lang: string; body: string }[]>("agent_mail_outbox", { p_token: token() }).catch(() => null)) ?? [];
+  let sent = 0;
+  for (const m of list) {
+    const ok = await sendPersonal(m).catch(() => false);
+    await rpc("agent_mail_sent", { p_token: token(), p_id: m.id, p_ok: !!ok }).catch(() => null);
+    if (ok) sent++;
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  return sent;
 }
