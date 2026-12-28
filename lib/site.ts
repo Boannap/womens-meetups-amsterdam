@@ -24,6 +24,8 @@ export const TIKTOK = "https://www.tiktok.com/@womensmeetupsinamsterdam";
 export const COMMUNITY = "https://www.facebook.com/groups/womensmeetupsamsterdam";
 /** WhatsApp community invite link (Announcements + groups). Empty = WhatsApp button hidden. */
 export const WHATSAPP = "https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez";
+/** WhatsApp Business number of Women's Meetups (since 28 dec 2026). */
+export const WHATSAPP_BUSINESS = "+31683637221";
 export const EMAIL = "hello@womensmeetupsinamsterdam.com";
 export const BUSINESS = { name: "Women's Meetups in Amsterdam", owner: "Boanna Pieterse", city: "Amsterdam", kvk: "83223487", vat: "NL003790574B98" } as const;
 export const BOANNA_SOCIALS = [
