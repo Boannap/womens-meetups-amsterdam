@@ -16,6 +16,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
 - Persoonlijke opvolgmails van de Mail-agent (aan meiden die zich aanmeldden, het formulier niet afmaakten of hun code niet gebruikten) gaan ook automatisch (afgesproken 28 dec 2026). Ze gaan mee met de dagelijkse ronde (`/api/cleanup`), elk maar één keer.
 - Alle andere mails of berichten nooit versturen zonder toestemming van Boanna.
+- **Versturen namens Women's Meetups (afgesproken 29 dec 2026):** Boanna wil graag dat Claude voor haar mailt, appt en post (WhatsApp zakelijk nummer, Facebook, Instagram, mail vanaf hello@ via de site). Claude zet de tekst klaar en verstuurt zodra Boanna in de chat "ja"/"doe" zegt, per bericht (één woord is genoeg). Nooit vanaf haar privé-Gmail (boannanp@gmail.com) en nooit vanaf haar privé WhatsApp-nummer; de Gmail-connector is privé, dus mails gaan via de site (Resend, hello@). Geplande agents zetten klaar, versturen niet zelf zonder haar ja.
 
 ## Mails netjes kaderen (altijd)
 - Links, @handles en websites in mails nooit halverwege laten afbreken: elk op een eigen regel, op één lijn (white-space:nowrap), zo nodig iets kleiner of de foto kleiner.
