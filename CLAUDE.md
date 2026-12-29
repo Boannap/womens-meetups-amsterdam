@@ -48,7 +48,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 
 ## Review-/quote-posts (vaste stijl, goedgekeurd 29 dec 2026)
 Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-post.py` (Playwright, fonts Gluten/Caveat via fontsource).
-- 1080x1350, echte foto van de meid full-bleed, gezicht vrij (foto zo schuiven dat het gezicht boven het balkje valt).
+- 1080x1350 (4:5). Het Instagram-profielraster toont posts als 3:4 en snijdt links en rechts ~34 px af: alle tekst, het balkje en het logo blijven daarom minstens 70 px van de zijkanten. Echte foto van de meid full-bleed, gezicht vrij (foto zo schuiven dat het gezicht boven het balkje valt).
 - Logo klein midden bovenin: "women's meetups" wit (Gluten) + "in Amsterdam" roze (Caveat), met zachte schaduw; geen extra merkje/label.
 - Onderaan (bottom 80px, links/rechts 70px) een crème afgerond balkje: ♥♥♥♥♥ in roze (#E4677A), quote in Caveat wijnrood ~54px, Engelse vertaling klein cursief grijs, "<Naam>, <leeftijd> · Meetup <maand>" vet wijnrood.
 - Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
