@@ -75,7 +75,7 @@ Zet op elke post (foto, carrousel, video) klein het Women's Meetups-logo: ondera
 
 ## WhatsApp-community (opzet, afgesproken 18 dec 2026)
 Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkheid (mix werkt beter; type alleen voor tafelindeling). Groepen (Engelse titels):
-1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; 3 berichten per week: zondag ~19:15 (week van de tafels + bedankje), donderdag ~12:15 (Sunday Sips), vrijdag ~12:15 (weekendtips). Boanna vraagt de tekst op wanneer ze wil en plakt hem zelf (geen opdracht in het dashboard).
+1. **📣 Announcements:** alleen Boanna post; nieuwe data, nieuwsbrief, bedankjes; 3 berichten per week: zondag ~19:15 (week van de tafels + bedankje), donderdag ~12:15 (Sunday Sips), vrijdag ~12:15 (weekendtips). Sinds 29 dec 2026 gaan deze berichten, de poll en de Facebook-versie vanzelf (zie "WhatsApp automatisch versturen").
 2. **☕ Coffee & Chats:** algemene chat, meiden spreken zelf af en delen tips.
 3. **🏡 Housing:** kamers en huizen, aanbod en zoektocht.
 4. **🛍️ Offerings:** spullen verkopen/weggeven, diensten aanbieden.
@@ -194,5 +194,8 @@ Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste
 - Op Boanna's Mac draait **wacli** (gekoppeld aan het Business-nummer) en een launchd-taakje `nl.womensmeetups.whatsapp` dat elke 15 min `~/bin/wma-wa.js` draait (JXA). Dat haalt via `public.wa_due(token)` op wat klaarstaat, verstuurt met `wacli send text --to <jid>` en meldt terug met `public.wa_done`. Token-hash staat in `private.wa_sender`; `last_seen_at` laat zien of de Mac actief is, `last_info` de groepslijst.
 - Wat verstuurd wordt: `private.agent_items` met agent='whatsapp', platform='whatsapp', status='klaar', `wa_group` gevuld en `plan_at` tussen nu en 7 dagen geleden. Max 3 per run, 3 pogingen, daarna status 'fout' met `wa_error`.
 - Een insert-trigger (`private.wa_autoplan`) vult `wa_group` en `plan_at` zelf op basis van de titel via `private.wa_group_map`: "Dutch practice…" 10:00, "Announcements…" 11:00, "Groep: ☕ Coffee/🏡 Housing/🛍️ Offerings/💼 Work…" 12:00. Is het tijdstip al voorbij (zondagavond-appje), dan over 10 min. Titels die met "Vast" beginnen gaan nooit automatisch. Agents hoeven dus alleen de juiste titel te gebruiken.
-- Facebook-community, polls en privéberichten blijven handwerk (klaarzetten, Boanna plaatst).
+- **Polls** gaan ook automatisch: titel begint met "Poll", body = regel `POLL`, dan de vraag, dan elke optie op een eigen regel ("NL / EN"). Naar Announcements, 5 min na het bericht (`wacli send poll`).
+- **Facebook-community** gaat ook automatisch: items van agent 'whatsapp' met platform 'facebook' krijgen bij insert status 'goedgekeurd' en target_url van de groep; de Social media-agent op de Mac (dagelijks 17:37) plaatst ze in de groep, niet op de pagina.
+- Omdat alles vanzelf gaat: geen invulplekken ([highlight]) in teksten, niets verzinnen.
+- Privéberichten aan leden blijven handwerk.
 - Dashboard, tabblad Agents: blok "📲 Gaat vanzelf in WhatsApp" (tekst aanpassen of "Niet versturen") en status van de Mac-verstuurder.
