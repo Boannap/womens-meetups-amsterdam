@@ -106,13 +106,15 @@ export async function POST(req: Request) {
     method: "POST",
     // New-style keys (sb_...) go in the apikey header only; legacy JWT keys also as Bearer.
     headers: { apikey: key, ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify(row),
+    // The insert policy only accepts paid = false; an invited guest (100% code) is marked paid right after, server-side.
+    body: JSON.stringify({ ...row, paid: undefined }),
   });
   if (!res.ok) {
     console.error("[signup] Supabase error", res.status, await res.text());
     return NextResponse.json({ error: "could not save" }, { status: 502 });
   }
   if (promo && discount) await rpc("promo_use", { p_code: promo, p_signup: row.id }).catch((e) => console.error("[promo_use]", e));
+  if (row.paid) await rpc("guest_mark_paid", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_id: row.id }).catch((e) => console.error("[guest paid]", e));
   await rpc("lead_done2", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_email: row.email }).catch(() => null);
   if (!payNow) {
     await notifySignup(row.waitlist ? "waitlist" : row.paid ? "paid" : "free", row.event_id, row);

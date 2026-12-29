@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { INSTAGRAM } from "@/lib/site";
 
-type Q = { id?: string; quote: string; first_name: string; rating: number | null; event_id?: string | null };
+type Q = { id?: string; quote: string; first_name: string; rating: number | null; event_id?: string | null; photo?: string | null };
 
 /** Real reviews only: guests who allowed quoting, approved by Boanna in the dashboard. Hidden until there is at least one. */
 export default function Quotes({ kicker, title, ant }: { kicker: string; title: string; ant?: { kicker: string; title: string; by: string; quotes: string[] } }) {
@@ -53,7 +53,7 @@ export default function Quotes({ kicker, title, ant }: { kicker: string; title: 
             <figure className="quote reveal" key={q.id ?? i} id={q.id ? `review-${q.id}` : undefined}>
               {q.rating ? <div className="stars" aria-label={`${q.rating}/5`}>{"♥".repeat(q.rating)}</div> : null}
               <blockquote>&ldquo;{q.quote}&rdquo;</blockquote>
-              <figcaption>{q.first_name}{q.event_id ? <small className="quote-ev"> · {month(q.event_id)}</small> : null}</figcaption>
+              <figcaption className="quote-by">{q.photo ? <img className="quote-av" src={q.photo} alt="" width={44} height={44} loading="lazy" /> : null}{q.first_name}{q.event_id ? <small className="quote-ev"> · {month(q.event_id)}</small> : null}</figcaption>
             </figure>
           ))}
         </div>
