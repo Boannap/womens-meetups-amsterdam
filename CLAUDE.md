@@ -21,6 +21,9 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - Alle andere mails of berichten nooit versturen zonder toestemming van Boanna.
 - **Versturen namens Women's Meetups (afgesproken 29 dec 2026):** Boanna wil graag dat Claude voor haar mailt, appt en post (WhatsApp zakelijk nummer, Facebook, Instagram, mail vanaf hello@ via de site). Claude zet de tekst klaar en verstuurt zodra Boanna in de chat "ja"/"doe" zegt, per bericht (één woord is genoeg). Nooit vanaf haar privé-Gmail (boannanp@gmail.com) en nooit vanaf haar privé WhatsApp-nummer; de Gmail-connector is privé, dus mails gaan via de site (Resend, hello@). Geplande agents zetten klaar, versturen niet zelf zonder haar ja. **Uitzondering, afgesproken 29 dec 2026:** de WhatsApp-groepsappjes van de Community-agent gaan *helemaal automatisch* (Boanna koos dit zelf), zie "WhatsApp automatisch versturen".
 
+## Sunday Sips (afgesproken 29 dec 2026)
+- Elke nieuwsbrief vraagt de meiden zelf tips in te sturen (leuke plekjes, events die ze aanraden) via "Stuur je tip in" (mail naar hello@). Ingestuurde tips opslaan in private.community_ideas (kind 'tip', met voornaam als ze dat goed vond) en de leukste in de volgende Sunday Sips delen ("tip van <naam>").
+
 ## Mails netjes kaderen (altijd)
 - Links, @handles en websites in mails nooit halverwege laten afbreken: elk op een eigen regel, op één lijn (white-space:nowrap), zo nodig iets kleiner of de foto kleiner.
 - Elke mailwijziging renderen en checken op 360, 390 en 430 px (scrollWidth = breedte), en Boanna een plaatje van het resultaat sturen.
