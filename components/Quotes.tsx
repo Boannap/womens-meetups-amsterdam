@@ -20,7 +20,7 @@ export default function Quotes({ kicker, title, ant }: { kicker: string; title: 
   const month = (id?: string | null) => {
     if (!id) return "";
     const m = new Date(`${id}T12:00:00`).toLocaleDateString(nl ? "nl-NL" : "en-GB", { month: "long" });
-    return nl ? `meetup in ${m}` : `${m.charAt(0).toUpperCase()}${m.slice(1)} meetup`;
+    return nl ? `Meetup ${m}` : `${m.charAt(0).toUpperCase()}${m.slice(1)} meetup`;
   };
   const anticipation = ant && ant.quotes.length ? (
     <section className="sec" id="looking-forward" style={{ paddingTop: 40 }}>
