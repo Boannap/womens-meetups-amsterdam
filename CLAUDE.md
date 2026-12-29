@@ -35,6 +35,15 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - TikTok-lengte: TikTok toont onder de video maar ongeveer 65 tot 70 tekens (2 regels) vóór "… See more". De hele boodschap (join + we matchen je met nieuwe vriendinnen + waar) moet in die eerste ~65 tekens al compleet zijn, bijv. "✨ Join & get matched with new friends in Amsterdam's cutest cafés 🥹☕". De tekst is in totaal ~90 tot 140 tekens, dus net lang genoeg dat de hashtags niet al in het voorbeeld te zien zijn.
 - Nooit slidenummers (1/4) op carrousels. Niet te veel wijnrood; afwisselen met crème en zachtroze.
 
+## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
+Elke telefoon in een video, reel, post of carrousel (bijv. WhatsApp-community video) ziet er altijd precies zo uit, nooit een eigen variant. Voorbeeld: `docs/design/telefoon-mockup.png`.
+- Zwarte iPhone-rand met ronde hoeken en een zwart eilandje (dynamic island) bovenin; scherm crème (#FBF7F1).
+- Bovenaan gecentreerd "women's meetups ♥ community" in wijnrood (#5A0F14), Gluten, klein.
+- Daaronder een foto over de hele breedte (meiden aan tafel in een knus café).
+- Titel "Women's Meetups Amsterdam" in wijnrood, Gluten, groot, links uitgelijnd; daaronder grijs in DM Sans "Dutch & English · new friends in Amsterdam".
+- Chatberichtjes als witte afgeronde kaartjes met zachte schaduw: naam vetgedrukt (DM Sans, donker), daaronder het bericht (DM Sans), één emoji aan het eind. Afwisselend NL en EN.
+- Nieuwe berichtjes faden zacht in van onderen; achtergrond rond de telefoon is een wazige cafésfeer.
+
 ## Nieuw domein (altijd standaard doen)
 Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vragen:
 1. **FortiGuard** (fortiguard.com/webfilter): elk adres apart laten (her)beoordelen, dus kaal en www, voor .nl en .com. Categorie meestal "Society and Lifestyles". Nieuwe domeinen staan daar eerst als "Newly Registered Domain" en worden dan op o.a. KPN "Extra Veilig" geblokkeerd.
