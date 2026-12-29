@@ -46,6 +46,14 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - Liefst uit Top selectie, maar wissel af en kies bewust per post (sfeer, wie erop staat, niet steeds dezelfde meid). Geen foto's met de kerstboom (12, 13, 16), die zijn te kerstig.
 - Op de site nu: hero/galerij sfeer-1 t/m 5 = foto 25, 44, 36, 2, 46; links-hero = 21; og7 = 61; fb/welkom = 21, fb/weekend = 55.
 
+## Review-/quote-posts (vaste stijl, goedgekeurd 29 dec 2026)
+Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-post.py` (Playwright, fonts Gluten/Caveat via fontsource).
+- 1080x1350, echte foto van de meid full-bleed, gezicht vrij (foto zo schuiven dat het gezicht boven het balkje valt).
+- Logo klein midden bovenin: "women's meetups" wit (Gluten) + "in Amsterdam" roze (Caveat), met zachte schaduw; geen extra merkje/label.
+- Onderaan (bottom 80px, links/rechts 70px) een crème afgerond balkje: ♥♥♥♥♥ in roze (#E4677A), quote in Caveat wijnrood ~54px, Engelse vertaling klein cursief grijs, "<Naam>, <leeftijd> · Meetup <maand>" vet wijnrood.
+- Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
+- Wie wie is op de launchfoto's staat in private.community_members.notes ("Foto launch: ...").
+
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
 Elke telefoon in een video, reel, post of carrousel (bijv. WhatsApp-community video) ziet er altijd precies zo uit, nooit een eigen variant. Voorbeeld: `docs/design/telefoon-mockup.png`.
 - Zwarte iPhone-rand met ronde hoeken en een zwart eilandje (dynamic island) bovenin; scherm crème (#FBF7F1).
