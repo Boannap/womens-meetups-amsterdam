@@ -14,6 +14,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 
 ## Zelf meedenken en checken (afgesproken 29 dec 2026)
 - Check bij elke flow zelf of hij van begin tot eind werkt en of er niets mist (bijv. komt een nieuwe deelnemer ook echt op de nieuwsbrieflijst? krijgt iedereen de mail die hij hoort te krijgen?). Zie je een gat, meld het meteen aan Boanna en stel de oplossing voor, wacht niet tot zij het ontdekt.
+- Toon in mails en dashboard aan Boanna alleen velden die ook echt iets doen (bijv. "Nieuwsbrief: nee" alleen als de meid die keuze ook had). Geen velden die verwarren.
 
 ## Mails
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
