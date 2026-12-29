@@ -12,6 +12,9 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - **Eigen bezoeken van Boanna tellen nooit mee** in de statistieken.
 - Elke wijziging: in de stijl van de site (wijnrood, roze, crème; Gluten, Caveat, DM Sans) en in NL en EN.
 
+## Zelf meedenken en checken (afgesproken 29 dec 2026)
+- Check bij elke flow zelf of hij van begin tot eind werkt en of er niets mist (bijv. komt een nieuwe deelnemer ook echt op de nieuwsbrieflijst? krijgt iedereen de mail die hij hoort te krijgen?). Zie je een gat, meld het meteen aan Boanna en stel de oplossing voor, wacht niet tot zij het ontdekt.
+
 ## Mails
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
 - Persoonlijke opvolgmails van de Mail-agent (aan meiden die zich aanmeldden, het formulier niet afmaakten of hun code niet gebruikten) gaan ook automatisch (afgesproken 28 dec 2026). Ze gaan mee met de dagelijkse ronde (`/api/cleanup`), elk maar één keer.

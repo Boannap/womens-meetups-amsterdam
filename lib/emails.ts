@@ -456,6 +456,26 @@ export function mailWaitlistGift(lang: Lang, d: { name: string; code: string; ba
   return layout(lang, nl ? "Een klein cadeautje: 10% korting op je plek aan tafel" : "A little gift: 10% off your seat at the table", body, true, "gift", d.code);
 }
 
+// Once, after Boanna's ok (29 dec 2026): table guests who booked before the newsletter tick box existed. One click = subscribed.
+export function mailNewsInvite(lang: Lang, d: { name: string; url: string }) {
+  const nl = lang === "nl";
+  const first = firstName(d.name);
+  const body = (nl ? [
+    h1(`Wil je de Sunday Sips ook, ${first}? ☕`),
+    p("Superleuk dat je bij ons aan tafel komt! Elke donderdag stuur ik de Sunday Sips: een korte, gezellige mail met de leukste cafétips in Amsterdam, nieuwe tafels, de vraag van de week en kortingen van onze partners."),
+    p("Toen jij boekte, stond het vinkje voor de nieuwsbrief er nog niet bij. Daarom vraag ik het je zo even. Lijkt het je leuk? Eén klik is genoeg."),
+    `<p style="margin:6px 0 10px">${btn(d.url, "Ja, stuur me de Sunday Sips")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Geen zin? Dan hoef je niets te doen, je krijgt dan geen nieuwsbrief. Afmelden kan altijd.</span>`),
+  ] : [
+    h1(`Would you like the Sunday Sips too, ${first}? ☕`),
+    p("So lovely that you&rsquo;re joining us at the table! Every Thursday I send the Sunday Sips: a short, cosy e-mail with the best café tips in Amsterdam, new tables, the question of the week and discounts from our partners."),
+    p("When you booked, the newsletter tick box wasn&rsquo;t there yet. That&rsquo;s why I&rsquo;m asking you this way. Sounds fun? One click is all it takes."),
+    `<p style="margin:6px 0 10px">${btn(d.url, "Yes, send me the Sunday Sips")}</p>`,
+    p(`<span style="font-size:14px;color:${C.soft}">Not for you? Then you don&rsquo;t need to do anything, you won&rsquo;t get the newsletter. You can unsubscribe any time.</span>`),
+  ]).join("\n");
+  return layout(lang, nl ? "Eén klik en je krijgt elke donderdag de Sunday Sips" : "One click and you get the Sunday Sips every Thursday", body, true, "newsinvite", "");
+}
+
 // Automatic, once: got a personal code, hasn't booked yet. "One last step".
 export function mailCodeReminder(lang: Lang, d: { name: string; code: string; base: string; until: string }) {
   const nl = lang === "nl";

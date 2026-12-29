@@ -6,7 +6,7 @@
  */
 import events from "./events.json";
 import { rpc } from "./supa";
-import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailPersonal, mailNewsletterWelcome, mailNewsletter, type NewsletterIssue, type MailData } from "./emails";
+import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailPersonal, mailNewsletterWelcome, mailNewsletter, mailNewsInvite, type NewsletterIssue, type MailData } from "./emails";
 import { payUrl } from "./payLink";
 import type { Lang } from "./site";
 
@@ -115,6 +115,25 @@ export async function sendPromoGifts() {
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
     }).catch(() => null) : null;
     if (r?.ok) { await logMail(g.email, g.name, "gift", subject, g.code); await rpc("promo_mailed", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[gift]", g.code, r?.status);
+  }
+  return sent;
+}
+
+/** One-off invite (Boanna said yes on 29 dec 2026, switch: private.settings news_invite_go = 'yes'): table guests who booked before the newsletter tick box existed. Each address once. */
+export async function sendNewsInvites() {
+  const list = (await rpc<{ id: string; email: string; name: string; lang: string }[]>("news_invite_outbox", { p_token: token() })) ?? [];
+  const key = process.env.RESEND_API_KEY;
+  let sent = 0;
+  for (const g of list) {
+    const lang: Lang = g.lang === "nl" ? "nl" : "en";
+    const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+    const subject = lang === "nl" ? "Wil je de Sunday Sips ook? ☕" : "Would you like the Sunday Sips too? ☕";
+    const r = key ? await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailNewsInvite(lang, { name: g.name, url: `${base}/api/news-optin?s=${g.id}` }) }),
+    }).catch(() => null) : null;
+    if (r?.ok) { await rpc("news_invite_mark", { p_token: token(), p_email: g.email }).catch(() => null); await logMail(g.email, g.name, "newsinvite", subject); sent++; await new Promise((ok) => setTimeout(ok, 600)); } else console.error("[newsinvite]", r?.status);
   }
   return sent;
 }
