@@ -435,7 +435,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
       </div>}
       {cancelled && <p className="full" style={{ color: "var(--tomato)" }}>{lang === "nl" ? "Je betaling is niet afgerond, dus je plek is nog niet vast. Probeer het gerust opnieuw." : "Your payment wasn\u2019t completed, so your seat isn\u2019t booked yet. Feel free to try again."}</p>}
       <label className="consent full field" style={{ flexDirection: "row" }}>
-        <input type="checkbox" name="newsletter" defaultChecked />
+        <input type="checkbox" name="newsletter" defaultChecked onChange={(e) => track("form", e.currentTarget.checked ? "news_on" : "news_off")} />
         <span>{t.j_news}</span>
       </label>
       <label className="consent full field" style={{ flexDirection: "row" }}>
