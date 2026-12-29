@@ -169,6 +169,7 @@ Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 - **Ideeën van Boanna:** alles wat ze in de chat gooit voor de community (tips, nieuwtjes, kortingen, foto's) direct opslaan in `private.community_ideas` (kind, text). De geplande berichten verwerken die en zetten `used_at`.
 Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetupsinamsterdam.nl 💛", lijn, EN-tekst + "More info and sign-up: https://womensmeetupsinamsterdam.com 💛", dan Facebook community, Instagram en "Connect with the founder" (instagram.com/boannap).
 - **Zakelijk WhatsApp-nummer (vanaf 28 dec 2026): +31 6 83 63 72 21** (WhatsApp Business, `WHATSAPP_BUSINESS` in lib/site.ts). Alle community- en ledenappjes gaan voortaan vanaf dit nummer, niet meer vanaf Boanna's privénummer.
+- **WhatsApp Business-lijsten (alleen zichtbaar voor Boanna):** "Tafel <datum>" per meetup (betaalde aanmeldingen), "Nieuw", "Wil later", "Verdacht" en "Dec launch" (de meiden van de eerste meetup op 20 dec 2026: Paula, Enya, Caro en Widad; Widad zit niet in de community). Amber Mulder was fotograaf bij de launch (geen deelnemer, niet in een tafellijst). Een chat kan pas in een lijst als er een chat met het zakelijke nummer is. De Community-agent werkt de lijsten ma + do bij.
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
 
 ## Embed voor andere sites
