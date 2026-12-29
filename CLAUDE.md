@@ -35,6 +35,11 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - TikTok-lengte: TikTok toont onder de video maar ongeveer 65 tot 70 tekens (2 regels) vóór "… See more". De hele boodschap (join + we matchen je met nieuwe vriendinnen + waar) moet in die eerste ~65 tekens al compleet zijn, bijv. "✨ Join & get matched with new friends in Amsterdam's cutest cafés 🥹☕". De tekst is in totaal ~90 tot 140 tekens, dus net lang genoeg dat de hashtags niet al in het voorbeeld te zien zijn.
 - Nooit slidenummers (1/4) op carrousels. Niet te veel wijnrood; afwisselen met crème en zachtroze.
 
+## Foto's (afgesproken 29 dec 2026)
+- Gebruik echte foto's van de launch (fotograaf Amber Mulder) in plaats van AI-beelden: site, posts, mails, Instagram. Bron op Boanna's Mac: Downloads/WMA Launch fotos/ ("WMA-Launch 20 dec warm versie 2" = alle bewerkte foto's, "Top selectie" = Boanna's favorieten).
+- Liefst uit Top selectie, maar wissel af en kies bewust per post (sfeer, wie erop staat, niet steeds dezelfde meid). Geen foto's met de kerstboom (12, 13, 16), die zijn te kerstig.
+- Op de site nu: hero/galerij sfeer-1 t/m 5 = foto 25, 44, 36, 2, 46; links-hero = 21; og7 = 61; fb/welkom = 21, fb/weekend = 55.
+
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
 Elke telefoon in een video, reel, post of carrousel (bijv. WhatsApp-community video) ziet er altijd precies zo uit, nooit een eigen variant. Voorbeeld: `docs/design/telefoon-mockup.png`.
 - Zwarte iPhone-rand met ronde hoeken en een zwart eilandje (dynamic island) bovenin; scherm crème (#FBF7F1).
