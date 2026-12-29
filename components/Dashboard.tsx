@@ -271,7 +271,7 @@ export default function Dashboard() {
       <nav className="db-tabs" aria-label="Onderdelen">
         <button aria-pressed={view === "overview"} onClick={() => setView("overview")}>📊 Overzicht</button>
         <button aria-pressed={view === "mails"} onClick={() => setView("mails")}>📬 Mails{data.mail2?.mails?.length ? ` (${data.mail2.mails.length})` : ""}</button>
-        <button aria-pressed={view === "agents"} onClick={() => setView("agents")}>🤖 Agents{(() => { const n = ((data as any).agents?.items || []).filter((i: any) => i.status === "klaar").length; return n ? ` (${n})` : ""; })()}</button>
+        <button aria-pressed={view === "agents"} onClick={() => setView("agents")}>🤖 Agents{(() => { const n = ((data as any).agents?.items || []).filter((i: any) => i.status === "klaar" && !(i.platform === "whatsapp" && i.wa_group)).length; return n ? ` (${n})` : ""; })()}</button>
       </nav>
 
       {view === "agents" ? <Agents a={(data as any).agents} pw={pw} reload={() => load(pw, days, true)} /> : view === "mails" ? <MailCenter m2={data.mail2} mails={data.mails || []} subs={data.subs} /> : <>
@@ -797,7 +797,7 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
 
 /* ── Agents (own tab): what each agent does, and everything waiting for Boanna's yes ───────────── */
 const PLATFORM: Record<string, string> = { tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", intern: "Intern", mail: "Mail" };
-const ITEM_STATUS: Record<string, string> = { klaar: "Wacht op jou", goedgekeurd: "Goedgekeurd, wordt geplaatst", geplaatst: "Geplaatst", afgewezen: "Afgewezen", gedaan: "Zelf gedaan" };
+const ITEM_STATUS: Record<string, string> = { klaar: "Wacht op jou", goedgekeurd: "Goedgekeurd, wordt geplaatst", geplaatst: "Geplaatst", afgewezen: "Afgewezen", gedaan: "Zelf gedaan", fout: "Mislukt" };
 
 export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => void }) {
   const [busy, setBusy] = useState<Record<number, string>>({});
@@ -806,7 +806,10 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
   if (!a) return <div className="db-advice db-partners"><p>Even laden… lukt het niet, ververs dan het dashboard.</p></div>;
   const agents: any[] = a.agents || []; const items: any[] = a.items || [];
   const byKey = new Map(agents.map((g) => [g.key, g]));
-  const waiting = items.filter((i) => i.status === "klaar");
+  const auto = items.filter((i) => i.status === "klaar" && i.platform === "whatsapp" && i.wa_group);
+  const waiting = items.filter((i) => i.status === "klaar" && !auto.includes(i));
+  const wa = a.wa || {}; const waNames: Record<string, string> = wa.groups || {};
+  const waAge = wa.last_seen_at ? (Date.now() - new Date(wa.last_seen_at).getTime()) / 36e5 : 999;
   const done = items.filter((i) => i.status !== "klaar");
   // "Wacht op jou" grouped per agent (in dashboard order); within an agent per platform (e.g. Social media: Facebook, LinkedIn, Instagram, TikTok).
   const groups = agents.map((g) => ({ g, list: waiting.filter((i) => i.agent === g.key) })).filter((x) => x.list.length);
@@ -861,6 +864,27 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
       </section>
 
       <section className="db-card wide">
+        <h3>📲 Gaat vanzelf in WhatsApp {auto.length ? `(${auto.length})` : ""}</h3>
+        <p className="db-hint">Deze appjes verstuurt je Mac zelf via je Business-nummer (elke 15 min). Pas de tekst aan of zet hem stop vóór de tijd.</p>
+        <p className={waAge < 24 ? "ag-yes" : "ag-not"}>{waAge < 24 ? "✓" : "✕"} Verstuurder op je Mac: {wa.last_seen_at ? `laatst actief ${dt(wa.last_seen_at)}` : "nog nooit actief"}{waAge >= 24 ? " · staat je Mac aan en open?" : ""}</p>
+        {Array.isArray(wa.map) && wa.map.length > 0 && <p className="ag-link">Vaste tijden: {wa.map.map((m: any) => `${m.name} ${String(m.hour).padStart(2, "0")}:00`).join(" · ")}</p>}
+        {!auto.length && <p className="ag-empty">Er staat nu niets gepland ☕</p>}
+        {auto.map((i) => (
+          <article className="ag-item" key={i.id}>
+            <div className="ag-item-h"><span>{waNames[i.wa_group] ?? i.wa_group}</span><b className="ag-chip">WhatsApp</b>{i.plan_at && <em>gaat {dt(i.plan_at)}</em>}</div>
+            {i.title && <h4>{i.title}</h4>}
+            <div className="ag-body"><textarea value={edits[i.id] ?? i.body} onChange={(e) => setEdits((x) => ({ ...x, [i.id]: e.target.value }))} rows={8} aria-label="Tekst" /></div>
+            {i.wa_error && <p className="ag-not">Lukte nog niet ({i.wa_attempts}x): {i.wa_error}</p>}
+            <div className="ag-btns">
+              {edits[i.id] !== undefined && edits[i.id] !== i.body && <button className="ag-ok" disabled={!!busy[i.id]} onClick={() => act(i.id, "bewerken")}>{busy[i.id] === "bewerken" ? "even laden…" : "✓ Tekst opslaan"}</button>}
+              <button disabled={!!busy[i.id]} onClick={() => copy(i)}>{copied === i.id ? "Gekopieerd ✓" : "Kopieer tekst"}</button>
+              <button className="ag-no" disabled={!!busy[i.id]} onClick={() => act(i.id, "afwijzen")}>{busy[i.id] === "afwijzen" ? "even laden…" : "Niet versturen"}</button>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="db-card wide">
         <h3>Je agents</h3>
         <p className="db-hint">Wat elke agent doet, wat hij wel en niet mag, en wanneer hij werkt.</p>
         <div className="ag-grid">
@@ -879,7 +903,7 @@ export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => vo
 
       {done.length > 0 && <section className="db-card wide">
         <h3>Afgelopen 2 weken</h3>
-        <ul className="ag-log">{done.map((i) => <li key={i.id}><span>{byKey.get(i.agent)?.emoji} {i.title || i.body.slice(0, 60)}</span><b className="ag-chip">{PLATFORM[i.platform] ?? i.platform}</b><em>{ITEM_STATUS[i.status] ?? i.status}{i.posted_url ? <> · <a href={i.posted_url} target="_blank" rel="noopener">bekijk</a></> : null} · {dt(i.posted_at || i.decided_at || i.created_at)}</em></li>)}</ul>
+        <ul className="ag-log">{done.map((i) => <li key={i.id}><span>{byKey.get(i.agent)?.emoji} {i.title || i.body.slice(0, 60)}</span><b className="ag-chip">{PLATFORM[i.platform] ?? i.platform}</b><em>{i.status === "geplaatst" && i.wa_group ? `Vanzelf verstuurd in ${waNames[i.wa_group] ?? "WhatsApp"}` : ITEM_STATUS[i.status] ?? i.status}{i.status === "fout" && i.wa_error ? ` (${i.wa_error.slice(0, 80)})` : ""}{i.posted_url ? <> · <a href={i.posted_url} target="_blank" rel="noopener">bekijk</a></> : null} · {dt(i.posted_at || i.decided_at || i.created_at)}</em></li>)}</ul>
       </section>}
     </div>
   );

@@ -16,7 +16,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - De mails aan deelnemers (bevestiging, week ervoor, 2 dagen ervoor, ochtend, review) horen bij de site en gaan altijd automatisch, in de taal van de deelnemer.
 - Persoonlijke opvolgmails van de Mail-agent (aan meiden die zich aanmeldden, het formulier niet afmaakten of hun code niet gebruikten) gaan ook automatisch (afgesproken 28 dec 2026). Ze gaan mee met de dagelijkse ronde (`/api/cleanup`), elk maar één keer.
 - Alle andere mails of berichten nooit versturen zonder toestemming van Boanna.
-- **Versturen namens Women's Meetups (afgesproken 29 dec 2026):** Boanna wil graag dat Claude voor haar mailt, appt en post (WhatsApp zakelijk nummer, Facebook, Instagram, mail vanaf hello@ via de site). Claude zet de tekst klaar en verstuurt zodra Boanna in de chat "ja"/"doe" zegt, per bericht (één woord is genoeg). Nooit vanaf haar privé-Gmail (boannanp@gmail.com) en nooit vanaf haar privé WhatsApp-nummer; de Gmail-connector is privé, dus mails gaan via de site (Resend, hello@). Geplande agents zetten klaar, versturen niet zelf zonder haar ja.
+- **Versturen namens Women's Meetups (afgesproken 29 dec 2026):** Boanna wil graag dat Claude voor haar mailt, appt en post (WhatsApp zakelijk nummer, Facebook, Instagram, mail vanaf hello@ via de site). Claude zet de tekst klaar en verstuurt zodra Boanna in de chat "ja"/"doe" zegt, per bericht (één woord is genoeg). Nooit vanaf haar privé-Gmail (boannanp@gmail.com) en nooit vanaf haar privé WhatsApp-nummer; de Gmail-connector is privé, dus mails gaan via de site (Resend, hello@). Geplande agents zetten klaar, versturen niet zelf zonder haar ja. **Uitzondering, afgesproken 29 dec 2026:** de WhatsApp-groepsappjes van de Community-agent gaan *helemaal automatisch* (Boanna koos dit zelf), zie "WhatsApp automatisch versturen".
 
 ## Mails netjes kaderen (altijd)
 - Links, @handles en websites in mails nooit halverwege laten afbreken: elk op een eigen regel, op één lijn (white-space:nowrap), zo nodig iets kleiner of de foto kleiner.
@@ -188,3 +188,11 @@ Elke nieuwe taak die Boanna geeft, deel je altijd in bij de juiste agent. Is het
 - 🎯 **Conversie** (`conversie`): trechter, bronnen, mails, zelf A/B-tests op de hero-teksten (`public.experiments`), grotere ideeën na Boanna's ja.
 - 🎨 **Portfolio**: Boanna's eigen portfolio, boekhouding en Complimentenmakers. Hoort niet bij Women's Meetups en niet in dit dashboard.
 Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste bestaande) en vraag het kort.
+
+
+## WhatsApp automatisch versturen (sinds 29 dec 2026)
+- Op Boanna's Mac draait **wacli** (gekoppeld aan het Business-nummer) en een launchd-taakje `nl.womensmeetups.whatsapp` dat elke 15 min `~/bin/wma-wa.js` draait (JXA). Dat haalt via `public.wa_due(token)` op wat klaarstaat, verstuurt met `wacli send text --to <jid>` en meldt terug met `public.wa_done`. Token-hash staat in `private.wa_sender`; `last_seen_at` laat zien of de Mac actief is, `last_info` de groepslijst.
+- Wat verstuurd wordt: `private.agent_items` met agent='whatsapp', platform='whatsapp', status='klaar', `wa_group` gevuld en `plan_at` tussen nu en 7 dagen geleden. Max 3 per run, 3 pogingen, daarna status 'fout' met `wa_error`.
+- Een insert-trigger (`private.wa_autoplan`) vult `wa_group` en `plan_at` zelf op basis van de titel via `private.wa_group_map`: "Dutch practice…" 10:00, "Announcements…" 11:00, "Groep: ☕ Coffee/🏡 Housing/🛍️ Offerings/💼 Work…" 12:00. Is het tijdstip al voorbij (zondagavond-appje), dan over 10 min. Titels die met "Vast" beginnen gaan nooit automatisch. Agents hoeven dus alleen de juiste titel te gebruiken.
+- Facebook-community, polls en privéberichten blijven handwerk (klaarzetten, Boanna plaatst).
+- Dashboard, tabblad Agents: blok "📲 Gaat vanzelf in WhatsApp" (tekst aanpassen of "Niet versturen") en status van de Mac-verstuurder.
