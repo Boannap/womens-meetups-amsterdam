@@ -34,6 +34,7 @@ const PALETTE = ["#E4472F", "#F3A9B8", "#4F7DB8", "#4E6B3A", "#D9652B", "#8E1B2C
 function sourceName(r: string): string {
   const x = (r || "").toLowerCase();
   if (!x || x === "direct") return "Direct (link of getypt)";
+  if (x.startsWith("qr-flyer")) return "Flyer-QR of WhatsApp-link (op telefoon, geschat)";
   if (x.includes("instagram")) return "Instagram";
   if (x.includes("google")) return "Google";
   if (x.includes("whatsapp") || x.includes("wa.me")) return "WhatsApp";
