@@ -121,6 +121,12 @@ export async function sendPromoGifts() {
 
 /** One-off invite (Boanna said yes on 29 dec 2026, switch: private.settings news_invite_go = 'yes'): table guests who booked before the newsletter tick box existed. Each address once. */
 export async function sendNewsInvites() {
+  // Test for Boanna: private.settings news_invite_test = <address>; sends NL + EN once, then clears itself.
+  const test = await rpc<string | null>("news_invite_test_take", { p_token: token() }).catch(() => null);
+  if (test) for (const lang of ["nl", "en"] as Lang[]) {
+    const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
+    await resend(test, `[TEST] ${lang === "nl" ? "Wil je de Sunday Sips ook? ☕" : "Would you like the Sunday Sips too? ☕"}`, mailNewsInvite(lang, { name: "Boanna", url: `${base}/${lang === "nl" ? "nieuwsbrief" : "newsletter"}?joined=1` })).catch(() => false);
+  }
   const list = (await rpc<{ id: string; email: string; name: string; lang: string }[]>("news_invite_outbox", { p_token: token() })) ?? [];
   const key = process.env.RESEND_API_KEY;
   let sent = 0;
