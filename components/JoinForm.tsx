@@ -434,12 +434,10 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
         {refErr && <p style={{ color: "var(--tomato)", marginTop: 8 }}>{refErr}</p>}
       </div>}
       {cancelled && <p className="full" style={{ color: "var(--tomato)" }}>{lang === "nl" ? "Je betaling is niet afgerond, dus je plek is nog niet vast. Probeer het gerust opnieuw." : "Your payment wasn\u2019t completed, so your seat isn\u2019t booked yet. Feel free to try again."}</p>}
-      {waitlist ? (
-        <label className="consent full field" style={{ flexDirection: "row" }}>
-          <input type="checkbox" name="newsletter" defaultChecked />
-          <span>{t.j_news}</span>
-        </label>
-      ) : null}
+      <label className="consent full field" style={{ flexDirection: "row" }}>
+        <input type="checkbox" name="newsletter" defaultChecked />
+        <span>{t.j_news}</span>
+      </label>
       <label className="consent full field" style={{ flexDirection: "row" }}>
         <input type="checkbox" name="consent" required />
         <span>{linkify(t.j_consent, lang)}</span>
