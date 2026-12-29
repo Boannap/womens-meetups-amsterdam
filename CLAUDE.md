@@ -199,5 +199,6 @@ Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste
 - **Polls** gaan ook automatisch: titel begint met "Poll", body = regel `POLL`, dan de vraag, dan elke optie op een eigen regel ("NL / EN"). Naar Announcements, 5 min na het bericht (`wacli send poll`).
 - **Facebook-community** gaat ook automatisch: items van agent 'whatsapp' met platform 'facebook' krijgen bij insert status 'goedgekeurd' en target_url van de groep; de Social media-agent op de Mac (dagelijks 17:37) plaatst ze in de groep, niet op de pagina.
 - Omdat alles vanzelf gaat: geen invulplekken ([highlight]) in teksten, niets verzinnen.
+- **Nachtrust (afgesproken 29 dec 2026):** nooit WhatsApp-berichten (groep of privé), mails aan meiden of posts versturen tussen 21:00 en 09:00 (Amsterdam). Ook niet als Boanna laat op de avond "ja" zegt: dan inplannen voor de volgende ochtend (rond 10:00) en dat zo zeggen. `public.wa_due` geeft tussen 21:00 en 09:00 niets terug, dus de Mac-verstuurder wacht vanzelf tot 09:00.
 - Privéberichten aan leden blijven handwerk.
 - Dashboard, tabblad Agents: blok "📲 Gaat vanzelf in WhatsApp" (tekst aanpassen of "Niet versturen") en status van de Mac-verstuurder.
