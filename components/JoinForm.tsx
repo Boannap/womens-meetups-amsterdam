@@ -124,7 +124,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const seats = useSeats();
   const isFull = (id: string) => { const e = upcoming.find((x) => x.id === id); return !!e && isEventFull(e, seats); };
   const [eventId, setEventId] = useState<string>(() => (upcoming.find((e) => !isFull(e.id)) ?? upcoming[0])?.id ?? "");
-  const waitlist = isFull(eventId);
+  const waitlist = isFull(eventId) && !promo?.startsWith("GUEST-"); // invited guest (Boanna's own guest) always gets a seat, also when the date is full
   useEffect(() => {
     const pick = (ev: Event) => setEventId((ev as CustomEvent<string>).detail);
     // ?date=2027-01-10 (from the embed on partner sites) picks that date straight away.
