@@ -98,7 +98,19 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
 - **Eerst lezen, dan posten (afgesproken 29 dec 2026):** vóór een groepsbericht eerst kijken wat er net in die groep gezegd is. Heeft iemand zich voorgesteld of iets gedeeld waar nog niemand op reageerde, dan daar eerst lief op ingaan (met haar naam, "welkom!", iets uit haar bericht noemen) of het eigen bericht even uitstellen. Nooit er meteen een bericht overheen sturen, dan lijkt het alsof Boanna haar negeert.
 - **Woorden die Boanna niet wil:** "lieverd(s)" en "echt" (klinkt stom). Gewoon weglaten of "goed", "super" gebruiken.
 - **Aanhef persoonlijk appje:** liefst met haar voornaam ("Hee Babeth!" / "Hey Adelina!"), dat is persoonlijker. Vrouwen van 30+ (leeftijd in signups): nooit "girl", iets rustiger en minder speels (minder emoji's).
-- **Geboekte meiden:** heeft ze al een tafel, dan in persoonlijke antwoorden géén website/Instagram-links (overbodig); wel de Facebook-community (https://www.facebook.com/groups/womensmeetupsamsterdam) als leuke tip.
+- **Geboekte meiden:** heeft ze al een tafel, dan in persoonlijke antwoorden géén website-link (overbodig), wel Instagram + Facebook-community "voor updates en foto's van de andere tafels". Nooit aantallen of leeftijden van anderen noemen. Goedgekeurd voorbeeld (Babeth, 29 dec 2026, 30+, vroeg naar leeftijden):
+  ```
+  Hee Babeth! Dankjewel, wat leuk om te horen 💕
+
+  Ja hoor, er doen ook vrouwen van in de 30 mee. Ik match de tafels zelf en let er goed op dat je bij vrouwen zit die bij jouw leeftijd en vibe passen, dus dat komt helemaal goed.
+
+  Op Instagram en in onze Facebook-community deel ik updates en foto's van de andere tafels, leuk om alvast even te kijken:
+  https://instagram.com/womensmeetupsinamsterdam
+  https://www.facebook.com/groups/womensmeetupsamsterdam
+
+  Liefs en tot snel aan tafel,
+  Boanna 💛
+  ```
 - **Spelling (altijd):** tikfouten van Boanna in teksten die ze aanlevert altijd stil verbeteren.
 - **Appjes netjes opbouwen (altijd):** lege regel tussen elk blokje (aanhef, nieuws, tafels, vraag, link, afsluiting); de groet ("Fijne feestdagen!") en "Boanna 💛" elk apart onderaan, nooit alles achter elkaar.
 - **Stand van de tafels:** nooit aantal vrije plekken of aanmeldingen noemen, alleen hoeveel tafels er al zijn (betaald / 6, naar boven, max 4; 1 = "de eerste tafel is er al").
@@ -214,5 +226,5 @@ Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste
 - **Facebook-groep én Facebook-pagina** gaan ook automatisch, elk met een eigen passende tekst: groep = intern en gezellig voor leden, open vraag, geen hashtags (titel "Facebook-community…"); pagina = openbare uitnodiging voor nieuwe meiden met wat we doen, eerstvolgende datum, aanmeldlink en max 5 hashtags (titel "Facebook-pagina…", andere foto). Items van agent 'whatsapp' met platform 'facebook' krijgen bij insert status 'goedgekeurd' en de juiste target_url; de Social media-agent op de Mac (dagelijks 17:37) plaatst ze. Heeft de Social-agent die dag al een eigen paginapost, dan geen extra pagina-versie.
 - Omdat alles vanzelf gaat: geen invulplekken ([highlight]) in teksten, niets verzinnen.
 - **Nachtrust (afgesproken 29 dec 2026):** nooit WhatsApp-berichten (groep of privé), mails aan meiden of posts versturen tussen 21:00 en 09:00 (Amsterdam). Ook niet als Boanna laat op de avond "ja" zegt: dan inplannen voor de volgende ochtend (rond 10:00) en dat zo zeggen. `public.wa_due` geeft tussen 21:00 en 09:00 niets terug, dus de Mac-verstuurder wacht vanzelf tot 09:00.
-- Privéberichten aan leden blijven handwerk.
+- **Privé-antwoorden gaan vanzelf (afgesproken 29 dec 2026):** de Community-agent (Mac, dagelijks 11:23 en 16:23) beantwoordt nieuwe privéberichten van leden zelf vanaf het zakelijke nummer, in de stijl hierboven. Twijfel (klacht, geld, terugbetaling, ruzie, verdacht, iets wat alleen Boanna weet): niet antwoorden maar als info-item in het dashboard zetten.
 - Dashboard, tabblad Agents: blok "📲 Gaat vanzelf in WhatsApp" (tekst aanpassen of "Niet versturen") en status van de Mac-verstuurder.
