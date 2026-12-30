@@ -272,7 +272,7 @@ export default function Dashboard() {
       <nav className="db-tabs" aria-label="Onderdelen">
         <button aria-pressed={view === "overview"} onClick={() => setView("overview")}>📊 Overzicht</button>
         <button aria-pressed={view === "mails"} onClick={() => setView("mails")}>📬 Mails{data.mail2?.mails?.length ? ` (${data.mail2.mails.length})` : ""}</button>
-        <button aria-pressed={view === "agents"} onClick={() => setView("agents")}>🤖 Agents{(() => { const n = ((data as any).agents?.items || []).filter((i: any) => i.status === "klaar" && !(i.platform === "whatsapp" && i.wa_group)).length; return n ? ` (${n})` : ""; })()}</button>
+        <button aria-pressed={view === "agents"} onClick={() => setView("agents")}>🤖 Agents{(() => { const n = ((data as any).agents?.items || []).filter((i: any) => i.status === "klaar" && !HIDDEN_ITEM(i) && !(i.platform === "whatsapp" && i.wa_group)).length; return n ? ` (${n})` : ""; })()}</button>
       </nav>
 
       {view === "agents" ? <Agents a={(data as any).agents} pw={pw} reload={() => load(pw, days, true)} /> : view === "mails" ? <MailCenter m2={data.mail2} mails={data.mails || []} subs={data.subs} /> : <>
@@ -800,12 +800,15 @@ function MailCenter({ m2, mails, subs }: { m2: any; mails: any[]; subs?: any }) 
 const PLATFORM: Record<string, string> = { tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", intern: "Intern", mail: "Mail" };
 const ITEM_STATUS: Record<string, string> = { klaar: "Wacht op jou", goedgekeurd: "Goedgekeurd, wordt geplaatst", geplaatst: "Geplaatst", afgewezen: "Afgewezen", gedaan: "Zelf gedaan", fout: "Mislukt" };
 
+const HIDDEN_ITEM = (i: any) => ["mail", "verzenden", "gemaild"].includes(i.status) || (i.kind === "info" && ["cijfers", "conversie"].includes(i.agent));
+
 export function Agents({ a, pw, reload }: { a: any; pw: string; reload: () => void }) {
   const [busy, setBusy] = useState<Record<number, string>>({});
   const [edits, setEdits] = useState<Record<number, string>>({});
   const [copied, setCopied] = useState<number | null>(null);
   if (!a) return <div className="db-advice db-partners"><p>Even laden… lukt het niet, ververs dan het dashboard.</p></div>;
-  const agents: any[] = a.agents || []; const items: any[] = a.items || [];
+  // Overzichtjes (info) van Cijfers en Conversie gaan sinds 30 dec 2026 in de weekmail aan Boanna, niet meer in het dashboard.
+  const agents: any[] = a.agents || []; const items: any[] = (a.items || []).filter((i: any) => !HIDDEN_ITEM(i));
   const byKey = new Map(agents.map((g) => [g.key, g]));
   const auto = items.filter((i) => i.status === "klaar" && i.platform === "whatsapp" && i.wa_group);
   const waiting = items.filter((i) => i.status === "klaar" && !auto.includes(i));

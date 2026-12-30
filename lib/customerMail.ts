@@ -352,3 +352,47 @@ export async function sendAgentMails() {
   }
   return sent;
 }
+
+/**
+ * Weekrapport van de agents (Boanna 30 dec 2026: "Info / overzichtjes voortaan in een weekmail aan mezelf").
+ * The overviews (kind='info') of Cijfers and Conversie no longer show in the dashboard; once a week they go to hello@ in one mail.
+ * Claimed first (status 'verzenden'), then mailed, then 'gemaild', so it never goes out twice. Nothing waiting = no mail.
+ */
+export type AgentReportItem = { id: number; agent: string; title?: string | null; body: string; created_at: string };
+const REPORT_AGENTS: [string, string][] = [["cijfers", "📈 Cijfers"], ["conversie", "🎯 Conversie"]];
+export function agentReportHtml(items: AgentReportItem[]) {
+  const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const dag = (x: string) => new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Amsterdam" }).format(new Date(x));
+  // Long words (links, numbers) may wrap instead of pushing the mail sideways on a phone.
+  const card = (i: AgentReportItem) => `<div style="background:#FFFFFF;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:1px solid #F3D3DA">
+<p style="margin:0 0 2px;font-weight:bold;color:#5A0F14;font-size:16px">${esc(i.title || "Overzicht")}</p>
+<p style="margin:0 0 10px;color:#9B7A7E;font-size:12px">${esc(dag(i.created_at))}</p>
+${i.body.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => `<p style="margin:0 0 8px;overflow-wrap:anywhere;word-break:break-word">${esc(l)}</p>`).join("")}
+</div>`;
+  const known = new Set(REPORT_AGENTS.map((a) => a[0]));
+  const blocks: [string, AgentReportItem[]][] = [...REPORT_AGENTS.map(([k, n]) => [n, items.filter((i) => i.agent === k)] as [string, AgentReportItem[]]), ["📌 Overige agents", items.filter((i) => !known.has(i.agent))]];
+  const used = blocks.filter((b) => b[1].length);
+  const names = used.map((b) => b[0].replace(/^\S+\s/, "")).join(" en ").replace(/ en (?=.* en )/g, ", ");
+  return `<div style="background:#FBF3EA;padding:16px 12px;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#3A1A1C">
+<div style="max-width:620px;margin:0 auto">
+<h2 style="color:#5A0F14;margin:0 0 6px;font-size:22px">Weekrapport van je agents 📈</h2>
+<p style="margin:0 0 16px;background:#F9D9DF;border-radius:12px;padding:10px 14px">${items.length} ${items.length === 1 ? "overzichtje" : "overzichtjes"} van ${esc(names.toLowerCase())}, alles op één plek. Je hoeft hier niets mee te doen, het is ter info ☕</p>
+${used.map(([n, list]) => `<h3 style="color:#5A0F14;margin:18px 0 8px;font-size:17px">${n}</h3>${list.map(card).join("")}`).join("")}
+<p style="margin:20px 0 0;color:#9B7A7E;font-size:12px">Automatisch elke maandagochtend. Iets aanpassen? Zeg het tegen Claude.</p>
+</div></div>`;
+}
+
+export async function sendAgentReport() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 0;
+  const items = (await rpc<AgentReportItem[]>("agent_report_claim", { p_token: token() }).catch(() => null)) ?? [];
+  if (!items.length) return 0;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekrapport van je agents 📈", html: agentReportHtml(items) }),
+  }).catch(() => null);
+  const ok = !!r?.ok;
+  if (!ok) console.error("[agent report]", r?.status);
+  await rpc("agent_report_done", { p_token: token(), p_ids: items.map((i) => i.id), p_ok: ok }).catch(() => null);
+  return ok ? items.length : 0;
+}

@@ -236,6 +236,7 @@ Elke nieuwe taak die Boanna geeft, deel je altijd in bij de juiste agent. Is het
 - 🤝 **Collabs** (`collabs`): acties die aflopen, bedankjes en DM's aan partners.
 - 🎯 **Conversie** (`conversie`): trechter, bronnen, mails, zelf A/B-tests op de hero-teksten (`public.experiments`), grotere ideeën na Boanna's ja.
 - 🎨 **Portfolio**: Boanna's eigen portfolio, boekhouding en Complimentenmakers. Hoort niet bij Women's Meetups en niet in dit dashboard.
+Overzichtjes (info) van Cijfers en Conversie gaan niet in het dashboard maar in de weekmail aan Boanna (maandag), agents zetten ze met status 'mail'.
 Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste bestaande) en vraag het kort.
 
 
