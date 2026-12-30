@@ -46,8 +46,8 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - Gebruik echte foto's van de launch (fotograaf Amber Mulder) in plaats van AI-beelden: site, posts, mails, Instagram. Bron op Boanna's Mac: Downloads/WMA Launch fotos/ ("WMA-Launch 20 dec warm versie 2" = alle bewerkte foto's, "Top selectie" = Boanna's favorieten).
 - Liefst uit Top selectie, maar wissel af en kies bewust per post (sfeer, wie erop staat, niet steeds dezelfde meid). Geen foto's met de kerstboom (12, 13, 16), die zijn te kerstig.
 - **Nooit meer AI-beelden (afgesproken 30 dec 2026):** overal alleen echte foto's (launch, Amber Mulder). Kom je ergens nog een AI-foto tegen (eventpagina's, site, mails, posts, dashboards van Eventbrite/Luma/Hipsy/Weeknights), meteen vervangen en weghalen.
-- **Volgorde van foto's (afgesproken 30 dec 2026):** eerst altijd een groepsfoto met de gezichten van de meiden (of de proost-foto 21). Daarna afwisselen: sowieso een van de vragenkaartjes, de proost is leuk, eventueel een van Amsterdam zelf (uitzicht, tram), koffie/tafel. Foto's zonder gezichten nooit als eerste.
-- Eventpagina's nu: 10 jan = 21 (proost) eerst, dan kaartjes; 7 feb = 52 (meiden aan tafel) eerst, dan kaartjes, dan proost (Eventbrite). Luma en Hipsy hebben één foto: 10 jan = 21, 7 feb = 52.
+- **Volgorde van foto's (afgesproken 30 dec 2026):** eerst altijd een groepsfoto met de gezichten van de meiden (of de proost-foto 21). Daarna afwisselen: sowieso een van de vragenkaartjes, de proost is leuk, eventueel een van Amsterdam zelf (uitzicht, tram), koffie/tafel. Altijd minstens één foto van lachende meiden erbij (bv. 44, 46, 52). Foto's zonder gezichten nooit als eerste.
+- Eventpagina's nu: 10 jan = 21 (proost) eerst, dan kaartjes, dan 44 (lachend); 7 feb = 52 (meiden aan tafel) eerst, dan kaartjes, dan proost (Eventbrite). Luma en Hipsy hebben één foto: 10 jan = 21, 7 feb = 52.
 - Op de site nu: hero/galerij sfeer-1 t/m 5 = foto 25, 44, 36, 2, 46; links-hero = 21; og7 = 61; fb/welkom = 21, fb/weekend = 55.
 
 ## Review-/quote-posts (vaste stijl, goedgekeurd 29 dec 2026)
