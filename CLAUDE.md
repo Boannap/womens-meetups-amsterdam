@@ -102,6 +102,16 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 
   "Alle meiden waren een goede match met elkaar, waardoor er een goede sfeer ontstond!" - Enya (24) na onze allereerste tafel in december 💕
   ```
+- **Facebook-pagina: alleen Engels (afgesproken 30 dec 2026).** Zelfde korte opbouw (hook + CTA, één alinea, quote/nieuwtje), geen NL-deel, geen lijn, geen 🇬🇧. Goedgekeurd voorbeeld (Enya):
+  ```
+  👇🏽👇🏽Read Enya's full story below 🔗 Ready for new friends? Link in bio
+
+  Six women, one cosy café in Amsterdam, matched on personality through a short quiz. With a host and our conversation cards the chat flows naturally, the girls in December were still chatting two hours later ☕
+
+  "All the girls were a great match, which created such a good vibe!" - Enya (24) after our very first table in December 💕
+
+  #amsterdam #makingfriends #girlsinamsterdam #expatsinamsterdam #vriendinnen
+  ```
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
 
 
