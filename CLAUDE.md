@@ -66,6 +66,7 @@ Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-
 - Onderaan (bottom 80px, links/rechts 70px) een crème afgerond balkje: ♥♥♥♥♥ in roze (#E4677A), quote in Caveat wijnrood ~54px, Engelse vertaling klein cursief grijs, "<Naam>, <leeftijd> · Meetup <maand>" vet wijnrood.
 - Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
 - Wie wie is op de launchfoto's staat in private.community_members.notes ("Foto launch: ...").
+- **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51).
 
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
 Elke telefoon in een video, reel, post of carrousel (bijv. WhatsApp-community video) ziet er altijd precies zo uit, nooit een eigen variant. Voorbeeld: `docs/design/telefoon-mockup.png`.
