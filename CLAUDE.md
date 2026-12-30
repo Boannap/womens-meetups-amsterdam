@@ -67,7 +67,7 @@ Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-
 - Onderaan (bottom 80px, links/rechts 70px) een crème afgerond balkje: ♥♥♥♥♥ in roze (#E4677A), quote in Caveat wijnrood ~54px, Engelse vertaling klein cursief grijs, "<Naam>, <leeftijd> · Meetup <maand>" vet wijnrood.
 - Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
 - Wie wie is op de launchfoto's staat in private.community_members.notes ("Foto launch: ...").
-- **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Caption altijd kort in de stijl van "Kort en nieuwsgierig maken" (Social-teksten). Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51). Is er een foto, zet die dan ook vanzelf bij haar review op de site (`public/reviews/<naam>.jpg`, 400x400 rond het gezicht, en `reviews.photo` = '/reviews/<naam>.jpg'), zonder het te vragen.
+- **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Caption altijd kort en alleen Engels, zie "Caption bij review-posts" (Social-teksten). Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51). Is er een foto, zet die dan ook vanzelf bij haar review op de site (`public/reviews/<naam>.jpg`, 400x400 rond het gezicht, en `reviews.photo` = '/reviews/<naam>.jpg'), zonder het te vragen.
 - **Foto bij de review (30 dec 2026):** beide reviewformulieren vragen vrijblijvend om een foto van jezelf of je tafel, met een vinkje "mag bij mijn review en op de socials". De foto komt in `private.review_photos` en als bijlage in een mail "📸 Foto bij review van <naam>" naar hello@. Alleen gebruiken als ze het vinkje aanzette; anders is hij alleen voor Boanna.
 
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
@@ -102,7 +102,7 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 
   "Alle meiden waren een goede match met elkaar, waardoor er een goede sfeer ontstond!" - Enya (24) na onze allereerste tafel in december 💕
   ```
-- **Facebook-pagina: alleen Engels (afgesproken 30 dec 2026).** Zelfde korte opbouw (hook + CTA, één alinea, quote/nieuwtje), geen NL-deel, geen lijn, geen 🇬🇧. Goedgekeurd voorbeeld (Enya):
+- **Caption bij review-posts: alleen Engels (afgesproken 30 dec 2026).** Zelfde korte opbouw (hook + CTA, één alinea, quote als afsluiter in het Engels), geen NL-deel, geen lijn, geen 🇬🇧. Dit vervangt het NL+EN-voorbeeld hierboven voor review-posts. Goedgekeurd voorbeeld (Enya):
   ```
   👇🏽👇🏽Read Enya's full story below 🔗 Ready for new friends? Link in bio
 
