@@ -66,7 +66,7 @@ Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-
 - Onderaan (bottom 80px, links/rechts 70px) een crème afgerond balkje: ♥♥♥♥♥ in roze (#E4677A), quote in Caveat wijnrood ~54px, Engelse vertaling klein cursief grijs, "<Naam>, <leeftijd> · Meetup <maand>" vet wijnrood.
 - Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
 - Wie wie is op de launchfoto's staat in private.community_members.notes ("Foto launch: ...").
-- **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51). Is er een foto, zet die dan ook vanzelf bij haar review op de site (`public/reviews/<naam>.jpg`, 400x400 rond het gezicht, en `reviews.photo` = '/reviews/<naam>.jpg'), zonder het te vragen.
+- **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Caption altijd kort in de stijl van "Kort en nieuwsgierig maken" (Social-teksten). Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51). Is er een foto, zet die dan ook vanzelf bij haar review op de site (`public/reviews/<naam>.jpg`, 400x400 rond het gezicht, en `reviews.photo` = '/reviews/<naam>.jpg'), zonder het te vragen.
 - **Foto bij de review (30 dec 2026):** beide reviewformulieren vragen vrijblijvend om een foto van jezelf of je tafel, met een vinkje "mag bij mijn review en op de socials". De foto komt in `private.review_photos` en als bijlage in een mail "📸 Foto bij review van <naam>" naar hello@. Alleen gebruiken als ze het vinkje aanzette; anders is hij alleen voor Boanna.
 
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
@@ -93,6 +93,14 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 - Instagram: "🔗 Link in bio". LinkedIn (afgesproken 30 dec 2026): posts https://womensmeetupsinamsterdam.nl/nl/li-post (NL) en https://womensmeetupsinamsterdam.com/li-post (EN); website-knop en events op de bedrijfspagina /nl/li en /li. Ook deze openen meteen het formulier met de eerstvolgende datum en tellen als LinkedIn.
 - Facebook (pagina): https://womensmeetupsinamsterdam.nl/nl/fb (NL) en https://womensmeetupsinamsterdam.com/fb (EN). Facebook-community-groep: https://womensmeetupsinamsterdam.nl/nl/fbgroep (NL) en https://womensmeetupsinamsterdam.com/fbgroep (EN). Nooit meer de kale homepage-link op Facebook: deze korte links openen meteen het formulier met de eerstvolgende niet-volle datum al gekozen, en tellen als Facebook in het dashboard.
 - **Taal per bezoeker (30 dec 2026):** wie via de NL/EN-knop van .nl naar .com wisselt (of andersom) houdt hetzelfde bezoek-id en dezelfde A/B-variant, en telt mee in de taal waar ze eindigde. Agents die conversie per taal berekenen: per sid de laatste taal gebruiken, niet beide.
+- **Kort en nieuwsgierig maken (afgesproken 30 dec 2026):** captions kort houden. De eerste regel moet zorgen dat ze verder willen lezen ("Lees Enya's hele review 👇🏾") en/of meteen een CTA geven ("Ready voor nieuwe vriendinnen? 🔗 Link in bio"); verder lezen is ook een CTA. Opbouw: 1) hook + CTA, 2) één korte alinea wat we doen, 3) de quote of het nieuwtje als afsluiter. Dan lijn, Engels in dezelfde opbouw, hashtags. Voorbeeld review-post (Enya, goedgekeurd):
+  ```
+  🇬🇧👇🏾 Lees Enya's hele review na onze allereerste tafel in december👇🏾💕 Ready voor nieuwe vriendinnen? 🔗 Link in bio
+
+  Zes vrouwen, één knus café in Amsterdam, gematcht op persoonlijkheid via een korte quiz. Met een host en onze vragenkaartjes gaat het gesprek vanzelf, de meiden in december zaten twee uur later nog te kletsen ☕
+
+  "Alle meiden waren een goede match met elkaar, waardoor er een goede sfeer ontstond!" - Enya (24) na onze allereerste tafel in december 💕
+  ```
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
 
 
