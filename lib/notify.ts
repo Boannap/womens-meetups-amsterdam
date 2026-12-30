@@ -145,9 +145,9 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
   if (tableFull) lines.push(``, `Tafel ${tableFull.paid / SEATS} is nu vol!`);
   if (evs.length) {
     lines.push(``, `Stand per datum:`);
-    for (const e of evs) {
+    for (const e of [...evs].sort((a, b) => Number(b.event_id === eventId) - Number(a.event_id === eventId))) {
       lines.push(`• ${dateNl(e.event_id)}: ${e.paid} van ${MAX_TABLES * SEATS} plekken bezet, nog ${MAX_TABLES * SEATS - e.paid} vrij${e.waitlist && (e.paid >= MAX_TABLES * SEATS || e.event_id === "2026-12-20") ? ` · wachtlijst: ${e.waitlist}` : ""}`);
-      planFor(e.event_id).forEach((tb, i) => lines.push(`   Tafel ${i + 1} (${LANG_NL[tb.lang]}${tb.ages ? `, ${tb.ages} jaar` : ""}): ${tb.guests.map((g) => g.name).join(", ")}${tb.notes.length ? ` [let op: ${tb.notes.join(", ")}]` : ""}`));
+      if (e.event_id === eventId) planFor(e.event_id).forEach((tb, i) => lines.push(`   Tafel ${i + 1} (${LANG_NL[tb.lang]}${tb.ages ? `, ${tb.ages} jaar` : ""}): ${tb.guests.map((g) => g.name).join(", ")}${tb.notes.length ? ` [let op: ${tb.notes.join(", ")}]` : ""}`));
     }
   }
   lines.push(``, `Dashboard: https://womensmeetupsinamsterdam.com/dashboard`);
@@ -156,13 +156,13 @@ export async function notifySignup(kind: "paid" | "waitlist" | "free", eventId: 
     `<tr><td style="padding:7px 14px 7px 0;font:13px Arial,sans-serif;color:#8a6466;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:7px 0;font:15px Arial,sans-serif;color:#2A1416;vertical-align:top">${esc(v)}</td></tr>`).join("");
   const quizHtml = quizRows.length ? `<div style="font:bold 12px Arial,sans-serif;letter-spacing:3px;color:#5A0F14;margin:22px 0 8px">QUIZANTWOORDEN</div>` + quizRows.map(([q, a]) =>
     `<div style="font:13px Arial,sans-serif;color:#8a6466;margin-top:8px">${esc(q)}</div><div style="font:15px Arial,sans-serif;color:#2A1416">${esc(a)}</div>`).join("") : "";
-  const stand = evs.map((e) => `
+  const stand = [...evs].sort((a, b) => Number(b.event_id === eventId) - Number(a.event_id === eventId)).map((e) => `
     <div style="background:#FCF8F1;border-radius:14px;padding:14px 16px;margin:0 0 10px">
       <div style="font:bold 15px Arial,sans-serif;color:#5A0F14;margin-bottom:6px">${esc(dateNl(e.event_id))}${e.event_id === eventId ? " ✨" : ""}</div>
       <div style="font:14px Arial,sans-serif;color:#4a2a2d;margin-bottom:4px">${e.paid} van ${MAX_TABLES * SEATS} plekken bezet · nog <b>${MAX_TABLES * SEATS - e.paid}</b> vrij</div>
       ${e.waitlist && (e.paid >= MAX_TABLES * SEATS || e.event_id === "2026-12-20") ? `<div style="display:inline-block;font:bold 13px Arial,sans-serif;color:#5A0F14;background:#F9D9DF;border-radius:999px;padding:3px 10px;margin-bottom:4px">⏳ Wachtlijst: ${e.waitlist}</div>` : ""}
       ${seatChips(planFor(e.event_id), e.paid)}
-      ${e.paid ? `<div style="font:12px Arial,sans-serif;color:#8a6466;margin-top:6px">Voorstel tafelindeling (taal, leeftijd en een mix van praters en luisteraars):</div>${planHtml(planFor(e.event_id))}` : ""}
+      ${e.paid && e.event_id === eventId ? `<div style="font:12px Arial,sans-serif;color:#8a6466;margin-top:6px">Voorstel tafelindeling (taal, leeftijd en een mix van praters en luisteraars):</div>${planHtml(planFor(e.event_id))}` : ""}
     </div>`).join("");
   const banner = tableFull ? `<div style="background:#F3A9B8;color:#5A0F14;border-radius:12px;padding:12px 16px;font:bold 15px Arial,sans-serif;margin:0 0 16px">🎉 Tafel ${tableFull.paid / SEATS} is nu vol!</div>` : "";
 
