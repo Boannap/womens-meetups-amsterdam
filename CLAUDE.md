@@ -25,6 +25,12 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 ## Sunday Sips (afgesproken 29 dec 2026)
 - Elke nieuwsbrief vraagt de meiden zelf tips in te sturen (leuke plekjes, events die ze aanraden) via "Stuur je tip in" (mail naar hello@). Ingestuurde tips opslaan in private.community_ideas (kind 'tip', met voornaam als ze dat goed vond) en de leukste in de volgende Sunday Sips delen ("tip van <naam>").
 
+## Amsterdam-tips zelf bedenken (afgesproken 30 dec 2026)
+- Agents (Community en Mail) bedenken zelf, zonder dat Boanna erom vraagt, actuele tips voor appjes, Facebook en Sunday Sips. Altijd eerst opzoeken (WebSearch), niets verzinnen.
+- Denk aan: feestdagen en seizoen (oud en nieuw, Valentijn, Koningsdag, Pride, Sinterklaas, kerst) gecombineerd met Amsterdam-plekjes ontdekken, nieuwe plekjes (cafés, restaurants, winkels), leuke bioscopen (bv. Eye, The Movies, Kriterion, Pathé Tuschinski, Rialto, LAB111) en films die draaien.
+- Waar het kan één linkje naar iets voor vrouwen: een event, workshop of vrouwencommunity-ding. Geen concurrerende vriendinnen-clubs of matchingconcepten (zie Geen zelfpromotie).
+- Last minute tips (bv. oud en nieuw): liefst dingen waar zeker nog plek is (gratis, zonder ticket); bij tickets zeggen "check of er nog plek is".
+
 ## Mails netjes kaderen (altijd)
 - Links, @handles en websites in mails nooit halverwege laten afbreken: elk op een eigen regel, op één lijn (white-space:nowrap), zo nodig iets kleiner of de foto kleiner.
 - Elke mailwijziging renderen en checken op 360, 390 en 430 px (scrollWidth = breedte), en Boanna een plaatje van het resultaat sturen.
