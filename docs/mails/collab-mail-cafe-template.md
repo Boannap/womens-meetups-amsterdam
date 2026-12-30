@@ -2,7 +2,9 @@
 
 Alleen <café>, <datum> en de tafeltijden aanpassen. De cijfers bij "Waar we nu staan" eerst even checken in het dashboard (afronden naar "zo'n"/"bijna"). Boanna stuurt zelf vanaf hello@.
 
-Onderwerp: Women's Meetups bij <café> op zondag <datum>
+Onderwerp: Samenwerking Women's Meetups in Amsterdam
+
+Opmaak (zoals Boanna het in de mail zet): vet = "Women's Meetups", de datum in de conceptzin en de twee tafelregels; cursief = "Waar we nu staan:" + dat lijstje en "Zo zou het eruit zien:" + dat lijstje. Daaronder haar Gmail-handtekening van hello@ (foto, Boanna ♥).
 
 ```
 Beste <café>,
