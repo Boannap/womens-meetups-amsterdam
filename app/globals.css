@@ -533,6 +533,7 @@ footer a:hover{text-decoration:underline}
 .fprog-dots{list-style:none;display:flex;justify-content:space-between;padding:0;margin:10px 0 0}
 .fprog-dots li{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:#EFE3DA;color:#8a6466}
 .fprog-dots li.on{background:var(--pink);color:var(--wine)}.fprog-dots li.done{background:var(--wine);color:var(--pink)}
+.fprog-left{margin:8px 0 0;text-align:center;font-family:var(--script);font-size:1.2rem;line-height:1.25;color:var(--wine);overflow-wrap:anywhere}
 .fnav{flex-direction:row!important;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
 .fnav .btn-wine{margin-left:auto}
 .join .fprog{grid-column:1/-1}

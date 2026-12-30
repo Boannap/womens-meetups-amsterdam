@@ -64,6 +64,10 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const [answers, setAnswers] = useState<(number | null)[]>(() => t.quiz.map(() => null));
   const [step, setStep] = useState(0);
   // The form is split into small pages with a progress bar, so it never feels long.
+  // Order (30 Dec 2026): 0 date + first name + e-mail, 1 quiz, 2 about you, 3 contact & table, 4 finish. The quiz comes straight after the e-mail,
+  // so she gets to the fun part fast; the lead (and the "finish your match" reminder) is still saved as soon as she leaves page 0.
+  // Leads keep counting pages 0-4 ("stap x van 5"), so old leads read the same.
+  const QUIZ = 1;
   const [page, setPage] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   // Back from Stripe (their Back arrow, or the phone's/browser's back): put her on the last step with the receipt, everything still filled in.
@@ -243,14 +247,14 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   }
 
   const nl = lang === "nl";
-  const PAGE_NAMES = nl ? ["Jouw meetup", "Over jou", "Snelle quiz", "Contact", "Afronden"] : ["Your meetup", "About you", "Quick quiz", "Contact", "Finish"];
+  const PAGE_NAMES = nl ? ["Jouw meetup", "Snelle quiz", "Over jou", "Contact", "Afronden"] : ["Your meetup", "Quick quiz", "About you", "Contact", "Finish"];
   function next() {
     const box = formRef.current?.querySelector<HTMLElement>(`[data-page="${page}"]`);
     if (box) {
       const bad = Array.from(box.querySelectorAll<HTMLInputElement>("input,select,textarea")).find((el) => !el.checkValidity());
       if (bad) { bad.reportValidity(); return; }
     }
-    if (page === 2 && !type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); return; }
+    if (page === QUIZ && !type) { setStep(Math.max(0, answers.findIndex((x) => x === null))); return; }
     track("form", `page:${page + 2}`);
     // Save how far she got (from page 1 on, once her e-mail is filled in), so we can send one friendly "finish your match" reminder.
     try {
@@ -272,7 +276,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
   const nav = (last = false) => (
     <div className="full field fnav">
       {page > 0 && <button type="button" className="btn btn-ghost fback" onClick={back}>← {nl ? "Terug" : "Back"}</button>}
-      {!last && <button type="button" className="btn btn-wine" onClick={next} disabled={page === 2 && !type}>{page === 2 && !type ? (nl ? `Nog ${answers.filter((a) => a === null).length} vraagjes` : `${answers.filter((a) => a === null).length} questions to go`) : (nl ? "Volgende →" : "Next →")}</button>}
+      {!last && <button type="button" className="btn btn-wine" onClick={next} disabled={page === QUIZ && !type}>{page === QUIZ && !type ? (nl ? `Nog ${answers.filter((a) => a === null).length} vraagjes` : `${answers.filter((a) => a === null).length} questions to go`) : page === QUIZ - 1 ? (nl ? "Naar de quiz ☕" : "To the quiz ☕") : (nl ? "Volgende →" : "Next →")}</button>}
     </div>
   );
   const pills = (name: string, arr: string[], type: "radio" | "checkbox", req = true) => (
@@ -297,6 +301,7 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
         <div className="fprog-top"><b>{nl ? `Stap ${page + 1} van ${PAGES}` : `Step ${page + 1} of ${PAGES}`}</b><span>{PAGE_NAMES[page]}</span></div>
         <div className="fprog-bar"><span style={{ width: `${((page + 1) / PAGES) * 100}%` }} /></div>
         <ol className="fprog-dots">{PAGE_NAMES.map((n, i) => <li key={n} className={i < page ? "done" : i === page ? "on" : ""}>{i < page ? "✓" : i + 1}</li>)}</ol>
+        <p className="fprog-left">{(() => { const left = PAGES - 1 - page; return page === 0 ? (nl ? `Hierna meteen de quiz, ${t.quiz.length} tikjes en je weet je vibe ✨` : `Next up: the quiz, ${t.quiz.length} quick taps to find your vibe ✨`) : left === 0 ? (nl ? "Laatste stapje, bijna aan tafel 🥂" : "Last little step, almost at the table 🥂") : left === 1 ? (nl ? "Nog 1 stapje 💕" : "1 more step 💕") : (nl ? `Nog ${left} stapjes 💕` : `${left} more steps 💕`); })()}</p>
       </div>
       <div className="fstep" data-page="0" hidden={page !== 0}>
       {upcoming.length > 0 && (
@@ -314,22 +319,6 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
       {nav()}
       </div>
       <div className="fstep" data-page="1" hidden={page !== 1}>
-      <div className="field"><label className="l" htmlFor="fa">{t.j_age}</label><input id="fa" name="age" type="number" inputMode="numeric" min={18} max={99} placeholder={t.j_age_ph} required /></div>
-      <fieldset className="field full"><legend>{lang === "nl" ? "Welke taal spreek je zelf het liefst?" : "Which language do you speak most comfortably?"}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Hierin sturen we je ook onze mails." : "We'll also send you our e-mails in this language."}</p>
-        <div className="pills">{([["nl", lang === "nl" ? "Nederlands" : "Dutch"], ["en", lang === "nl" ? "Engels" : "English"], ["other", lang === "nl" ? "Een andere taal" : "Another language"]] as const).map(([v, o], i) => (<label key={v}><input type="radio" name="speaks" value={v} required={i === 0} defaultChecked={formLang !== lang0 && v === formLang} onChange={() => { if (v === "nl" || v === "en") setFormLang(v); }} /><span>{o}</span></label>))}</div></fieldset>
-      <fieldset className="field full"><legend>{t.j_lang}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Niet welke taal je spreekt, maar aan wat voor tafel je graag zit." : "Not which language you speak, but which table you'd like to sit at."}</p>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
-      <div className="field full">
-        <label className="l" htmlFor="ff">{t.j_field}</label>
-        <select id="ff" name="field" required defaultValue="" onChange={(e) => setFieldOther(e.currentTarget.value === t.j_fields[t.j_fields.length - 1])}>
-          <option value="">{t.j_choose}</option>
-          {t.j_fields.map((x) => <option key={x}>{x}</option>)}
-        </select>
-        {fieldOther && <input name="field_other" type="text" maxLength={100} placeholder={t.j_field_other} required style={{ marginTop: 8 }} />}
-      </div>
-      <div className="field full"><label className="l" htmlFor="fhb">{t.j_hobbies}</label><textarea id="fhb" name="hobbies" rows={4} maxLength={1500} placeholder={t.j_hobbies_ph} required /></div>
-      {nav()}
-      </div>
-      <div className="fstep" data-page="2" hidden={page !== 2}>
       <fieldset className="field full quiz" id="quiz">
         <legend><span className="kicker">{t.q_kicker}</span> {t.q_title}</legend>
         <p className="quiz-intro">{t.q_intro}</p>
@@ -379,6 +368,22 @@ export default function JoinForm({ t: t0, lang: lang0 }: { t: Dict; lang: Lang }
           })() : <span>☕ {answers.filter((a) => a !== null).length}/{t.quiz.length}</span>}
         </div>
       </fieldset>
+      {nav()}
+      </div>
+      <div className="fstep" data-page="2" hidden={page !== 2}>
+      <div className="field"><label className="l" htmlFor="fa">{t.j_age}</label><input id="fa" name="age" type="number" inputMode="numeric" min={18} max={99} placeholder={t.j_age_ph} required /></div>
+      <fieldset className="field full"><legend>{lang === "nl" ? "Welke taal spreek je zelf het liefst?" : "Which language do you speak most comfortably?"}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Hierin sturen we je ook onze mails." : "We'll also send you our e-mails in this language."}</p>
+        <div className="pills">{([["nl", lang === "nl" ? "Nederlands" : "Dutch"], ["en", lang === "nl" ? "Engels" : "English"], ["other", lang === "nl" ? "Een andere taal" : "Another language"]] as const).map(([v, o], i) => (<label key={v}><input type="radio" name="speaks" value={v} required={i === 0} defaultChecked={formLang !== lang0 && v === formLang} onChange={() => { if (v === "nl" || v === "en") setFormLang(v); }} /><span>{o}</span></label>))}</div></fieldset>
+      <fieldset className="field full"><legend>{t.j_lang}</legend><p style={{ margin: "-2px 0 8px", fontSize: 13, opacity: 0.75 }}>{lang === "nl" ? "Niet welke taal je spreekt, maar aan wat voor tafel je graag zit." : "Not which language you speak, but which table you'd like to sit at."}</p>{pills("language", [t.j_lang_both, t.j_lang_nl, t.j_lang_en], "radio")}</fieldset>
+      <div className="field full">
+        <label className="l" htmlFor="ff">{t.j_field}</label>
+        <select id="ff" name="field" required defaultValue="" onChange={(e) => setFieldOther(e.currentTarget.value === t.j_fields[t.j_fields.length - 1])}>
+          <option value="">{t.j_choose}</option>
+          {t.j_fields.map((x) => <option key={x}>{x}</option>)}
+        </select>
+        {fieldOther && <input name="field_other" type="text" maxLength={100} placeholder={t.j_field_other} required style={{ marginTop: 8 }} />}
+      </div>
+      <div className="field full"><label className="l" htmlFor="fhb">{t.j_hobbies}</label><textarea id="fhb" name="hobbies" rows={4} maxLength={1500} placeholder={t.j_hobbies_ph} required /></div>
       {nav()}
       </div>
       <div className="fstep" data-page="3" hidden={page !== 3}>
