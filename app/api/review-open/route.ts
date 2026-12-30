@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supa";
-import { notifyReview } from "@/lib/notify";
+import { notifyReview, saveReviewPhoto } from "@/lib/notify";
 
 /** Open review form (/review without a personal link): for every guest, also those who did not book through the site. All fields are required. */
 const BEST = ["people", "cards", "cafe", "vibe", "other"];
@@ -21,5 +21,6 @@ export async function POST(req: Request) {
   const ok = !!res;
   // Mail to Boanna's own inbox, only for a newly saved review ("dup" = the same review twice: saved once, mailed once).
   if (res && res !== "dup") await notifyReview({ id: res, name: s("name", 40), age, event: s("event", 20), rating, match_pct: Math.round(pct), again: s("again", 10), best, best_other: s("best_other", 80), comment: s("comment", 600), anonymous: b.anonymous === true, src: s("src", 40) }).catch(() => {});
+  if (res && res !== "dup") await saveReviewPhoto(res, b.photo, b.photo_ok).catch(() => {});
   return NextResponse.json({ ok: !!ok }, { status: ok ? 200 : 400 });
 }

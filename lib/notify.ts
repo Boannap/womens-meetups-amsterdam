@@ -279,3 +279,18 @@ export async function notifyContact(m: { name: string; email: string; topic: str
     body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], reply_to: m.email, subject: `${chk.spam ? "⚠️ Spam? " : "✉️ "}Contactformulier: ${m.name} (${m.email})`, text, html }),
   }).catch((e) => console.error("[notify contact]", e));
 }
+
+/** A girl sent a photo with her review: save it for Boanna and mail it to her inbox as an attachment (once per review). */
+export async function saveReviewPhoto(ref: string, data: unknown, socialOk: unknown) {
+  if (typeof data !== "string" || !data || data.length > 1_500_000 || !/^[0-9a-f-]{36}$/i.test(ref)) return;
+  const r = await rpc<string | null>("review_photo_save", { p_token: process.env.PAYMENT_WEBHOOK_TOKEN ?? "", p_ref: ref, p_data: data, p_social_ok: socialOk === true }).catch(() => null);
+  const key = process.env.RESEND_API_KEY;
+  if (!r || !key) return;
+  const [name, id] = r.split("|");
+  const ok = socialOk === true;
+  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#5A0F14;background:#FCF8F1;padding:20px;border-radius:18px"><b>📸 ${esc(name)} stuurde een foto mee met haar review.</b><br>${ok ? "Ze vindt het goed dat de foto bij haar review en op onze socials komt." : "Ze heeft <b>niet</b> aangevinkt dat de foto op de site of socials mag, dus alleen voor jou."}<br><br>Laat Claude weten of hij bij haar review op de site moet en of er een review-post van komt. (review ${id})</div>`;
+  await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], subject: `📸 Foto bij review van ${name}`, html, attachments: [{ filename: `review-${name.toLowerCase()}.jpg`, content: data }] }),
+  }).catch((e) => console.error("[notify review photo]", e));
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReviewPhoto from "@/components/ReviewPhoto";
 
 const T = {
   nl: { t: "Dankjewel! 🤍", saved: "Je antwoord is opgeslagen. Tik in de mail gerust nog meer aan.", q: "Nog iets kwijt? Eén zinnetje is genoeg.", ph: "Wat maakte het leuk, of wat kan beter?", ok: "Mijn tekst mag (met alleen mijn voornaam) op de website.", send: "Versturen", done: "Top, ontvangen! Tot de volgende tafel ☕", err: "Dat lukte niet, probeer het nog eens.", back: "Naar de website" },
@@ -10,11 +11,12 @@ const T = {
 export default function ReviewForm({ lang, token, saved }: { lang: "nl" | "en"; token: string; saved: boolean }) {
   const t = T[lang];
   const [text, setText] = useState(""); const [ok, setOk] = useState(false);
+  const [photo, setPhoto] = useState<{ data: string | null; ok: boolean }>({ data: null, ok: false });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   async function send(e: React.FormEvent) {
-    e.preventDefault(); if (!text.trim()) return;
+    e.preventDefault(); if (!text.trim() || state === "sending") return;
     setState("sending");
-    const r = await fetch("/api/review-text", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: token, comment: text, quote_ok: ok }) }).catch(() => null);
+    const r = await fetch("/api/review-text", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: token, comment: text, quote_ok: ok, photo: photo.data, photo_ok: photo.ok }) }).catch(() => null);
     setState(r && r.ok ? "done" : "error");
   }
   return (
@@ -26,7 +28,8 @@ export default function ReviewForm({ lang, token, saved }: { lang: "nl" | "en"; 
           <label className="l" htmlFor="rv">{t.q}</label>
           <textarea id="rv" rows={4} maxLength={600} value={text} onChange={(e) => setText(e.target.value)} placeholder={t.ph} />
           <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: ".92rem" }}><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} /> {t.ok}</label>
-          <button className="btn btn-wine" type="submit" disabled={state === "sending"} style={{ justifySelf: "start" }}>{state === "sending" ? "…" : t.send}</button>
+          <ReviewPhoto lang={lang} onChange={setPhoto} />
+          <button className="btn btn-wine" type="submit" disabled={state === "sending"} style={{ justifySelf: "start" }}>{state === "sending" ? (lang === "nl" ? "Even laden…" : "Sending…") : t.send}</button>
           {state === "error" && <p style={{ color: "var(--tomato)" }}>{t.err}</p>}
         </form>
       )}

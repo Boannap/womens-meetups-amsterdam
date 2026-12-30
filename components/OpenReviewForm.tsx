@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReviewPhoto from "@/components/ReviewPhoto";
 
 type L = "nl" | "en";
 const T = {
@@ -36,6 +37,7 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
   const [comment, setComment] = useState(""); const [anon, setAnon] = useState<boolean | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "done" | "err">("idle");
   const [tried, setTried] = useState(false);
+  const [photo, setPhoto] = useState<{ data: string | null; ok: boolean }>({ data: null, ok: false });
 
   const missing = [
     !name.trim() && "name", !(Number(age) >= 16 && Number(age) <= 99) && "age", !rating && "rating", pct === null && "match", !again && "again", !best.length && "best",
@@ -49,7 +51,7 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
     const hp = (e.currentTarget.elements.namedItem("website") as HTMLInputElement)?.value || "";
     setState("busy");
     const r = await fetch("/api/review-open", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, age: Number(age), event, rating, match_pct: pct, again, best, best_other: other, comment, anonymous: anon, src, website: hp }) }).catch(() => null);
+      body: JSON.stringify({ name, age: Number(age), event, rating, match_pct: pct, again, best, best_other: other, comment, anonymous: anon, src, website: hp, photo: photo.data, photo_ok: photo.ok }) }).catch(() => null);
     setState(r && r.ok ? "done" : "err");
   }
   const toggle = (v: string) => setBest((x) => (x.includes(v) ? x.filter((y) => y !== v) : [...x, v]));
@@ -89,6 +91,7 @@ export default function OpenReviewForm({ lang, events, src }: { lang: L; events:
             <button type="button" className={anon === false ? "on" : ""} aria-pressed={anon === false} onClick={() => setAnon(false)}>{t.withName}</button>
             <button type="button" className={anon === true ? "on" : ""} aria-pressed={anon === true} onClick={() => setAnon(true)}>{t.anon}</button>
           </div></div>
+          <ReviewPhoto lang={lang} onChange={setPhoto} />
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
           <button className={`btn btn-wine${complete ? "" : " orv-off"}`} type="submit" disabled={state === "busy"}>{state === "busy" ? t.busy : t.send}</button>
           {tried && !complete && <p className="orv-err">{t.missing} {missing.map((k) => t.f[k]).join(", ")}</p>}

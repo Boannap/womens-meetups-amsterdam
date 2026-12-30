@@ -67,6 +67,7 @@ Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-
 - Subtiel wijnrood-roze laagje aan de onderkant dat aansluit op het balkje (rozer bij donkere kleding), bovenin een heel licht laagje voor het logo.
 - Wie wie is op de launchfoto's staat in private.community_members.notes ("Foto launch: ...").
 - **Nieuwe review binnen (afgesproken 30 dec 2026):** altijd meteen bij Boanna checken: is er een foto van haar (launchfoto's / notes), en wat doen we ermee (review-post Instagram, op de site, in de Sunday Sips, Facebook)? Mag ze met voornaam ("Op de website: Met voornaam"), stel dan meteen een review-post voor. Kies een kort stukje uit de quote (zonder "echt"), max 2 regels. Voorbeeld: `docs/design/review-paula.jpg` (Paula, foto 51). Is er een foto, zet die dan ook vanzelf bij haar review op de site (`public/reviews/<naam>.jpg`, 400x400 rond het gezicht, en `reviews.photo` = '/reviews/<naam>.jpg'), zonder het te vragen.
+- **Foto bij de review (30 dec 2026):** beide reviewformulieren vragen vrijblijvend om een foto van jezelf of je tafel, met een vinkje "mag bij mijn review en op de socials". De foto komt in `private.review_photos` en als bijlage in een mail "📸 Foto bij review van <naam>" naar hello@. Alleen gebruiken als ze het vinkje aanzette; anders is hij alleen voor Boanna.
 
 ## Telefoon-mockup (vast design, afgesproken 29 dec 2026)
 Elke telefoon in een video, reel, post of carrousel (bijv. WhatsApp-community video) ziet er altijd precies zo uit, nooit een eigen variant. Voorbeeld: `docs/design/telefoon-mockup.png`.
