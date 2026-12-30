@@ -14,7 +14,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
   friends: {
     nl: {
       title: "Vriendinnen maken in Amsterdam | Women's Meetups in Amsterdam",
-      desc: "Nieuwe vriendinnen maken in Amsterdam? Schuif aan bij een tafel van zes meiden, gematcht op persoonlijkheid, in een gezellig café. Zondag rond 10.30, zonder abonnement.",
+      desc: "Nieuwe vriendinnen maken in Amsterdam? Schuif aan bij een tafel van zes meiden, gematcht op persoonlijkheid, in een gezellig café. Zondagochtend, zonder abonnement.",
       nav: "Vriendinnen maken in Amsterdam",
       kicker: "Vriendinnen maken",
       h1: "Nieuwe vriendinnen maken in Amsterdam",
@@ -28,13 +28,13 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       faq: [
         ["Hoe maak ik nieuwe vriendinnen in Amsterdam?", "Zoek een plek waar je dezelfde soort mensen vaker ziet en waar je echt kunt praten. Bij Women's Meetups zit je met zes meiden aan één tafel, gematcht op persoonlijkheid, met vragenkaartjes en een host, zodat het gesprek vanzelf gaat."],
         ["Wat kost het?", "€12,50 per meetup, inclusief btw en servicekosten. Je eerste koffietje krijg je van ons! Geen abonnement."],
-        ["Wanneer zijn de meetups?", "Meestal op zondag rond 10.30, perfect voor een brunch (die bestel en betaal je zelf in het café). De data staan op de homepage."],
+        ["Wanneer zijn de meetups?", "Meestal op zondagochtend (start tussen 10:00 en 12:15), perfect voor een brunch (die bestel en betaal je zelf in het café). De data staan op de homepage."],
       ],
       cta: "Bekijk de volgende tafels",
     },
     en: {
       title: "Make friends in Amsterdam | Women's Meetups in Amsterdam",
-      desc: "Want to make new friends in Amsterdam? Join a table of six women, matched on personality, in a cosy café. Sundays around 10:30, no subscription.",
+      desc: "Want to make new friends in Amsterdam? Join a table of six women, matched on personality, in a cosy café. Sunday mornings, no subscription.",
       nav: "Make friends in Amsterdam",
       kicker: "Making friends",
       h1: "How to make new friends in Amsterdam",
@@ -48,7 +48,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       faq: [
         ["How do I make friends in Amsterdam?", "Find a place where you see the same kind of people more than once and can actually talk. At Women's Meetups you sit with six women at one table, matched on personality, with question cards and a host, so the conversation flows."],
         ["How much does it cost?", "€12.50 per meetup, incl. VAT and service costs. Your first coffee is included. No subscription."],
-        ["When are the meetups?", "Usually on Sunday around 10:30, perfect for brunch (you order and pay for that yourself at the café). Dates are on the homepage."],
+        ["When are the meetups?", "Usually on Sunday morning (starting between 10:00 and 12:15), perfect for brunch (you order and pay for that yourself at the café). Dates are on the homepage."],
       ],
       cta: "See the next tables",
     },
@@ -148,7 +148,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       blocks: [
         { h: "Waar we op letten", p: "Een tafel waar zes mensen fijn kunnen zitten en elkaar verstaan. Geen harde muziek. Goede koffie en iets lekkers erbij, zoals een ontbijtje of bananenbrood. En vooral een persoonlijke sfeer, want daar begint een gezellig gesprek." },
         { h: "Verspreid over de stad", p: "We wisselen af tussen buurten: De Pijp, de Jordaan, Oud-West, Oost, Noord en Centrum. Zo ontdek je bij elke meetup een nieuw stukje Amsterdam, en is er altijd een tafel bij jou in de buurt." },
-        { h: "Perfect voor een koffie date of brunch", p: "Onze meetups zijn meestal op zondag rond 10.30. De cafés die we kiezen zijn dus ook ideaal voor een rustige zondagbrunch met je nieuwe vriendinnen, of later nog eens samen." },
+        { h: "Perfect voor een koffie date of brunch", p: "Onze meetups zijn meestal op zondagochtend. De cafés die we kiezen zijn dus ook ideaal voor een rustige zondagbrunch met je nieuwe vriendinnen, of later nog eens samen." },
         { h: "Onze partnercafés", p: "Binnenkort vind je hier de cafés waar onze tafels staan. Heb jij zelf een gezellig café en wil je een meetup-locatie worden? Lees dan hoe we samenwerken." },
       ],
       faq: [
@@ -168,7 +168,7 @@ export const LANDINGS: Record<LandingKey, Record<"nl" | "en", Landing>> = {
       blocks: [
         { h: "What we look for", p: "A table where six people can sit comfortably and hear each other. No loud music. Good coffee and something tasty, like breakfast or banana bread. And above all a personal atmosphere, because that's where a good conversation starts." },
         { h: "All over the city", p: "We switch between neighbourhoods: De Pijp, the Jordaan, Oud-West, Oost, Noord and Centrum. So every meetup you discover a new bit of Amsterdam, and there's always a table near you." },
-        { h: "Perfect for a coffee date or brunch", p: "Our meetups are usually on Sunday around 10:30. So the cafés we pick are also ideal for a slow Sunday brunch with your new friends, or to come back to together later." },
+        { h: "Perfect for a coffee date or brunch", p: "Our meetups are usually on Sunday morning. So the cafés we pick are also ideal for a slow Sunday brunch with your new friends, or to come back to together later." },
         { h: "Our partner cafés", p: "Soon you'll find the cafés where our tables are right here. Do you run a cosy café and want to become a meetup location? Read how we work together." },
       ],
       faq: [

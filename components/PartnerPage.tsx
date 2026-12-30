@@ -14,7 +14,7 @@ export const PARTNER = {
     intro: "Wij brengen groepjes van zes meiden samen aan één tafel, om nieuwe vriendinnen te maken. Op zoek naar de fijnste plekken van de stad. Klinkt jouw café als zo'n plek? Dan werken we graag samen: één keer om te proeven, of als vaste partner.",
     why_t: "Wat het jouw café oplevert",
     why: [
-      ["Brunchgasten op zondagochtend", "Onze tafels zijn meestal op zondag rond 10.30. Zes meiden die blijven, ontbijten, bestellen en terugkomen."],
+      ["Brunchgasten op zondagochtend", "Onze tafels zijn meestal op zondagochtend, de eerste start om 10:00. Zes meiden die blijven, ontbijten, bestellen en terugkomen."],
       ["Nieuwe vaste klanten", "Meiden die bij jou een fijne avond hadden, komen terug. Met hun nieuwe vriendinnen."],
       ["Zichtbaar bij de juiste doelgroep", "Vrouwen van 20 tot 35 in Amsterdam, Nederlands en internationaal. Via onze site, mails en Instagram."],
       ["Een link die Google waardeert", "Je krijgt een eigen plekje met link op onze partnerpagina. Goed voor je vindbaarheid."],
@@ -44,7 +44,7 @@ export const PARTNER = {
     intro: "We bring six women together at one table to make new friends, and we're always looking for the loveliest spots in town. Sounds like your café? Let's work together: once to try it out, or as a regular partner.",
     why_t: "What's in it for your café",
     why: [
-      ["Brunch guests on Sunday morning", "Our tables are usually on Sunday around 10:30. Six women who stay, have breakfast, order and come back."],
+      ["Brunch guests on Sunday morning", "Our tables are usually on Sunday morning, the first one starts at 10:00. Six women who stay, have breakfast, order and come back."],
       ["New regulars", "Women who had a lovely evening at your café come back. With their new friends."],
       ["Seen by the right crowd", "Women aged 20 to 35 in Amsterdam, Dutch and international. Through our site, e-mails and Instagram."],
       ["A link Google likes", "You get your own spot with a link on our partner page. Good for being found online."],

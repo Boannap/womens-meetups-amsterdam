@@ -20,8 +20,8 @@
   },
   {
     "id": "2027-01-10",
-    "date": "2027-01-10T10:30:00+01:00",
-    "end": "2027-01-10T12:30:00+01:00",
+    "date": "2027-01-10T10:00:00+01:00",
+    "end": "2027-01-10T14:15:00+01:00",
     "title": {
       "en": "Women's Meetups: second edition",
       "nl": "Women's Meetups: tweede editie"
@@ -48,12 +48,16 @@
     "urgency": {
       "nl": "Laatste plekken!",
       "en": "Last seats!"
-    }
+    },
+    "window": [
+      "10:00",
+      "12:15"
+    ]
   },
   {
     "id": "2027-02-07",
-    "date": "2027-02-07T10:30:00+01:00",
-    "end": "2027-02-07T12:30:00+01:00",
+    "date": "2027-02-07T10:00:00+01:00",
+    "end": "2027-02-07T14:15:00+01:00",
     "title": {
       "en": "Women's Meetups: third edition",
       "nl": "Women's Meetups: derde editie"
@@ -76,6 +80,10 @@
         "lang": "mix",
         "taken": 0
       }
+    ],
+    "window": [
+      "10:00",
+      "12:15"
     ]
   }
 ]

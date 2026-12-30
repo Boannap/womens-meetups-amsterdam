@@ -54,7 +54,9 @@ export default function Events({ lang, t, events, linkTo }: { lang: Lang; t: Dic
                 {e.badge && <span className="ev-badge">✨ {e.badge[lang]}</span>}
                 <h3>{e.title[lang]}</h3>
                 <div className="meta">
-                  <span>🕑 <time dateTime={e.date}>{fmt(e.date, { weekday: "long" })} {fmt(e.date, { hour: "2-digit", minute: "2-digit" })}</time> - {fmt(e.end, { hour: "2-digit", minute: "2-digit" })}</span>
+                  {e.window
+                    ? <span>🕑 <time dateTime={e.date}>{fmt(e.date, { weekday: "long" })}</time>, {nl ? `start tussen ${e.window[0]} en ${e.window[1]} (je tijd hoor je 2 dagen van tevoren)` : `starting between ${e.window[0]} and ${e.window[1]} (your time follows 2 days before)`}</span>
+                    : <span>🕑 <time dateTime={e.date}>{fmt(e.date, { weekday: "long" })} {fmt(e.date, { hour: "2-digit", minute: "2-digit" })}</time> - {fmt(e.end, { hour: "2-digit", minute: "2-digit" })}</span>}
                   <span>📍 {e.areas} · {t.ev_cafe}</span>
                   {tableLangs(e, nl) && <span className="ev-langs">💬 {tableLangs(e, nl)}</span>}
                 </div>

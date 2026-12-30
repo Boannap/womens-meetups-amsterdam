@@ -97,7 +97,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
         <H>{nl ? "Komende meetups" : "Upcoming meetups"}</H>
         {upcoming.map((e) => e.soldOut
           ? <Btn key={e.id} icon="cal" href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`} sub={nl ? "Vol, zet je op de wachtlijst" : "Full, join the waitlist"}>{fmt(e.id)}</Btn>
-          : <Btn key={e.id} main icon="cal" href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`} sub={nl ? "10:30 tot 12:30 · pak je plek" : "10:30 to 12:30 · grab your seat"}>{e.badge ? `${e.badge[lang]} · ` : ""}{fmt(e.id)}</Btn>)}
+          : <Btn key={e.id} main icon="cal" href={own(home, `&date=${e.id}#join`)} track={`tickets:${e.id}`} sub={e.window ? (nl ? `start tussen ${e.window[0]} en ${e.window[1]} · pak je plek` : `starts ${e.window[0]} to ${e.window[1]} · grab your seat`) : (nl ? "10:30 tot 12:30 · pak je plek" : "10:30 to 12:30 · grab your seat")}>{e.badge ? `${e.badge[lang]} · ` : ""}{fmt(e.id)}</Btn>)}
         <Btn icon="q" href={own(home, "#how")} track="hoe-werkt-het">{nl ? "Hoe werkt het?" : "How does it work?"}</Btn>
 
         <div className="lk-revs">

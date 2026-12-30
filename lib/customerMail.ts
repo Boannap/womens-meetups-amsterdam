@@ -16,8 +16,9 @@ const INBOX = "hello@womensmeetupsinamsterdam.com";
 // Helpt tegen spam: Gmail/Outlook vertrouwen mails met een afmeldkop meer.
 const UNSUB = { "List-Unsubscribe": `<mailto:${INBOX}?subject=unsubscribe>` };
 type Kind = "confirm" | "waitlist" | "reminder" | "details" | "morning" | "review";
-type Who = { id: string; name: string; email: string; site_lang?: string; contact_pref?: string; event_id: string; quiz?: (number | null)[] | null };
-type Ev = { id: string; ownGuests?: boolean; date: string; end?: string; cafe?: string; address?: string; maps?: string; tableLang?: string };
+type Who = { id: string; name: string; email: string; site_lang?: string; contact_pref?: string; event_id: string; quiz?: (number | null)[] | null; table_id?: string | null };
+type Tbl = { lang?: string; time?: string; cafe?: string; address?: string; maps?: string };
+type Ev = { id: string; ownGuests?: boolean; date: string; end?: string; cafe?: string; address?: string; maps?: string; tableLang?: string; window?: [string, string]; tables?: Tbl[] };
 
 const evById = (id: string) => (events as Ev[]).find((e) => e.id === id);
 const token = () => process.env.PAYMENT_WEBHOOK_TOKEN ?? "";
@@ -48,9 +49,19 @@ function build(kind: Kind, w: Who) {
   const lang: Lang = w.site_lang === "nl" ? "nl" : "en";
   const d: MailData = {
     name: w.name, date: ev.date, end: ev.end, cafe: ev.cafe, address: ev.address, mapsUrl: ev.maps, tableLang: ev.tableLang,
-    token: w.id, whatsapp: w.contact_pref === "whatsapp_email", quiz: w.quiz, eventId: w.event_id,
+    token: w.id, whatsapp: w.contact_pref === "whatsapp_email", quiz: w.quiz, eventId: w.event_id, window: ev.window,
   };
-  if ((kind === "details" || kind === "morning") && !ev.cafe) return null; // no café known yet: never send half a mail
+  // Several tables on one date (window): every guest gets her own table's time and café (signups.table_id = 1, 2, ... = ev.tables[n-1]).
+  const tb = ev.window ? ev.tables?.[Number(w.table_id) - 1] : undefined;
+  if (tb?.time) {
+    const start = new Date(`${ev.id}T${tb.time}:00${ev.date.slice(19)}`);
+    d.date = start.toISOString(); d.end = new Date(start.getTime() + 2 * 3600e3).toISOString(); d.window = undefined;
+    if (tb.cafe) { d.cafe = tb.cafe; d.address = tb.address; d.mapsUrl = tb.maps; }
+  }
+  if (kind === "details" || kind === "morning") {
+    if (ev.window && !tb?.time) return null; // table and time not set yet: never send a wrong time
+    if (!d.cafe) return null; // no café known yet: never send half a mail
+  }
   return kind === "confirm" ? mailConfirm(lang, d) : kind === "waitlist" ? mailWaitlist(lang, d) : kind === "reminder" ? mailReminder(lang, d)
     : kind === "details" ? mailDetails(lang, d) : kind === "morning" ? mailMorning(lang, d) : mailReview(lang, d);
 }
@@ -83,11 +94,12 @@ export async function runMailSchedule() {
   for (const ev of events as Ev[]) {
     if (ev.ownGuests) continue; // a table Boanna filled herself (the launch): she informs these guests herself via WhatsApp
     const until = daysBetween(today, ev.id);
+    const placed = !!ev.cafe || (!!ev.window && !!ev.tables?.some((t) => t.cafe && t.time)); // café known (one café, or per table)
     if (until === 7 || until === 6) out[`reminder_${ev.id}`] = await sendDue("reminder", ev.id); // one week before (catch up a day late)
     if (until === 2 || until === 1) { // 2 days before (catch up the day after if the café came in late)
-      if (!ev.cafe) missingCafe.push(ev.id); else out[`details_${ev.id}`] = await sendDue("details", ev.id);
+      if (!placed) missingCafe.push(ev.id); else out[`details_${ev.id}`] = await sendDue("details", ev.id);
     }
-    if (until === 0 && ev.cafe) out[`morning_${ev.id}`] = await sendDue("morning", ev.id);
+    if (until === 0 && placed) out[`morning_${ev.id}`] = await sendDue("morning", ev.id);
     if (until === -1) out[`review_${ev.id}`] = await sendDue("review", ev.id);
   }
   if (missingCafe.length && process.env.RESEND_API_KEY) {

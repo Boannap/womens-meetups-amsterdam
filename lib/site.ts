@@ -10,7 +10,8 @@ export type MeetupEvent = {
   end: string;
   title: Record<Lang, string>;
   areas: string;
-  tables: { lang: TableLang; taken: number }[];
+  tables: { lang: TableLang; taken: number; time?: string; cafe?: string; address?: string; maps?: string }[];
+  window?: [string, string]; // several tables: start between these times, own time + café per table (tables[n].time/cafe, signups.table_id = n+1)
   soldOut?: boolean;
   waitlistClosed?: boolean; // full and no waitlist any more
   urgency?: { nl: string; en: string }; // fixed urgency text for this date

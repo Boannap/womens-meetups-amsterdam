@@ -28,6 +28,7 @@ export type MailData = {
   whatsapp?: boolean;
   quiz?: (number | null)[] | null;
   eventId?: string;
+  window?: [string, string]; // several tables: starts between these times, own time per table follows 2 days before
 };
 
 /** Signature block, also used as the Gmail signature for hello@. */
@@ -51,6 +52,8 @@ const fmt = (iso: string, lang: Lang, o: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", { timeZone: "Europe/Amsterdam", ...o }).format(new Date(iso));
 const day = (iso: string, lang: Lang) => fmt(iso, lang, { weekday: "long", day: "numeric", month: "long" });
 const time = (iso: string, lang: Lang) => fmt(iso, lang, { hour: "2-digit", minute: "2-digit" });
+/** Start time for mails before the tables are set: one time, or a window when there are several tables. */
+const when = (d: MailData, lang: Lang) => d.window ? (lang === "nl" ? `start tussen ${d.window[0]} en ${d.window[1]} (je precieze tijd krijg je 2 dagen van tevoren)` : `starting between ${d.window[0]} and ${d.window[1]} (your exact time follows 2 days before)`) : time(d.date, lang);
 
 const ig = (lang: Lang) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.wine};border-radius:16px;margin:22px 0 4px"><tr><td style="padding:20px 22px" align="center">
 <div style="${font};font-size:22px;font-weight:700;color:${C.pink};margin-bottom:6px">${lang === "nl" ? "Volg ons op Instagram" : "Follow us on Instagram"}</div>
@@ -90,7 +93,7 @@ const tableBtn = (href: string, lang: Lang, iso: string) => {
   return `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:8px 0 18px"><tr><td align="center" style="background:${C.wine};border-radius:18px">
 <a href="${href}" style="display:block;padding:16px 14px 15px;text-decoration:none;text-align:center;color:${C.pink};${sans}">
 <span style="display:block;font-size:20px;font-weight:700;line-height:1.2;color:${C.pink}">${nl ? "Kies je tafel" : "Grab your seat"}&nbsp;&rarr;</span>
-<span style="display:block;margin-top:4px;font-size:14px;line-height:1.3;color:${C.cream};white-space:nowrap">${nl ? "op" : "for"} ${shortDay(iso, nl)} · 10:30</span>
+<span style="display:block;margin-top:4px;font-size:14px;line-height:1.3;color:${C.cream};white-space:nowrap">${nl ? "op" : "for"} ${shortDay(iso, nl)}</span>
 </a></td></tr></table>`;
 };
 const card = (rows: [string, string][]) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.cream};border-radius:16px;margin:6px 0 18px"><tr><td style="padding:18px 20px">${rows.map(([k, v]) => `<div style="margin:4px 0"><span style="display:inline-block;width:26px">${k}</span>${v}</div>`).join("")}</td></tr></table>`;
@@ -136,10 +139,10 @@ export function mailConfirm(lang: Lang, d: MailData) {
   const nl = lang === "nl";
   const subject = nl ? "Je stoel staat klaar ☕" : "Your seat is saved ☕";
   const body = nl
-    ? h1(`Hoi ${firstName(d.name)},`) + p("Wat leuk dat je erbij wilt zijn! Je aanmelding is binnen.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "Het café verklappen we twee dagen van tevoren"]]) + cal(lang, d.eventId) +
+    ? h1(`Hoi ${firstName(d.name)},`) + p("Wat leuk dat je erbij wilt zijn! Je aanmelding is binnen.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["📍", "Het café verklappen we twee dagen van tevoren"]]) + cal(lang, d.eventId) +
       p("<b>Dit gebeurt er nu:</b>") + `<ul style="margin:0 0 14px;padding-left:20px"><li>We matchen zes meiden die bij elkaar passen aan één tafel.</li><li>Twee dagen van tevoren krijg je een mail${d.whatsapp ? " en een WhatsAppje" : ""} met het café en de tijd.</li><li>Een host heet iedereen welkom en brengt het gesprek op gang met de vragenkaartjes, dus niemand hoeft de stilte te vullen.</li></ul>` +
       vibe(lang, d.quiz) + promo(lang) + p(`Zodat iedereen zich welkom voelt, hebben we een paar <a href="https://womensmeetupsinamsterdam.nl/huisregels" style="color:${C.tomato}">huisregels</a> voor aan tafel. Lees ze vast even. Onze <a href="https://womensmeetupsinamsterdam.nl/privacy#cancellation" style="color:${C.tomato}">voorwaarden</a> vind je hier.`) + p("Vragen? Beantwoord gewoon deze mail.") + p("Tot snel aan tafel,")
-    : h1(`Hi ${firstName(d.name)},`) + p("So happy you want to join! We've got your sign-up.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "We'll reveal the café two days before"]]) + cal(lang, d.eventId) +
+    : h1(`Hi ${firstName(d.name)},`) + p("So happy you want to join! We've got your sign-up.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["📍", "We'll reveal the café two days before"]]) + cal(lang, d.eventId) +
       p("<b>Here's what happens next:</b>") + `<ul style="margin:0 0 14px;padding-left:20px"><li>We match six girls who'll click at one table.</li><li>Two days before, you'll get an e-mail${d.whatsapp ? " and a WhatsApp" : ""} with the café and the time.</li><li>A host welcomes everyone and gets the conversation going with the question cards, so nobody has to fill the silence.</li></ul>` +
       vibe(lang, d.quiz) + promo(lang) + p(`So everyone feels welcome, we have a few <a href="https://womensmeetupsinamsterdam.com/guidelines" style="color:${C.tomato}">table guidelines</a>. Have a quick read before you come. Our <a href="https://womensmeetupsinamsterdam.com/privacy#cancellation" style="color:${C.tomato}">terms</a> are here.`) + p("Questions? Just reply to this e-mail.") + p("See you at the table,");
   return { subject, html: layout(lang, nl ? "Je aanmelding is binnen. Dit gebeurt er nu." : "We've got your sign-up. Here's what happens next.", body, true, "confirm") };
@@ -151,11 +154,11 @@ export function mailReminder(lang: Lang, d: MailData) {
   const subject = nl ? "Nog één weekje! ☕" : "One more week! ☕";
   const body = nl
     ? h1(`Nog één weekje, ${firstName(d.name)}!`) + p("Over een week is het zover. De meiden aan jouw tafel kijken er al naar uit om je te ontmoeten!") +
-      card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "Het café hoor je twee dagen van tevoren"]]) + cal(lang, d.eventId) +
+      card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["📍", "Het café hoor je twee dagen van tevoren"]]) + cal(lang, d.eventId) +
       p("Wij zijn druk bezig met een mooie tafel voor jullie: we matchen de groep, kiezen een gezellig café en leggen de vragenkaartjes alvast klaar.") +
       p("Kun je toch niet? Laat het ons zo snel mogelijk weten, dan geven we je plek aan iemand van de wachtlijst.") + p("Tot volgende week,")
     : h1(`One more week, ${firstName(d.name)}!`) + p("Next week is the day. The girls at your table can't wait to meet you!") +
-      card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["📍", "You'll hear the café two days before"]]) + cal(lang, d.eventId) +
+      card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["📍", "You'll hear the café two days before"]]) + cal(lang, d.eventId) +
       p("We're busy setting up a lovely table for you: matching the group, picking a cosy café and laying out the question cards.") +
       p("Can't make it after all? Let us know as soon as you can, so we can give your seat to someone on the waitlist.") + p("See you next week,");
   return { subject, html: layout(lang, nl ? "Over een week zit je aan tafel." : "Next week you'll be at the table.", body, true, "reminder") };
@@ -201,9 +204,9 @@ export function mailWaitlist(lang: Lang, d: MailData) {
   const nl = lang === "nl";
   const subject = nl ? "Je staat op de wachtlijst ⏳" : "You're on the waitlist ⏳";
   const body = nl
-    ? h1(`Hoi ${firstName(d.name)},`) + p("Deze meetup zit vol, maar je staat nu op de wachtlijst.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["💳", "Je betaalt nu nog niets"]]) +
+    ? h1(`Hoi ${firstName(d.name)},`) + p("Deze meetup zit vol, maar je staat nu op de wachtlijst.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["💳", "Je betaalt nu nog niets"]]) +
       p("Zegt iemand af, dan mail ik je meteen. Wie het eerst reageert, krijgt de plek. Uiterlijk twee dagen van tevoren hoor je in ieder geval of het gelukt is.") + p("Vragen? Beantwoord gewoon deze mail.") + p("Duimen maar,")
-    : h1(`Hi ${firstName(d.name)},`) + p("This meetup is full, but you're now on the waitlist.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["💳", "You don't pay anything yet"]]) +
+    : h1(`Hi ${firstName(d.name)},`) + p("This meetup is full, but you're now on the waitlist.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["💳", "You don't pay anything yet"]]) +
       p("If someone cancels, I'll e-mail you right away. First to reply gets the seat. Either way, you'll hear from me at least two days before.") + p("Questions? Just reply to this e-mail.") + p("Fingers crossed,");
   return { subject, html: layout(lang, nl ? "Je staat op de wachtlijst. Je betaalt nu nog niets." : "You're on the waitlist. No payment yet.", body, true, "waitlist") };
 }
@@ -212,9 +215,9 @@ export function mailSpotOpen(lang: Lang, d: MailData & { payUrl?: string }) {
   const nl = lang === "nl";
   const subject = nl ? "Er is een plekje vrij! ☕" : "A seat just opened up! ☕";
   const body = nl
-    ? h1(`Goed nieuws, ${firstName(d.name)}!`) + p("Er is een plekje vrijgekomen aan tafel.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["☕", "Je eerste koffietje krijg je van ons"]]) +
+    ? h1(`Goed nieuws, ${firstName(d.name)}!`) + p("Er is een plekje vrijgekomen aan tafel.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["☕", "Je eerste koffietje krijg je van ons"]]) +
       `<p style="margin:22px 0 14px">${btn(d.payUrl || "#", "Pak mijn stoel →")}</p>` + p("De plek houden we 24 uur voor je vast. Daarna gaat hij naar de volgende op de wachtlijst.") + p("Tot snel aan tafel,")
-    : h1(`Good news, ${firstName(d.name)}!`) + p("A seat just opened up at the table.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${time(d.date, lang)}`], ["☕", "First coffee included"]]) +
+    : h1(`Good news, ${firstName(d.name)}!`) + p("A seat just opened up at the table.") + card([["📅", `<b>${day(d.date, lang)}</b>, ${when(d, lang)}`], ["☕", "First coffee included"]]) +
       `<p style="margin:22px 0 14px">${btn(d.payUrl || "#", "Claim my seat →")}</p>` + p("We'll hold it for you for 24 hours. After that it goes to the next person on the waitlist.") + p("See you at the table,");
   return { subject, html: layout(lang, nl ? "Er is een plekje vrijgekomen. Je hebt 24 uur." : "A seat opened up. You have 24 hours.", body, true, "seatoffer") };
 }
@@ -355,7 +358,7 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
       + (i.tablePhoto ? `<img src="${i.tablePhoto}" width="460" alt="" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 12px">` : "")
       + (i.reviews || []).map((r) => `<div style="background:#fff;border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:14px;line-height:1.45;color:${C.ink}"><span style="color:${C.tomato};letter-spacing:1px">★★★★★</span><br><i>“${r.text}”</i><br><b style="color:${C.wine};font-size:13px">${r.name}</b></div>`).join("")
       + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:6px 0 4px">${i.tables.map((t) => `<tr><td style="padding:8px 6px 8px 0;border-top:1px solid #f1c6cf;font-weight:700;font-size:15px;color:${C.ink}">💌&nbsp;${t.date}</td><td align="right" style="padding:7px 0;border-top:1px solid #f1c6cf;white-space:nowrap">${t.note ? `<span style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap">${t.note}</span>` : ""}</td></tr>`).join("")}</table>`
-      + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €12,50 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €12.50 · first coffee on us"}</p>`
+      + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondagochtend, start tussen 10:00 en 12:15 · €12,50 · eerste koffie van ons" : "Always on Sunday morning, starting between 10:00 and 12:15 · €12.50 · first coffee on us"}</p>`
       // With the big date button on top, this one is only for "another Sunday" (small, so the two never compete).
       + (next ? `<p style="margin:12px 0 12px"><a href="${d.base}/go/book?m=news&c=${cc}" style="color:${C.wine};font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid ${C.pink}">${nl ? "Liever een andere zondag? Bekijk alle data" : "Rather another Sunday? See all dates"} &rarr;</a></p>`
         : `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=news&c=${cc}`, i.tablesCta)}</p>`)),
@@ -420,7 +423,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Eén keer per maand (binnenkort elke twee weken) openen we tafels van zes meiden in een van de gezelligste cafés of hidden spots van Amsterdam. Je vult een kort formulier en een quiz in, wij matchen je aan tafel met vijf meiden die bij je passen.`),
     p(`<b style="color:${C.wine}">🙋‍♀️ Een host aan tafel</b><br>Er is altijd een host die je welkom heet en het gesprek op gang helpt met onze vragenkaartjes. Geen ongemakkelijke stiltes, je eerste koffie is van ons.`),
     p(`<b style="color:${C.wine}">💌 Wat je van ons krijgt</b><br>Als eerste de nieuwe data, leuke plekjes in de stad en af en toe iets extra&rsquo;s alleen voor de lijst. Geen spam, beloofd.`),
-    p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, steeds 10:30 tot 12:30. €12,50 per keer, geen abonnement.`),
+    p(`<b style="color:${C.wine}">🗓️ De volgende tafels</b><br>Zondag 10 januari en zondag 7 februari, start tussen 10:00 en 12:15. €12,50 per keer, geen abonnement.`),
     `<p style="margin:6px 0 10px">${btn(book, "Bekijk de data")}</p>`,
     p(`Liever eerst kennismaken? Kom in onze <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp-community</a> of <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook-community</a>, ik zie je daar graag ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Toch geen mails meer? <a href="${d.unsub}" style="color:${C.soft}">Uitschrijven</a> kan altijd met één klik.</span>`),
@@ -430,7 +433,7 @@ export function mailNewsletterWelcome(lang: Lang, d: { name?: string | null; bas
     p(`<b style="color:${C.wine}">☕ Table of Six</b><br>Once a month (soon every two weeks) we open tables of six girls in one of Amsterdam&rsquo;s cosiest cafés or hidden spots. You fill in a short form and a quiz, and we match you with five girls who fit you.`),
     p(`<b style="color:${C.wine}">🙋‍♀️ A host at the table</b><br>There&rsquo;s always a host who welcomes you and gets the conversation going with our question cards. No awkward silences, and your first coffee is on us.`),
     p(`<b style="color:${C.wine}">💌 What you&rsquo;ll get from us</b><br>New dates first, lovely spots in the city and now and then something extra just for the list. No spam, promise.`),
-    p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, 10:30 to 12:30. €12.50 per time, no subscription.`),
+    p(`<b style="color:${C.wine}">🗓️ The next tables</b><br>Sunday 10 January and Sunday 7 February, starting between 10:00 and 12:15. €12.50 per time, no subscription.`),
     `<p style="margin:6px 0 10px">${btn(book, "See the dates")}</p>`,
     p(`Want to say hi first? Join our <a href="${d.base}/go/whatsapp?m=welcome" style="color:${C.wine}">WhatsApp community</a> or <a href="${d.base}/go/community?m=welcome" style="color:${C.wine}">Facebook community</a>, I&rsquo;d love to see you there ☕`),
     p(`<span style="font-size:13px;color:${C.soft}">Rather not get our e-mails? <a href="${d.unsub}" style="color:${C.soft}">Unsubscribe</a> any time with one click.</span>`),
