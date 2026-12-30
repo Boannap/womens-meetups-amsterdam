@@ -24,6 +24,7 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - **Versturen namens Women's Meetups (afgesproken 29 dec 2026):** Boanna wil graag dat Claude voor haar mailt, appt en post (WhatsApp zakelijk nummer, Facebook, Instagram, mail vanaf hello@ via de site). Claude zet de tekst klaar en verstuurt zodra Boanna in de chat "ja"/"doe" zegt, per bericht (één woord is genoeg). Nooit vanaf haar privé-Gmail (boannanp@gmail.com) en nooit vanaf haar privé WhatsApp-nummer; de Gmail-connector is privé, dus mails gaan via de site (Resend, hello@). Geplande agents zetten klaar, versturen niet zelf zonder haar ja. **Uitzondering, afgesproken 29 dec 2026:** de WhatsApp-groepsappjes van de Community-agent gaan *helemaal automatisch* (Boanna koos dit zelf), zie "WhatsApp automatisch versturen".
 
 ## Sunday Sips (afgesproken 29 dec 2026)
+- Fotootje van Boanna onderaan de nieuwsbrief (afgesproken 30 dec 2026): altijd foto 33 van de launch (`public/mail/boanna-me.jpg`). Een still uit een video alleen als het fotootje naar die video linkt (`me.video`).
 - Elke nieuwsbrief vraagt de meiden zelf tips in te sturen (leuke plekjes, events die ze aanraden) via "Stuur je tip in" (mail naar hello@). Ingestuurde tips opslaan in private.community_ideas (kind 'tip', met voornaam als ze dat goed vond) en de leukste in de volgende Sunday Sips delen ("tip van <naam>").
 
 ## Amsterdam-tips zelf bedenken (afgesproken 30 dec 2026)

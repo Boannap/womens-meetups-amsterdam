@@ -326,7 +326,7 @@ export type NewsletterIssue = {
   collab?: Collab | null; // a partner we love, with a discount code (null = no collab this week)
   fact?: string;
   question: string; quote?: { text: string; who: string };
-  me?: { text: string; photo: string };   // one latest post from Boanna's personal Instagram (@boannap), small at the bottom
+  me?: { text: string; photo?: string; video?: string };   // small note from Boanna at the bottom. A still from a video only together with `video` (the link to that video); otherwise always her launch photo (public/mail/boanna-me.jpg, foto 33)
   feed?: { text: string; photos: string[] }; // @womensmeetupsinamsterdam
   extra?: string;
   reel?: { text: string; href: string }; // latest Instagram video to comment on
@@ -406,7 +406,7 @@ ${linkBtn(T(fb, "community"), nl ? "Word lid van de community" : "Join the commu
     i.extra ? p(i.extra) : "",
     `<p style="margin:14px 0 4px;font-size:14px;color:${C.soft}">${nl ? "Volg ons ook hier:" : "Follow us here too:"}</p>`,
     `<p style="margin:0 0 6px">${linkBtn(T(igWm, "f-ig"), "Instagram")}${linkBtn(T(igMe, "f-boanna"), nl ? "Boanna op Instagram" : "Boanna on Instagram")}${linkBtn(T(fb, "f-fb"), "Facebook")}${linkBtn(T(tt, "f-tiktok"), "TikTok")}${linkBtn(T(li, "f-linkedin"), "LinkedIn")}</p>`,
-    i.me ? `<table cellpadding="0" cellspacing="0" role="presentation" style="margin:18px 0 0"><tr><td width="64" valign="top"><a href="${T(igMe, "boanna-photo")}"><img src="${i.me.photo}" width="56" height="70" alt="" style="display:block;width:56px;height:70px;object-fit:cover;border-radius:10px"></a></td><td valign="middle" style="font-size:13px;line-height:1.45;color:${C.soft};padding-left:6px">${i.me.text}<br><a href="${T(igMe, "boanna")}" style="color:${C.wine};font-weight:700">${nl ? "Volg Boanna op Instagram" : "Follow Boanna on Instagram"} @boannap</a></td></tr></table>` : "",
+    i.me ? `<table cellpadding="0" cellspacing="0" role="presentation" style="margin:18px 0 0"><tr><td width="64" valign="top"><a href="${i.me.video && i.me.photo ? i.me.video : T(igMe, "boanna-photo")}"><img src="${i.me.video && i.me.photo ? i.me.photo : "https://womensmeetupsinamsterdam.nl/mail/boanna-me.jpg"}" width="56" height="70" alt="" style="display:block;width:56px;height:70px;object-fit:cover;border-radius:10px"></a></td><td valign="middle" style="font-size:13px;line-height:1.45;color:${C.soft};padding-left:6px">${i.me.text}<br><a href="${T(igMe, "boanna")}" style="color:${C.wine};font-weight:700">${nl ? "Volg Boanna op Instagram" : "Follow Boanna on Instagram"} @boannap</a></td></tr></table>` : "",
     `<p style="margin:18px 0 0;font-size:13px;color:${C.soft}">${nl ? "Liever geen Sunday Sips meer?" : "Rather not get Sunday Sips?"} <a href="${d.unsub}" style="color:${C.soft}">${nl ? "Uitschrijven" : "Unsubscribe"}</a></p>`,
   ].join("\n");
   return layout(lang, i.intro.replace(/<[^>]+>/g, "").slice(0, 110), body, false, "newsletter");
