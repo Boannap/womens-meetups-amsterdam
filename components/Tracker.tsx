@@ -15,6 +15,16 @@ let ctx: Record<string, string> | null = null;
 
 function sid() {
   try {
+    // Came here via the NL/EN switch from the other domain: keep the same visit id, then tidy the address bar.
+    const carried = new URLSearchParams(location.search).get("wsid");
+    if (carried && /^[a-z0-9]{6,40}$/.test(carried)) {
+      sessionStorage.setItem("wma-sid", carried);
+      for (const kv of (new URLSearchParams(location.search).get("wab") || "").split(",")) {
+        const [k, v] = kv.split(":");
+        if (k && /^[a-z0-9_]{1,40}$/.test(k) && /^[ABC]$/.test(v || "")) sessionStorage.setItem(`wma-ab-${k}`, v);
+      }
+      const u = new URL(location.href); u.searchParams.delete("wsid"); u.searchParams.delete("wab"); history.replaceState(history.state, "", u.toString());
+    }
     let s = sessionStorage.getItem("wma-sid");
     if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("wma-sid", s); }
     return s;
@@ -96,6 +106,22 @@ export default function Tracker() {
       if (!el) return;
       const label = el.dataset.track || el.getAttribute("href") || (el.textContent || "").trim().slice(0, 40);
       track("click", label);
+      // NL/EN switch goes to the other domain (.nl <-> .com), which has its own sessionStorage.
+      // Take the visit id along, so a girl who switches language stays one visitor (counted in the language she ends in).
+      if (el.dataset.track === "lang_switch" && el instanceof HTMLAnchorElement) {
+        try {
+          const u = new URL(el.href, location.href);
+          if (u.origin !== location.origin) {
+            u.searchParams.set("wsid", sid());
+            // Same A/B variants on the other side, so one visitor never counts in two variants.
+            const ab: string[] = [];
+            for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i) || ""; if (k.startsWith("wma-ab-")) ab.push(`${k.slice(7)}:${sessionStorage.getItem(k)}`); }
+            if (ab.length) u.searchParams.set("wab", ab.join(","));
+            el.href = u.toString();
+          }
+        } catch {}
+        flush(true);
+      }
     };
     document.addEventListener("click", onClick, { capture: true });
 

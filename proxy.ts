@@ -15,14 +15,18 @@ export async function proxy(req: NextRequest) {
   const nlPath = pathname === "/nl" || pathname.startsWith("/nl/");
 
   // Short links for bios, posts and stories, so every visit is counted under the right source: /ig, /ig-story, /ig-dm, /li, /li-post, /fb-post, /wa.
-  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share", "/ig-story": "utm_source=instagram&utm_campaign=story", "/ig-dm": "utm_source=instagram&utm_campaign=dm", "/li-post": "utm_source=linkedin&utm_campaign=post", "/fb-post": "utm_source=facebook&utm_campaign=post", "/boanna": "utm_source=boanna_paage&utm_campaign=bio", "/boanna-ig": "utm_source=boanna_instagram&utm_campaign=bio" };
+  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/wa": "utm_source=whatsapp&utm_campaign=share", "/ig-story": "utm_source=instagram&utm_campaign=story", "/ig-dm": "utm_source=instagram&utm_campaign=dm", "/boanna": "utm_source=boanna_paage&utm_campaign=bio", "/boanna-ig": "utm_source=boanna_instagram&utm_campaign=bio" };
   // Facebook links go straight to the form, with the next open date already picked (Facebook gave visits but no form starts via the homepage).
   // /fb and /nl/fb for the page, /fbgroep and /nl/fbgroep (old: /fbg) for the community group.
-  const fb = pathname.match(/^\/(nl\/)?(fb|fbgroep|fbg)\/?$/i);
+  // LinkedIn too (Boanna 30 Dec 2026): /li (page, agenda) and /li-post, and /fb-post, all straight to the form.
+  const fb = pathname.match(/^\/(nl\/)?(fb|fbgroep|fbg|fb-post|li|li-post)\/?$/i);
   if (fb) {
     const nl = !!fb[1] || NL_HOST.test(host);
     const next = await nextTable();
-    const q = `${next ? `date=${next.id}&` : ""}utm_source=facebook&utm_medium=social&utm_campaign=${fb[2].toLowerCase() === "fb" ? "page" : "group"}`;
+    const k = fb[2].toLowerCase();
+    const src = k.startsWith("li") ? "linkedin" : "facebook";
+    const camp = k === "fb" || k === "li" ? "page" : k.endsWith("-post") ? "post" : "group";
+    const q = `${next ? `date=${next.id}&` : ""}utm_source=${src}&utm_medium=social&utm_campaign=${camp}`;
     if (nl && COM_HOST.test(host)) return NextResponse.redirect(`https://womensmeetupsinamsterdam.nl/?${q}#join`, 307);
     const url = req.nextUrl.clone();
     url.pathname = nl && !NL_HOST.test(host) ? "/nl" : "/"; url.search = `?${q}`; url.hash = "join";

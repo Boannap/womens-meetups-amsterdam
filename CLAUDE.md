@@ -76,8 +76,9 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 - De post begint altijd met 🇬🇧👇🏾 vóór de eerste Nederlandse zin (zodat Engelstaligen weten dat ze naar beneden moeten). Het Engelse deel onder de lijn krijgt géén vlag meer.
 - Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
 - Handjes/wijsvingers altijd met middel-donkere huidskleur (bijv. 👇🏾).
-- Instagram: "🔗 Link in bio". LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
+- Instagram: "🔗 Link in bio". LinkedIn (afgesproken 30 dec 2026): posts https://womensmeetupsinamsterdam.nl/nl/li-post (NL) en https://womensmeetupsinamsterdam.com/li-post (EN); website-knop en events op de bedrijfspagina /nl/li en /li. Ook deze openen meteen het formulier met de eerstvolgende datum en tellen als LinkedIn.
 - Facebook (pagina): https://womensmeetupsinamsterdam.nl/nl/fb (NL) en https://womensmeetupsinamsterdam.com/fb (EN). Facebook-community-groep: https://womensmeetupsinamsterdam.nl/nl/fbgroep (NL) en https://womensmeetupsinamsterdam.com/fbgroep (EN). Nooit meer de kale homepage-link op Facebook: deze korte links openen meteen het formulier met de eerstvolgende niet-volle datum al gekozen, en tellen als Facebook in het dashboard.
+- **Taal per bezoeker (30 dec 2026):** wie via de NL/EN-knop van .nl naar .com wisselt (of andersom) houdt hetzelfde bezoek-id en dezelfde A/B-variant, en telt mee in de taal waar ze eindigde. Agents die conversie per taal berekenen: per sid de laatste taal gebruiken, niet beide.
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
 
 
