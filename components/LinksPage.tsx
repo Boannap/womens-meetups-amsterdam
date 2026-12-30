@@ -121,7 +121,7 @@ export default function LinksPage({ lang }: { lang: Lang }) {
 
         <H>{nl ? "De founder" : "The founder"}</H>
         <a className="lk-founder" href={ig.url} target="_blank" rel="noopener" data-track="links:boanna:instagram">
-          <img src="/mail/news/2026-12-17-boanna.jpg" alt="Boanna" width={64} height={64} />
+          <img src="/links-boanna.jpg" alt="Boanna" width={64} height={64} />
           <span className="lk-txt"><b>Boanna</b><small>{nl ? "Founder & host · " : "Founder & host · "}{ig.handle}</small></span>
           <span className="lk-follow">{BRAND.ig} {nl ? "Volg" : "Follow"}</span>
         </a>
