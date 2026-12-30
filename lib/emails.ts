@@ -8,6 +8,7 @@ import { partnerMail } from "./partnerMail";
  */
 import type { Lang } from "./site";
 import { quizTraits } from "./quiz";
+import { pickNextTable, shortDay, type NextTable } from "./nextTable";
 
 export const MAIL_BASE = "https://womensmeetupsinamsterdam.nl";
 const INBOX_ADDR = "hello@womensmeetupsinamsterdam.com";
@@ -83,6 +84,15 @@ ${withIg ? ig(lang) : ""}
 const h1 = (t: string) => `<h1 style="${font};font-size:30px;line-height:1.1;color:${C.wine};margin:0 0 16px">${t}</h1>`;
 const p = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
 const btn = (href: string, t: string) => `<a href="${href}" style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-weight:700;font-size:16px;text-decoration:none;padding:13px 26px;border-radius:999px">${t}</a>`;
+/** The one big, clear button to the next open table, with the date in it (opens the form with that date picked). */
+const tableBtn = (href: string, lang: Lang, iso: string) => {
+  const nl = lang === "nl";
+  return `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:8px 0 18px"><tr><td align="center" style="background:${C.wine};border-radius:18px">
+<a href="${href}" style="display:block;padding:16px 14px 15px;text-decoration:none;text-align:center;color:${C.pink};${sans}">
+<span style="display:block;font-size:20px;font-weight:700;line-height:1.2;color:${C.pink}">${nl ? "Kies je tafel" : "Grab your seat"}&nbsp;&rarr;</span>
+<span style="display:block;margin-top:4px;font-size:14px;line-height:1.3;color:${C.cream};white-space:nowrap">${nl ? "op" : "for"} ${shortDay(iso, nl)} · 10:30</span>
+</a></td></tr></table>`;
+};
 const card = (rows: [string, string][]) => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.cream};border-radius:16px;margin:6px 0 18px"><tr><td style="padding:18px 20px">${rows.map(([k, v]) => `<div style="margin:4px 0"><span style="display:inline-block;width:26px">${k}</span>${v}</div>`).join("")}</td></tr></table>`;
 const promo = (lang: Lang) => `<div style="display:inline-block;background:${C.pink};color:${C.wine};border:2px dashed rgba(90,15,20,.35);border-radius:6px;padding:8px 16px;${sans};font-size:14px;font-weight:700;margin:2px 0 16px">☕ ${lang === "nl" ? "Je eerste koffietje krijg je van ons!" : "Your first coffee is included"}</div>`;
 
@@ -318,10 +328,11 @@ export type NewsletterIssue = {
   extra?: string;
   reel?: { text: string; href: string }; // latest Instagram video to comment on
 };
-export function mailNewsletter(lang: Lang, d: { name?: string | null; base: string; unsub: string; issue: NewsletterIssue; issueId?: string }) {
+export function mailNewsletter(lang: Lang, d: { name?: string | null; base: string; unsub: string; issue: NewsletterIssue; issueId?: string; next?: NextTable | null }) {
   const nl = lang === "nl";
   const first = firstName(d.name || "");
   const i = d.issue;
+  const next = d.next === undefined ? pickNextTable() : d.next;
   // Every link is counted (which link, which issue) via /go/link. No open-tracking pixel: privacy first.
   const cc = (d.issueId || "").slice(0, 8);
   const T = (href: string, l: string) => href.startsWith(d.unsub) || href === "#" ? href : `${d.base}/go/link?m=news&c=${cc}&l=${l}&u=${encodeURIComponent(href)}`;
@@ -337,13 +348,17 @@ export function mailNewsletter(lang: Lang, d: { name?: string | null; base: stri
     `<div style="${sans};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:${C.tomato};font-weight:700;margin:0 0 6px">Sunday Sips ☕ <span style="color:${C.pink}">♥</span></div>`,
     h1(i.title),
     p(`${first ? (nl ? `Hoi ${first},` : `Hi ${first},`) + "<br>" : ""}${i.intro}`),
+    // Right after the intro: one big button to the next open table, the date already picked in the form.
+    next ? tableBtn(`${d.base}/go/book?m=news&c=${cc}&l=top&d=${next.id}`, lang, next.date) : "",
     card("#F9E3E8", `<div style="${font};font-size:24px;font-weight:700;color:${C.wine};line-height:1.15;margin:4px 0 10px">${nl ? "Nieuws van de tafels" : "News from the tables"}</div>`
       + (i.update ? p(i.update) : "")
       + (i.tablePhoto ? `<img src="${i.tablePhoto}" width="460" alt="" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 12px">` : "")
       + (i.reviews || []).map((r) => `<div style="background:#fff;border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:14px;line-height:1.45;color:${C.ink}"><span style="color:${C.tomato};letter-spacing:1px">★★★★★</span><br><i>“${r.text}”</i><br><b style="color:${C.wine};font-size:13px">${r.name}</b></div>`).join("")
       + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:6px 0 4px">${i.tables.map((t) => `<tr><td style="padding:8px 6px 8px 0;border-top:1px solid #f1c6cf;font-weight:700;font-size:15px;color:${C.ink}">💌&nbsp;${t.date}</td><td align="right" style="padding:7px 0;border-top:1px solid #f1c6cf;white-space:nowrap">${t.note ? `<span style="display:inline-block;background:${C.wine};color:${C.pink};${sans};font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap">${t.note}</span>` : ""}</td></tr>`).join("")}</table>`
       + `<p style="margin:0 0 4px;font-size:13px;color:${C.soft}">${nl ? "Altijd op zondag van 10:30 tot 12:30 · €12,50 · eerste koffie van ons" : "Always on Sunday, 10:30 to 12:30 · €12.50 · first coffee on us"}</p>`
-      + `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=news&c=${cc}`, i.tablesCta)}</p>`),
+      // With the big date button on top, this one is only for "another Sunday" (small, so the two never compete).
+      + (next ? `<p style="margin:12px 0 12px"><a href="${d.base}/go/book?m=news&c=${cc}" style="color:${C.wine};font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid ${C.pink}">${nl ? "Liever een andere zondag? Bekijk alle data" : "Rather another Sunday? See all dates"} &rarr;</a></p>`
+        : `<p style="margin:14px 0 14px">${btn(`${d.base}/go/book?m=news&c=${cc}`, i.tablesCta)}</p>`)),
     line,
     `<div style="${sans};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.tomato};font-weight:700;margin:24px 0 0">${nl ? "Amsterdam-tips van de week 📍" : "Amsterdam tips of the week 📍"}</div>`,
     sub(i.tip.title),
@@ -477,24 +492,25 @@ export function mailNewsInvite(lang: Lang, d: { name: string; url: string }) {
 }
 
 // Automatic, once: got a personal code, hasn't booked yet. "One last step".
-export function mailCodeReminder(lang: Lang, d: { name: string; code: string; base: string; until: string }) {
+export function mailCodeReminder(lang: Lang, d: { name: string; code: string; base: string; until: string; next?: NextTable | null }) {
   const nl = lang === "nl";
   const first = firstName(d.name) || (nl ? "Hoi" : "Hi");
-  const book = `${d.base}/go/book?m=codereminder&c=${encodeURIComponent(d.code)}`;
+  const next = d.next === undefined ? pickNextTable() : d.next;
+  const book = `${d.base}/go/book?m=codereminder&c=${encodeURIComponent(d.code)}${next ? `&l=top&d=${next.id}` : ""}`;
+  // Short, one button (Boanna, 30 dec 2026: the short reminder with one button works best).
+  const button = next ? tableBtn(book, lang, next.date) : `<p style="margin:6px 0 14px">${btn(book, nl ? "Kies je zondag" : "Choose your Sunday")}</p>`;
   const body = (nl ? [
-    h1(`${first}, nog één laatste stap 💕`),
-    p(`Je kortingscode staat nog voor je klaar! Kies je zondag (10 januari of 7 februari) en rond je aanmelding af. Met de knop staat je <b>10% korting</b> er al in.`),
-    `<p style="margin:6px 0 10px">${btn(book, "Kies je zondag")}</p>`,
-    p(`<span style="font-size:14px;color:${C.soft}">Je persoonlijke code <b>${d.code}</b> geldt tot en met ${d.until}. Vragen? Antwoord gewoon op deze mail, ik lees alles zelf.</span>`),
-    p("Ik zie je heel graag aan tafel ☕"),
+    h1(`${first}, je plekje staat klaar 💕`),
+    p(`Je <b>10% korting</b> zit al in de knop, dus het is echt één klikje.`),
+    button,
+    p(`<span style="font-size:14px;color:${C.soft}">Code <b>${d.code}</b> geldt t/m ${d.until}. Liever een andere zondag? Die kies je gewoon in het formulier.</span>`),
   ] : [
-    h1(`${first}, just one last step 💕`),
-    p(`Your discount code is still waiting for you! Choose your Sunday (10 January or 7 February) and finish your sign-up. The button already has your <b>10% off</b> filled in.`),
-    `<p style="margin:6px 0 10px">${btn(book, "Choose your Sunday")}</p>`,
-    p(`<span style="font-size:14px;color:${C.soft}">Your personal code <b>${d.code}</b> is valid until ${d.until}. Questions? Just reply to this e-mail, I read everything myself.</span>`),
-    p("I'd love to welcome you at the table ☕"),
+    h1(`${first}, your seat is waiting 💕`),
+    p(`Your <b>10% off</b> is already in the button, so it really is one little click.`),
+    button,
+    p(`<span style="font-size:14px;color:${C.soft}">Code <b>${d.code}</b> is valid until ${d.until}. Rather another Sunday? Just pick it in the form.</span>`),
   ]).join("\n");
-  return layout(lang, nl ? "Je kortingscode staat nog voor je klaar" : "Your discount code is still waiting for you", body, true, "codereminder", d.code);
+  return layout(lang, nl ? "Je 10% korting staat nog voor je klaar" : "Your 10% off is still waiting for you", body, true, "codereminder", d.code);
 }
 
 // Automatic: she reached payment but it didn't come through (sent once, ~next morning).

@@ -8,6 +8,7 @@ import events from "./events.json";
 import { rpc } from "./supa";
 import { mailConfirm, mailDetails, mailMorning, mailReminder, mailReview, mailWaitlist, mailWaitlistGift, mailPayNudge, mailQuizNudge, mailCodeReminder, mailPersonal, mailNewsletterWelcome, mailNewsletter, mailNewsInvite, type NewsletterIssue, type MailData } from "./emails";
 import { payUrl } from "./payLink";
+import { nextTable } from "./nextTable";
 import type { Lang } from "./site";
 
 const FROM = "Boanna · Women's Meetups <hello@womensmeetupsinamsterdam.com>";
@@ -251,7 +252,8 @@ export async function sendLeadNudges() {
 export async function sendCodeReminders() {
   const list = (await rpc<{ code: string; email: string; name: string; lang: string; until: string }[]>("code_reminder_due", { p_token: token() })) ?? [];
   const key = process.env.RESEND_API_KEY;
-  if (!key) return 0;
+  if (!key || !list.length) return 0;
+  const next = await nextTable(); // the next open table, for the big date button
   let sent = 0;
   for (const g of list) {
     const lang: Lang = g.lang === "nl" ? "nl" : "en";
@@ -259,7 +261,7 @@ export async function sendCodeReminders() {
     const until = new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Amsterdam" }).format(new Date(new Date(g.until).getTime() - 1000));
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", html: mailCodeReminder(lang, { name: g.name, code: g.code, base, until }) }),
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", html: mailCodeReminder(lang, { name: g.name, code: g.code, base, until, next }) }),
     }).catch(() => null);
     if (r?.ok) { await logMail(g.email, g.name, "codereminder", lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", g.code); await rpc("code_reminded", { p_token: token(), p_code: g.code }).catch(() => null); sent++; await new Promise((ok) => setTimeout(ok, 600)); }
   }
@@ -305,12 +307,15 @@ export async function sendNewsletters() {
   if (!key) return 0;
   type Due = { id: string; subject_nl: string; subject_en: string; issue_nl: NewsletterIssue; issue_en: NewsletterIssue; to: { email: string; name: string | null; lang: string; token: string }[] };
   // Proof for Boanna the day before: if she says nothing, it goes out as planned.
-  const proof = await rpc<{ id: string; subject_nl: string; issue_nl: NewsletterIssue; send_at: string } | null>("newsletter_proof_due", { p_token: token() }).catch(() => null);
+  const [proof, next] = await Promise.all([
+    rpc<{ id: string; subject_nl: string; issue_nl: NewsletterIssue; send_at: string } | null>("newsletter_proof_due", { p_token: token() }).catch(() => null),
+    nextTable(), // the next open table, for the big date button on top
+  ]);
   if (proof) {
     const when = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }).format(new Date(proof.send_at));
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [INBOX], subject: `[Proef] ${proof.subject_nl}`, html: `<div style="font-family:Arial,sans-serif;background:#FFF4D6;padding:12px 16px;border-radius:12px;margin:12px;color:#5A0F14"><b>Proef voor jou, Boanna.</b> Deze Sunday Sips gaat automatisch op <b>${when}</b> naar de hele lijst. Vind je hem mooi? Dan hoef je niks te doen. Iets aanpassen? Zeg het tegen Claude.</div>` + mailNewsletter("nl", { name: "Boanna", base: "https://womensmeetupsinamsterdam.nl", unsub: "#", issue: proof.issue_nl }) }),
+      body: JSON.stringify({ from: FROM, to: [INBOX], subject: `[Proef] ${proof.subject_nl}`, html: `<div style="font-family:Arial,sans-serif;background:#FFF4D6;padding:12px 16px;border-radius:12px;margin:12px;color:#5A0F14"><b>Proef voor jou, Boanna.</b> Deze Sunday Sips gaat automatisch op <b>${when}</b> naar de hele lijst. Vind je hem mooi? Dan hoef je niks te doen. Iets aanpassen? Zeg het tegen Claude.</div>` + mailNewsletter("nl", { name: "Boanna", base: "https://womensmeetupsinamsterdam.nl", unsub: "#", issue: proof.issue_nl, next }) }),
     }).catch(() => null);
     if (r?.ok) await rpc("newsletter_proofed", { p_token: token(), p_issue: proof.id }).catch(() => null);
   }
@@ -325,7 +330,7 @@ export async function sendNewsletters() {
     const subject = lang === "nl" ? d.subject_nl : d.subject_en;
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en, issueId: d.id }) }),
+      body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en, issueId: d.id, next }) }),
     }).catch(() => null);
     if (r?.ok) { await rpc("newsletter_delivered", { p_token: token(), p_issue: d.id, p_email: g.email }).catch(() => null); await logMail(g.email, g.name ?? "", "newsletter", subject, d.id); sent++; }
     await new Promise((ok) => setTimeout(ok, 600));

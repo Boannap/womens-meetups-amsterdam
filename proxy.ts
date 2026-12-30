@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { nextTable } from "@/lib/nextTable";
 
 /**
  * womensmeetupsinamsterdam.nl shows the Dutch pages without the /nl prefix (/ -> /nl, /founder -> /nl/founder).
@@ -8,13 +9,25 @@ import { NextResponse, type NextRequest } from "next/server";
 const NL_HOST = /(^|\.)womensmeetupsinamsterdam\.nl$/;
 const COM_HOST = /(^|\.)womensmeetupsinamsterdam\.com$/;
 
-export function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const host = (req.headers.get("host") || "").split(":")[0].toLowerCase();
   const { pathname, search } = req.nextUrl;
   const nlPath = pathname === "/nl" || pathname.startsWith("/nl/");
 
-  // Short links for bios, posts and stories, so every visit is counted under the right source: /ig, /ig-story, /ig-dm, /li, /li-post, /fb, /fb-post, /fbg, /wa.
-  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share", "/fb": "utm_source=facebook&utm_campaign=page", "/fbg": "utm_source=facebook&utm_campaign=group", "/ig-story": "utm_source=instagram&utm_campaign=story", "/ig-dm": "utm_source=instagram&utm_campaign=dm", "/li-post": "utm_source=linkedin&utm_campaign=post", "/fb-post": "utm_source=facebook&utm_campaign=post", "/boanna": "utm_source=boanna_paage&utm_campaign=bio", "/boanna-ig": "utm_source=boanna_instagram&utm_campaign=bio" };
+  // Short links for bios, posts and stories, so every visit is counted under the right source: /ig, /ig-story, /ig-dm, /li, /li-post, /fb-post, /wa.
+  const SHORT: Record<string, string> = { "/ig": "utm_source=instagram&utm_campaign=bio", "/li": "utm_source=linkedin&utm_campaign=page", "/wa": "utm_source=whatsapp&utm_campaign=share", "/ig-story": "utm_source=instagram&utm_campaign=story", "/ig-dm": "utm_source=instagram&utm_campaign=dm", "/li-post": "utm_source=linkedin&utm_campaign=post", "/fb-post": "utm_source=facebook&utm_campaign=post", "/boanna": "utm_source=boanna_paage&utm_campaign=bio", "/boanna-ig": "utm_source=boanna_instagram&utm_campaign=bio" };
+  // Facebook links go straight to the form, with the next open date already picked (Facebook gave visits but no form starts via the homepage).
+  // /fb and /nl/fb for the page, /fbgroep and /nl/fbgroep (old: /fbg) for the community group.
+  const fb = pathname.match(/^\/(nl\/)?(fb|fbgroep|fbg)\/?$/i);
+  if (fb) {
+    const nl = !!fb[1] || NL_HOST.test(host);
+    const next = await nextTable();
+    const q = `${next ? `date=${next.id}&` : ""}utm_source=facebook&utm_medium=social&utm_campaign=${fb[2].toLowerCase() === "fb" ? "page" : "group"}`;
+    if (nl && COM_HOST.test(host)) return NextResponse.redirect(`https://womensmeetupsinamsterdam.nl/?${q}#join`, 307);
+    const url = req.nextUrl.clone();
+    url.pathname = nl && !NL_HOST.test(host) ? "/nl" : "/"; url.search = `?${q}`; url.hash = "join";
+    return NextResponse.redirect(url, 307);
+  }
   if (SHORT[pathname.replace(/\/$/, "")]) {
     const url = req.nextUrl.clone();
     url.pathname = "/"; url.search = `?${SHORT[pathname.replace(/\/$/, "")]}`;

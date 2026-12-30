@@ -76,7 +76,8 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 - De post begint altijd met 🇬🇧👇🏾 vóór de eerste Nederlandse zin (zodat Engelstaligen weten dat ze naar beneden moeten). Het Engelse deel onder de lijn krijgt géén vlag meer.
 - Geef de tekst altijd in een codeblok, zodat Boanna hem in één keer kan kopiëren en de lijn niet wegvalt.
 - Handjes/wijsvingers altijd met middel-donkere huidskleur (bijv. 👇🏾).
-- Instagram: "🔗 Link in bio". Facebook en LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
+- Instagram: "🔗 Link in bio". LinkedIn: volledige link (https://womensmeetupsinamsterdam.nl bij NL, .com bij EN).
+- Facebook (pagina): https://womensmeetupsinamsterdam.nl/nl/fb (NL) en https://womensmeetupsinamsterdam.com/fb (EN). Facebook-community-groep: https://womensmeetupsinamsterdam.nl/nl/fbgroep (NL) en https://womensmeetupsinamsterdam.com/fbgroep (EN). Nooit meer de kale homepage-link op Facebook: deze korte links openen meteen het formulier met de eerstvolgende niet-volle datum al gekozen, en tellen als Facebook in het dashboard.
 - Posts moeten er ook goed uitzien als ze in een Facebook-/Instagram-verhaal worden gedeeld: daar worden veel emoji's puntjes. Dus geen emoji-cijfers (1️⃣) of vlaggen; gebruik gewone cijfers (1. 2. 3.) en hooguit een enkele hartje/koffie aan het eind van een zin, niet als opsommingsteken.
 
 
