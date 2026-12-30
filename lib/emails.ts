@@ -302,15 +302,15 @@ export const COLLABS: Collab[] = [{
   deal: { nl: "20% korting", en: "20% off" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "XMAS20",
   note: { nl: "Geldig tot en met kerst", en: "Valid until Christmas" }, cta: { nl: "Bekijk de sieraden", en: "Shop the jewellery" },
 }, {
-  // Temporary offer, no end date yet: Boanna will say when it stops.
-  until: "2099-12-31T00:00:00+01:00", name: "CycleChef", img: "https://womensmeetupsinamsterdam.nl/mail/news/collab-cyclechef.jpg", href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
+  // Code MEETUP valid through 31 March 2027 (Boanna, 30 Dec 2026).
+  until: "2027-04-01T00:00:00+02:00", name: "CycleChef", img: "https://womensmeetupsinamsterdam.nl/mail/news/collab-cyclechef.jpg", href: "https://apps.apple.com/redeem?ctx=offercodes&id=6824001038&code=MEETUP",
   kicker: { nl: "een cadeautje voor jullie", en: "a gift for you" },
   text: {
     nl: "De ene week heb je overal trek in, de andere week zit je vol energie? Dat is je cyclus. <b>CycleChef</b> vertelt je wat je in elke fase het beste kunt eten, plant je maaltijden voor de week met één tik en geeft een score aan elke maaltijd die je scant.",
     en: "One week you're craving everything, the next you're full of energy? That's your cycle. <b>CycleChef</b> tells you what to eat in every phase, plans your meals for the week in one tap and scores every meal you scan.",
   },
   deal: { nl: "2 weken gratis", en: "2 weeks free" }, dealSub: { nl: "MET DE CODE", en: "WITH THE CODE" }, code: "MEETUP",
-  note: { nl: "Tijdelijke actie. Daarna €49,99 per jaar, tenzij je opzegt. Alleen voor iPhone.", en: "Limited-time offer. Then €49.99 a year unless you cancel. iPhone only." }, cta: { nl: "Probeer CycleChef", en: "Try CycleChef" },
+  note: { nl: "Geldig tot en met 31 maart 2027. Daarna €49,99 per jaar, tenzij je opzegt. Alleen voor iPhone.", en: "Valid until 31 March 2027. Then €49.99 a year unless you cancel. iPhone only." }, cta: { nl: "Probeer CycleChef", en: "Try CycleChef" },
 }];
 export const activeCollab = (at = new Date()) => COLLABS.find((c) => new Date(c.until) > at) ?? null;
 export const activeCollabs = (at = new Date()) => COLLABS.filter((c) => new Date(c.until) > at);
