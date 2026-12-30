@@ -59,7 +59,8 @@ Boanna is niet technisch. Antwoord in het Nederlands, eenvoudig, stap voor stap.
 - Eventpagina's nu: 10 jan = 21 (proost) eerst, dan kaartjes, dan 44 (lachend); 7 feb = 52, 60, 21, 55, 2, 61 (Eventbrite); 10 jan = 21, kaartjes, 44, 2, 55. Weeknights clubpagina: proost groot + 6 foto's. Luma en Hipsy hebben één foto: 10 jan = 21, 7 feb = 52.
 - Op de site nu: hero/galerij sfeer-1 t/m 5 = foto 25, 44, 36, 2, 46; links-hero = 21; og7 = 61; fb/welkom = 21, fb/weekend = 55.
 
-## Review-/quote-posts (vaste stijl, goedgekeurd 29 dec 2026)
+## Review-/quote-posts (vaste stijl, goedgekeurd 29 dec 2026, balk bovenin sinds 30 dec 2026)
+- **Nieuw (30 dec 2026): het crème balkje staat BOVENIN** (top 70px, links/rechts 90px, compact: quote Caveat ~38px, vertaling 18px, naam 19px) en het logo klein onderaan in beeld. Gezicht valt onder het balkje. Voorbeeld `docs/design/review-post-voorbeeld.jpg` (Enya); de regels hieronder over het balkje onderaan gelden niet meer.
 Voorbeeld: `docs/design/review-post-voorbeeld.jpg`, script: `docs/design/review-post.py` (Playwright, fonts Gluten/Caveat via fontsource).
 - 1080x1350 (4:5). Het Instagram-profielraster toont posts als 3:4 en snijdt links en rechts ~34 px af: alle tekst, het balkje en het logo blijven daarom minstens 70 px van de zijkanten. Echte foto van de meid full-bleed, gezicht vrij (foto zo schuiven dat het gezicht boven het balkje valt).
 - Logo klein midden bovenin: "women's meetups" wit (Gluten) + "in Amsterdam" roze (Caveat), met zachte schaduw; geen extra merkje/label.
