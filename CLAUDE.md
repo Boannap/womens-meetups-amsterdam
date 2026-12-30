@@ -95,6 +95,7 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 
 ## Collab-mail aan cafés (vaste stijl, 30 dec 2026)
 - Eerste mail aan een café/locatie altijd volgens `docs/mails/collab-mail-cafe.md` (voorbeeld Zoku): concept, links, "Waar we nu staan" (actuele cijfers, wijk per maand + teaser voor wat eraan komt), voorstel plaatsing/tijden, "Zo zou het eruit zien" (eerste koffietje van het huis = vaste deal), vaste samenwerkingszin, afsluiting. Boanna stuurt zelf vanaf hello@.
+- **Na DM-contact (afgesproken 30 dec 2026):** gebruik `docs/mails/collab-mail-cafe-template.md` (Petit Lou). Alleen café, datum en tafeltijden aanpassen, cijfers checken.
 - Wijken nu: januari Amsterdam-Oost, februari Amsterdam-West, maart een special event (nog geheim, warm maken).
 
 ## DM's aan partners/cafés
