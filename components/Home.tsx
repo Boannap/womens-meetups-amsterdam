@@ -1,6 +1,7 @@
 import HeroCta from "./HeroCta";
 import Ab from "./Ab";
 import Quotes from "./Quotes";
+import HeroQuote from "./HeroQuote";
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -49,6 +50,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 <a href="#meetups" className="btn btn-ghost">{t.hero_cta2}</a>
               </div>
               <NextTable lang={lang} events={EVENTS} />
+              {lang === "nl" && <HeroQuote />}
               <p className="note"><Icon id="cup" style={{ color: "var(--tomato)" }} /><Ab slot="hero_note" lang={lang} def={t.hero_note} /></p>
             </div>
 

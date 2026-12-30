@@ -92,6 +92,22 @@ function VisitorsChart({ byDay }: { byDay: { d: string; v: number }[] }) {
   </>);
 }
 
+type ExpSlot = { started?: string; lang?: string | null; variants?: { variant: string; visitors: number; submitted: number }[] };
+/** Winner of a running test (B or C vs A), or null: every variant >= 150 visitors, 7 days, >= 20% relative better than A, p < 0.1 (two-sided z-test). */
+function abWinner(t: ExpSlot): string | null {
+  const vs = t.variants || []; const a = vs.find((v) => v.variant === "A");
+  if (!a || vs.length < 2 || vs.some((v) => v.visitors < 150)) return null;
+  if (!t.started || Date.now() - new Date(t.started).getTime() < 7 * 86400000) return null;
+  const pa = a.submitted / a.visitors; let best: string | null = null; let bestP = pa;
+  for (const v of vs) {
+    if (v.variant === "A") continue;
+    const pv = v.submitted / v.visitors; const pool = (a.submitted + v.submitted) / (a.visitors + v.visitors);
+    const se = Math.sqrt(pool * (1 - pool) * (1 / a.visitors + 1 / v.visitors));
+    if (se > 0 && pv >= pa * 1.2 && pv > pa && (pv - pa) / se >= 1.645 && pv > bestP) { best = v.variant; bestP = pv; }
+  }
+  return best;
+}
+
 type Tip = { level: "go" | "fix" | "info"; text: React.ReactNode };
 
 function advice(data: any): Tip[] {
@@ -118,10 +134,10 @@ function advice(data: any): Tip[] {
   const best = [...refs].sort((a, b) => r(b.submitted, b.visitors) - r(a.submitted, a.visitors))[0];
   if (best && best.submitted > 0) tips.push({ level: "go", text: <>Bezoekers via <b>{best.r}</b> melden zich het best aan ({pct(best.submitted, best.visitors)}%). Daar loont het om meer te posten.</> });
   if (!Object.keys(x.utm || {}).length) tips.push({ level: "info", text: <>Tip: zet in je Instagram-bio de link <code>womensmeetupsinamsterdam.nl/ig</code>. Dan zie je precies hoeveel aanmeldingen uit je bio komen.</> });
-  const exp = (data.experiment || []) as { variant: string; visitors: number; submitted: number }[];
-  if (exp.length === 2 && exp.every((e) => e.visitors >= 100)) {
-    const [a, b] = exp.map((e) => r(e.submitted, e.visitors)); const win = a > b ? exp[0] : exp[1]; const lo = Math.min(a, b), hi = Math.max(a, b);
-    if (lo > 0 ? hi / lo >= 1.3 : hi > 0) tips.push({ level: "go", text: <>De knoptest heeft een winnaar: <b>variant {win.variant}</b>. Zeg het en ik zet die vast voor iedereen.</> });
+  // A/B(/C) tests: same rules as the Conversie-agent (min. 150 visitors per variant, 7 days, winner >= 20% better than A with p < 0.1).
+  for (const [slot, t] of Object.entries((data.experiments || {}) as Record<string, ExpSlot>)) {
+    const w = abWinner(t);
+    if (w) tips.push({ level: "go", text: <>De test <b>{slot}</b>{t.lang ? ` (alleen ${t.lang.toUpperCase()})` : ""} heeft een winnaar: <b>variant {w}</b>. Zeg het en ik zet die vast.</> });
   }
   const faq = (x.faq_opened || []) as { label: string; n: number }[];
   if (faq[0] && faq[0].n >= 5) tips.push({ level: "info", text: <>De vraag die het vaakst wordt opengeklikt: <b>&quot;{faq[0].label.replace(/^faq:/, "")}&quot;</b>. Zet dat antwoord ook hoger op de pagina, mensen willen het blijkbaar weten vóór ze boeken.</> });
@@ -444,9 +460,15 @@ export default function Dashboard() {
         <Card title="Waar komen ze vandaan"><Bars data={(data.referrers || []).map((x: any) => [x.r, x.n])} /></Card>
         <Card title="Apparaat"><Bars data={data.by_device} names={{ mobile: "Telefoon", tablet: "Tablet", desktop: "Laptop" }} /></Card>
         <Card title="Taal van de site"><Bars data={data.by_lang} names={{ nl: "Nederlands (.nl)", en: "Engels (.com)" }} /></Card>
-        <Card title="Knoptest bovenaan" hint={`A = "Ik doe mee", B = "Reserveer mijn stoel"`}>
-          <Bars data={exp.map((e) => [`Variant ${e.variant} (${e.visitors} bez.)`, pct(e.submitted, e.visitors)])} unit="%" />
-        </Card>
+        {Object.keys(data.experiments || {}).length ? Object.entries((data.experiments || {}) as Record<string, ExpSlot>).map(([slot, t]) => (
+          <Card key={slot} title={`Test: ${slot}${t.lang ? ` (alleen ${t.lang.toUpperCase()})` : ""}`} hint={`% aanmeldingen per variant, sinds ${String(t.started || "").slice(0, 10)}`}>
+            <Bars data={(t.variants || []).map((e) => [`Variant ${e.variant} (${e.visitors} bez.)`, pct(e.submitted, e.visitors)])} unit="%" />
+          </Card>
+        )) : (
+          <Card title="Knoptest bovenaan" hint="% aanmeldingen per variant">
+            <Bars data={exp.map((e) => [`Variant ${e.variant} (${e.visitors} bez.)`, pct(e.submitted, e.visitors)])} unit="%" />
+          </Card>
+        )}
 
         <h2 className="db-sub">Google (.nl en .com samen)</h2>
         <Card title="Voor Google" hint="Wat Google van je site te zien krijgt" wide>

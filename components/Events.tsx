@@ -4,6 +4,16 @@ import { useEffect, useState } from "react";
 import { useSeats, isEventFull, urgency, capacity, takenTotal } from "@/lib/useSeats";
 import type { Dict, Lang, MeetupEvent } from "@/lib/site";
 
+/** "Tafels: Nederlands, Engels en gemengd": the languages this date has tables in (from events.json), own language first. */
+function tableLangs(e: MeetupEvent, nl: boolean): string {
+  const has = new Set<string>(e.tables.map((tb) => tb.lang));
+  const order = (nl ? ["nl", "en", "mix"] : ["en", "nl", "mix"]).filter((l) => has.has(l));
+  if (order.length < 2) return "";
+  const name: Record<string, string> = nl ? { nl: "Nederlands", en: "Engels", mix: "gemengd" } : { nl: "Dutch", en: "English", mix: "mixed" };
+  const list = order.map((l) => name[l]);
+  return `${nl ? "Tafels" : "Tables"}: ${list.slice(0, -1).join(", ")} ${nl ? "en" : "and"} ${list[list.length - 1]}`;
+}
+
 /** linkTo: used by the embed on other sites. Then the button opens our site with that date picked (in the whole tab, not the iframe). */
 export default function Events({ lang, t, events, linkTo }: { lang: Lang; t: Dict; events: MeetupEvent[]; linkTo?: (id: string) => string }) {
   const seats = useSeats();
@@ -46,6 +56,7 @@ export default function Events({ lang, t, events, linkTo }: { lang: Lang; t: Dic
                 <div className="meta">
                   <span>🕑 <time dateTime={e.date}>{fmt(e.date, { weekday: "long" })} {fmt(e.date, { hour: "2-digit", minute: "2-digit" })}</time> - {fmt(e.end, { hour: "2-digit", minute: "2-digit" })}</span>
                   <span>📍 {e.areas} · {t.ev_cafe}</span>
+                  {tableLangs(e, nl) && <span className="ev-langs">💬 {tableLangs(e, nl)}</span>}
                 </div>
               </div>
               <div className="ev-r">

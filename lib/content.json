@@ -504,7 +504,7 @@
       "Big meetups are busy and shallow",
       "Other clubs ask for a monthly subscription"
     ],
-    "ps_sol_h": "At Table of Six",
+    "ps_sol_h": "At our tables",
     "ps_sol": [
       "Simply coffee with a small group",
       "Matched on personality, so it clicks faster",
@@ -548,7 +548,7 @@
       "verborgen plekjes in Amsterdam",
       "gesprekken gratis",
       "nieuwe vriendinnen gratis",
-      "zes vrouwen, één tafel",
+      "zes meiden aan één tafel",
       "Nederlands & Engels",
       "geen druk"
     ],
@@ -583,7 +583,7 @@
     "h1_p": "Een formulier van twee minuten: je persoonlijkheidstype, je werk- of studieveld en of je liever Nederlands, Engels of allebei praat.",
     "h2_t": "Wij matchen je tafel",
     "h2_p": "We zetten zes meiden bij elkaar die het leuk gaan hebben, reserveren een gezellig café en sturen je twee dagen van tevoren de details.",
-    "h3_t": "Kom & geniet",
+    "h3_t": "Kom gezellig koffiedrinken",
     "h3_p": "Je eerste koffietje krijg je van ons! Een host heet iedereen welkom en brengt het gesprek op gang met de vragenkaartjes, dus niemand hoeft de stilte te vullen.",
     "h4_t": "Blijf vriendinnen",
     "h4_p": "Word deel van onze community van lieve meiden in Amsterdam, en schuif aan bij de volgende tafel! Via onze mails en nieuwsbrief hoor je als eerste over nieuwe tafels en events.",
@@ -606,7 +606,7 @@
     ],
     "j_kicker": "Aanmelden",
     "j_title": "Vertel ons iets over jezelf.",
-    "j_text": "Kost een paar minuten. We gebruiken het alleen om je tafel te matchen, en we houden het privé.",
+    "j_text": "Duurt maar een paar minuutjes. We gebruiken het alleen om je tafel te matchen, en het blijft tussen ons.",
     "j_name": "Voornaam",
     "j_email": "E-mail",
     "j_age": "Hoe oud ben je?",
@@ -820,7 +820,7 @@
     "pr_note": "Alle prijzen zijn inclusief btw. Geen extra kosten bij het afrekenen.",
     "k_kicker": "Vriendinnen maken in Amsterdam",
     "k_title": "Op zoek naar nieuwe vriendinnen in Amsterdam? Schuif aan.",
-    "k_text": "Als volwassene nieuwe vrienden maken is lastig, zeker in een drukke stad. Ben je net verhuisd, zijn je vriendinnen weggetrokken of wil je gewoon meer meiden om mee te koffiedrinken? Aan een kleine tafel begin je het makkelijkst.",
+    "k_text": "Nieuwe vriendinnen maken als volwassene is best lastig, zeker in een drukke stad. Ben je net verhuisd, zijn je vriendinnen weggetrokken of wil je gewoon meer meiden om mee te koffiedrinken? Aan een kleine tafel begin je het makkelijkst.",
     "k_items": [
       [
         "Nieuw in Amsterdam",
@@ -980,7 +980,7 @@
     "pr_free": "van ons",
     "hero_cta1_b": "Reserveer mijn stoel →",
     "rv_kicker": "Aan tafel gezegd",
-    "rv_title": "Wat meiden zeggen",
+    "rv_title": "Wat de meiden zeggen",
     "j_age_ph": "bijv. 25",
     "j_field_other": "Wat doe je dan?",
     "j_hobbies": "Wat zijn je hobby's en waar word je blij van?",
@@ -1019,7 +1019,7 @@
       "Grote meetups zijn druk en oppervlakkig",
       "Andere clubs vragen een maandabonnement"
     ],
-    "ps_sol_h": "Bij Table of Six",
+    "ps_sol_h": "Bij ons aan tafel",
     "ps_sol": [
       "Gewoon koffie drinken met een klein groepje",
       "Gematcht op persoonlijkheid, dus het klikt sneller",

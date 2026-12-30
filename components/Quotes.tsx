@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { INSTAGRAM } from "@/lib/site";
+import { loadQuotes, type PublicQuote } from "@/lib/quotes";
 
-type Q = { id?: string; quote: string; first_name: string; rating: number | null; event_id?: string | null; photo?: string | null };
+type Q = PublicQuote;
 
 /** Real reviews only: guests who allowed quoting, approved by Boanna in the dashboard. Hidden until there is at least one. */
 export default function Quotes({ kicker, title, ant }: { kicker: string; title: string; ant?: { kicker: string; title: string; by: string; quotes: string[] } }) {
   const [list, setList] = useState<Q[]>([]);
-  useEffect(() => { fetch("/api/quotes", { cache: "no-store" }).then((r) => r.json()).then((d) => Array.isArray(d) && setList(d)).catch(() => {}); }, []);
+  useEffect(() => { loadQuotes().then((d) => d.length && setList(d)); }, []);
   const nl = ant?.by?.toLowerCase().includes("tafelgenote") ?? false;
   // Coming from "Zet op de website" (#review-<id>): jump to that review and let it light up.
   useEffect(() => {

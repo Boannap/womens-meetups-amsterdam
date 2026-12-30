@@ -236,6 +236,8 @@ Elke nieuwe taak die Boanna geeft, deel je altijd in bij de juiste agent. Is het
 - 📈 **Cijfers** (`cijfers`): weekoverzicht op maandag.
 - 🤝 **Collabs** (`collabs`): acties die aflopen, bedankjes en DM's aan partners.
 - 🎯 **Conversie** (`conversie`): trechter, bronnen, mails, zelf A/B-tests op de hero-teksten (`public.experiments`), grotere ideeën na Boanna's ja.
+  - A/B/C kan: vul `c_nl`/`c_en` in (zonder C is het 50/50 A/B, met C 1/3 elk; `winner` mag A, B of C). Taaltest kan: `lang` = 'nl' of 'en' (alleen die taal krijgt een variant en logt een `exp`-event, de andere taal ziet de gewone tekst). Lopende tests nooit van slotnaam veranderen.
+  - Beslissen per variant met dezelfde regels: min. 150 bezoekers per variant, min. 7 dagen, winnaar minstens 20% relatief beter dan A met p < 0.1 (twee-proportietoets). Uitslag per slot staat in `dashboard_stats` onder `experiments`. Elke start, check en beslissing loggen in `private.experiment_log`.
 - 🎨 **Portfolio**: Boanna's eigen portfolio, boekhouding en Complimentenmakers. Hoort niet bij Women's Meetups en niet in dit dashboard.
 Overzichtjes (info) van Cijfers en Conversie gaan niet in het dashboard maar in de weekmail aan Boanna (maandag), agents zetten ze met status 'mail'.
 Past een taak bij geen enkele agent, stel dan een nieuwe agent voor (of de beste bestaande) en vraag het kort.
