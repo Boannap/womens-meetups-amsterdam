@@ -98,6 +98,25 @@ Bij elke nieuwe website of elk nieuw domein, zonder dat Boanna erom hoeft te vra
 - Wijken nu: januari Amsterdam-Oost, februari Amsterdam-West, maart een special event (nog geheim, warm maken).
 
 ## DM's aan partners/cafés
+- **Kort houden (afgesproken 30 dec 2026):** een Instagram-DM heeft een maximum aantal tekens, dus nooit een lange DM. Alle details (deal, opsomming "Zo zou het eruit zien", host/7e stoel, ruimte tussen tafels) gaan in de mail; de DM kondigt die mail alleen aan. Goedgekeurd voorbeeld (Petit Lou, 30 dec 2026):
+  ```
+  Hee! Zoals beloofd kom ik bij jullie terug, en maandag ben ik even langs geweest 😉 De managers waren er toen niet, maar ik heb wel een vriendelijke dame gesproken, en ik vind de sfeer bij jullie heel fijn ✨
+
+  We kregen ontzettend veel aanmeldingen, dus we hebben eerst een planning gemaakt voor alle tafels. Vandaar dat mijn reactie even op zich liet wachten.
+
+  Ik laat de meiden graag kennismaken met Petit Lou, dus ik wil reserveren voor zondag 10 januari: twee tafels, met zes vrouwen per tafel.
+  💌 Tafel 1: 10:45 tot ongeveer 12:45
+  💌 Tafel 2: 12:15 tot ongeveer 14:15
+
+  Ik zal de info nog even op een rijtje zetten in een mail naar:
+  info@petitlouamsterdam.nl
+  Hoor graag van jullie!
+
+  Groetjes,
+  Boanna | Founder & Host
+  Women's Meetups in Amsterdam
+  ```
+- Toon: vriendelijk en niet bot (de koffie-deal nooit als eis brengen, liever "vragen we graag bij de samenwerkingen"); geen vraag waar ze snel "nee" op kunnen zeggen ("lukt dit?"), maar gewoon aankondigen wat je doet. Niet dubbelop (bv. "superleuke, vriendelijke").
 Eindig een DM altijd met:
 
 Groetjes,
