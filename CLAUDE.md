@@ -173,7 +173,7 @@ Eén community "Women's Meetups in Amsterdam", niet ingedeeld per persoonlijkhei
   ```
 - **Spelling (altijd):** tikfouten van Boanna in teksten die ze aanlevert altijd stil verbeteren.
 - **Appjes netjes opbouwen (altijd):** lege regel tussen elk blokje (aanhef, nieuws, tafels, vraag, link, afsluiting); de groet ("Fijne feestdagen!") en "Boanna 💛" elk apart onderaan, nooit alles achter elkaar.
-- **Stand van de tafels:** nooit aantal vrije plekken of aanmeldingen noemen, alleen hoeveel tafels er al zijn (betaald / 6, naar boven, max 4; 1 = "de eerste tafel is er al").
+- **Stand van de tafels (aangescherpt 30 dec 2026): NOOIT aan meiden of buitenstaanders laten weten hoeveel tafels er op een datum zijn of hoeveel aanmeldingen er al zijn.** Dat is alleen voor Boanna en de indeling achter de schermen. Geldt overal: appjes, posts, nieuwsbrief, site, DM's, eventpagina's. Wel mag: "laatste plekken" / "de laatste plekjes gaan snel" / "bijna vol" / "nu te boeken", maar zonder aantallen. (Alleen in collab-mails aan cafés mogen de zakelijke cijfers zoals "zo'n 30 boekingen" en "4 tafels".)
 - **Meiden betrekken (altijd):** elk Announcements-bericht bevat één meedenk-moment (met de oproep om het in Coffee & Chats te delen): vragen voor de vragenkaartjes insturen, vraag van de week beantwoorden, mooiste herinneringen delen (van een meetup of uit Amsterdam), café-tips, foto/quote van hun tafel. Afwisselen. Plus bij elk bericht een poll-idee voor Boanna (Boanna vindt polls top).
 Daarnaast per tafel een groepje van zes, een paar dagen voor de meetup.
 - **Facebook-community levend houden:** bij elk Announcements-bericht ook een Facebook-versie (iets uitgebreider, eindigt met een open vraag, foto-suggestie, geen hashtags).
