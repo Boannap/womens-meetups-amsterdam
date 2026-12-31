@@ -280,6 +280,13 @@ Elke groepsomschrijving: NL-tekst + "Meer info en aanmelden: https://womensmeetu
 - **WhatsApp Business-lijsten (alleen zichtbaar voor Boanna):** "Tafel <datum>" per meetup (betaalde aanmeldingen), "Nieuw", "Wil later", "Verdacht" en "Dec launch" (de meiden van de eerste meetup op 20 dec 2026: Paula, Enya, Caro en Widad; Widad zit niet in de community). Amber Mulder was fotograaf bij de launch (geen deelnemer, niet in een tafellijst). Een chat kan pas in een lijst als er een chat met het zakelijke nummer is. De Community-agent werkt de lijsten ma + do bij.
 - Invite-link community: https://chat.whatsapp.com/I1XQBnyLXjt6QEUGwdTQez (staat als WHATSAPP in lib/site.ts). Delen via https://womensmeetupsinamsterdam.com/community (.nl/community voor NL).
 
+## Reageren in groepen van anderen (stijl goedgekeurd 31 dec 2026)
+Vraagt iemand in een groep van een ander (bv. RA*W Talent) waar ze events/mensen kan vinden: antwoord op HAAR vraag, niet als reclame. Opbouw (Engels als zij Engels schrijft):
+1. "Hi <naam>! Love to hear that ✨" + "I recently started organising Women's Meetups in Amsterdam, lovely to join!" en wat het is, toegespitst op wat zij zoekt (bij netwerken: "matched by personality, based on interest and network opportunities! Always in beautiful cafes in the city, with a host that opens every table:" + link .com).
+2. "There are some last seats at the coming tables on <datum> & <datum>! You can always text me for more info 🤗 (both NL/ENG tables)". Geen aantallen.
+3. Apart bericht met de passende community-groep (bv. Work & Network invite-link): "We also have a WhatsApp community with a Work & Network group, where girls share events, vacancies and career tips btw! <link> Maybe nice for some other women in this group!"
+4. "Happy new year everyone! 🥂" (of passende groet) + "Boanna".
+
 ## Embed voor andere sites
 - Ticket-widget: <div class="wma-tickets" data-lang="nl" data-src="naam"></div> + <script src="https://womensmeetupsinamsterdam.nl/embed.js" async></script>. Pagina /embed en /nl/embed, ?src= komt als utm_campaign (utm_source=embed) binnen, ?date= kiest de datum in het formulier.
 
