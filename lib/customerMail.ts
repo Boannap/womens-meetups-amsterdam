@@ -23,6 +23,24 @@ type Ev = { id: string; ownGuests?: boolean; date: string; end?: string; cafe?: 
 const evById = (id: string) => (events as Ev[]).find((e) => e.id === id);
 const token = () => process.env.PAYMENT_WEBHOOK_TOKEN ?? "";
 
+/** Plain-text version next to the HTML: mail without a text part scores worse with Hotmail/Outlook spam filters. */
+function htmlToText(html: string) {
+  return html
+    .replace(/<(style|head|script)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_m, href: string, t: string) => { const label = t.replace(/<[^>]+>/g, "").trim(); return href.startsWith("http") && label && !label.includes(href) ? `${label} (${href})` : label || href; })
+    .replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&middot;/g, "·")
+    .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function resendPost(init: RequestInit) {
+  try {
+    const b = JSON.parse(String(init.body));
+    if (b.html && !b.text) init = { ...init, body: JSON.stringify({ ...b, text: htmlToText(b.html) }) };
+  } catch { /* send as is */ }
+  return fetch("https://api.resend.com/emails", init);
+}
+
 /** Every participant mail from hello@ is logged, so Boanna sees it in her dashboard. */
 async function logMail(email: string, name: string, kind: string, subject: string, ref = "", resendId = "") {
   // log_mail2 also keeps Resend's id, so the dashboard can show whether the mail arrived (delivered / bounced).
@@ -32,7 +50,7 @@ async function logMail(email: string, name: string, kind: string, subject: strin
 async function resend(to: string, subject: string, html: string, log?: { name: string; kind: string; ref?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key || !to) return false;
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await resendPost({
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [to], reply_to: INBOX, headers: UNSUB, subject, html }),
@@ -103,7 +121,7 @@ export async function runMailSchedule() {
     if (until === -1) out[`review_${ev.id}`] = await sendDue("review", ev.id);
   }
   if (missingCafe.length && process.env.RESEND_API_KEY) {
-    await fetch("https://api.resend.com/emails", {
+    await resendPost({
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: `Women's Meetups site <${INBOX}>`, to: [INBOX], subject: "Café nog invullen!",
@@ -122,7 +140,7 @@ export async function sendPromoGifts() {
     const lang: Lang = g.lang === "nl" ? "nl" : "en";
     const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
     const subject = lang === "nl" ? "Een klein cadeautje voor jou 💕" : "A little gift for you 💕";
-    const r = key ? await fetch("https://api.resend.com/emails", {
+    const r = key ? await resendPost({
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailWaitlistGift(lang, { name: g.name, code: g.code, base }) }),
@@ -147,7 +165,7 @@ export async function sendNewsInvites() {
     const lang: Lang = g.lang === "nl" ? "nl" : "en";
     const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
     const subject = lang === "nl" ? "Wil je de Sunday Sips ook? ☕" : "Would you like the Sunday Sips too? ☕";
-    const r = key ? await fetch("https://api.resend.com/emails", {
+    const r = key ? await resendPost({
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject, html: mailNewsInvite(lang, { name: g.name, url: `${base}/api/news-optin?s=${g.id}` }) }),
@@ -215,7 +233,7 @@ ${sec("Nieuw deze week", "Alle nieuwe aanmeldingen van de afgelopen 7 dagen.", d
   const html2 = html.replace("<p style=\"margin-top:24px", leadHtml + "<p style=\"margin-top:24px");
   const key = process.env.RESEND_API_KEY;
   if (!key) return 0;
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await resendPost({
     method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekoverzicht: wie je niet wilt verliezen ☕", html: html2 }),
   }).catch(() => null);
@@ -231,7 +249,7 @@ export async function sendPayNudges() {
   let sent = 0;
   for (const s of list) {
     const lang: Lang = s.site_lang === "nl" ? "nl" : "en";
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await resendPost({
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [s.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Neem plaats aan tafel! ☕" : "Take your seat at the table! ☕",
         html: mailPayNudge(lang, { name: s.name, event_id: s.event_id, link: payUrl(s.id, lang), hot: hot[s.event_id] ?? 0 }) }),
@@ -251,7 +269,7 @@ export async function sendLeadNudges() {
   for (const l of list) {
     const lang: Lang = l.lang === "nl" ? "nl" : "en";
     const link = `${lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com"}/go/book?m=quiznudge`;
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await resendPost({
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [l.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Je bent begonnen aan je match, geweldig! ☕" : "You started your match, amazing! ☕", html: mailQuizNudge(lang, { name: l.name, link, hot: l.event_id ? hot[l.event_id] ?? 0 : 0 }) }),
     }).catch(() => null);
@@ -271,7 +289,7 @@ export async function sendCodeReminders() {
     const lang: Lang = g.lang === "nl" ? "nl" : "en";
     const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
     const until = new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Amsterdam" }).format(new Date(new Date(g.until).getTime() - 1000));
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await resendPost({
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: UNSUB, subject: lang === "nl" ? "Nog één laatste stap voor je plek 💕" : "Just one last step for your seat 💕", html: mailCodeReminder(lang, { name: g.name, code: g.code, base, until, next }) }),
     }).catch(() => null);
@@ -305,7 +323,7 @@ export async function sendNewsletterWelcome(id: string) {
   const subject = lang === "nl" ? "Welkom bij Women's Meetups in Amsterdam 💕" : "Welcome to Women's Meetups in Amsterdam 💕";
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await resendPost({
     method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [w.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletterWelcome(lang, { name: w.name, base, unsub }) }),
   }).catch(() => null);
@@ -325,7 +343,7 @@ export async function sendNewsletters() {
   ]);
   if (proof) {
     const when = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }).format(new Date(proof.send_at));
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await resendPost({
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [INBOX], subject: `[Proef] ${proof.subject_nl}`, html: `<div style="font-family:Arial,sans-serif;background:#FFF4D6;padding:12px 16px;border-radius:12px;margin:12px;color:#5A0F14"><b>Proef voor jou, Boanna.</b> Deze Sunday Sips gaat automatisch op <b>${when}</b> naar de hele lijst. Vind je hem mooi? Dan hoef je niks te doen. Iets aanpassen? Zeg het tegen Claude.</div>` + mailNewsletter("nl", { name: "Boanna", base: "https://womensmeetupsinamsterdam.nl", unsub: "#", issue: proof.issue_nl, next }) }),
     }).catch(() => null);
@@ -340,7 +358,7 @@ export async function sendNewsletters() {
     const base = lang === "nl" ? "https://womensmeetupsinamsterdam.nl" : "https://womensmeetupsinamsterdam.com";
     const unsub = `${base}/api/unsubscribe?t=${g.token}`;
     const subject = lang === "nl" ? d.subject_nl : d.subject_en;
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await resendPost({
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [g.email], reply_to: INBOX, headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${INBOX}?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }, subject, html: mailNewsletter(lang, { name: g.name, base, unsub, issue: lang === "nl" ? d.issue_nl : d.issue_en, issueId: d.id, next }) }),
     }).catch(() => null);
@@ -404,7 +422,7 @@ export async function sendAgentReport() {
   if (!key) return 0;
   const items = (await rpc<AgentReportItem[]>("agent_report_claim", { p_token: token() }).catch(() => null)) ?? [];
   if (!items.length) return 0;
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await resendPost({
     method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [INBOX], subject: "Weekrapport van je agents 📈", html: agentReportHtml(items) }),
   }).catch(() => null);
