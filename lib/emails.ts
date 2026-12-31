@@ -504,12 +504,12 @@ export function mailCodeReminder(lang: Lang, d: { name: string; code: string; ba
   const button = next ? tableBtn(book, lang, next.date) : `<p style="margin:6px 0 14px">${btn(book, nl ? "Kies je zondag" : "Choose your Sunday")}</p>`;
   const body = (nl ? [
     h1(`${first}, je plekje staat klaar 💕`),
-    p(`Je <b>10% korting</b> zit al in de knop, dus het is echt één klikje.`),
+    p(`Je <b>10% korting</b> zit al in de knop, dus het is maar één klikje.`),
     button,
     p(`<span style="font-size:14px;color:${C.soft}">Code <b>${d.code}</b> geldt t/m ${d.until}. Liever een andere zondag? Die kies je gewoon in het formulier.</span>`),
   ] : [
     h1(`${first}, your seat is waiting 💕`),
-    p(`Your <b>10% off</b> is already in the button, so it really is one little click.`),
+    p(`Your <b>10% off</b> is already in the button, so it's just one little click.`),
     button,
     p(`<span style="font-size:14px;color:${C.soft}">Code <b>${d.code}</b> is valid until ${d.until}. Rather another Sunday? Just pick it in the form.</span>`),
   ]).join("\n");
