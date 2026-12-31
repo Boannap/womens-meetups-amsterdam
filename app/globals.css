@@ -676,7 +676,11 @@ html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;m
 .emb2{max-width:1100px;margin:0 auto}
 .emb2 .events{margin:0}
 .emb-hero{display:flex;gap:18px;align-items:center;background:#5A0F14;color:#FCF8F1;border-radius:22px;padding:14px;margin:0 0 14px;text-decoration:none;overflow:hidden}
-.emb-hero img{width:42%;max-width:360px;aspect-ratio:3/2;object-fit:cover;object-position:center 35%;border-radius:16px;flex:none;display:block}
+.emb-slides{position:relative;width:42%;max-width:360px;aspect-ratio:3/2;border-radius:16px;overflow:hidden;flex:none;display:block;background:#3d0a0e}
+.emb-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:0;animation:embfade 20s infinite}
+.emb-slides img:first-child{opacity:1}
+@keyframes embfade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.emb-slides img{animation:none}.emb-slides img:not(:first-child){display:none}}
 .emb-hero-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
 .emb-kick{font-family:var(--font-gluten),cursive;font-size:.85rem;color:#F3A9B8}
 .emb-kick i{font-family:var(--font-caveat),cursive;font-style:normal;font-size:1.05rem}
@@ -684,7 +688,7 @@ html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;m
 .emb-lead{font-size:.9rem;line-height:1.4;color:#F6E7E1}
 .emb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .emb-chips span{background:#F3A9B8;color:#5A0F14;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
-@media (max-width:560px){.emb-hero{flex-direction:column;align-items:stretch;padding:10px}.emb-hero img{width:100%;max-width:none}.emb-hero-txt{padding:2px 6px 6px}}
+@media (max-width:560px){.emb-hero{flex-direction:column;align-items:stretch;padding:10px}.emb-slides{width:100%;max-width:none}.emb-hero-txt{padding:2px 6px 6px}}
 .emb-logo{display:block;text-align:center;margin-top:14px;text-decoration:none;line-height:1}
 .emb-logo .g{font-family:var(--font-gluten),cursive;color:#6E1018;font-size:1.05rem}
 .emb-logo .c{font-family:var(--font-caveat),cursive;color:#E8503C;font-size:1.2rem}

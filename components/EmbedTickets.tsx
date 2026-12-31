@@ -24,7 +24,11 @@ export default function EmbedTickets({ lang, src }: { lang: Lang; src: string })
   return (
     <div className="emb2" ref={box}>
       <a className="emb-hero" href={link()} target="_top" rel="noopener">
-        <img src="/meetups/links-hero.jpg" alt={lang === "nl" ? "Meiden proosten met koffie aan tafel" : "Girls toasting with coffee at the table"} width={360} height={240} loading="lazy" />
+        <span className="emb-slides" aria-label={lang === "nl" ? "Foto's van onze eerste tafel" : "Photos from our first table"}>
+          {["links-hero", "sfeer-1", "sfeer-2", "sfeer-4", "sfeer-5"].map((f, i) => (
+            <img key={f} src={`/meetups/${f}.jpg`} alt="" width={360} height={240} loading={i ? "lazy" : "eager"} style={{ animationDelay: `${i * 4}s` }} />
+          ))}
+        </span>
         <span className="emb-hero-txt">
           <span className="emb-kick">women&apos;s meetups <i>in Amsterdam</i></span>
           <strong>{lang === "nl" ? "Zes meiden. Eén tafel." : "Six girls. One table."}</strong>
