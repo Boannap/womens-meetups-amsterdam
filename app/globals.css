@@ -675,6 +675,16 @@ footer .ft-k{display:block;opacity:.8}
 html:has(.emb-page),html:has(.emb-page) body{background:transparent !important;min-height:0}
 .emb2{max-width:1100px;margin:0 auto}
 .emb2 .events{margin:0}
+.emb-hero{display:flex;gap:18px;align-items:center;background:#5A0F14;color:#FCF8F1;border-radius:22px;padding:14px;margin:0 0 14px;text-decoration:none;overflow:hidden}
+.emb-hero img{width:42%;max-width:360px;aspect-ratio:3/2;object-fit:cover;object-position:center 35%;border-radius:16px;flex:none;display:block}
+.emb-hero-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.emb-kick{font-family:var(--font-gluten),cursive;font-size:.85rem;color:#F3A9B8}
+.emb-kick i{font-family:var(--font-caveat),cursive;font-style:normal;font-size:1.05rem}
+.emb-hero strong{font-family:var(--font-gluten),cursive;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.1;color:#FCF8F1}
+.emb-lead{font-size:.9rem;line-height:1.4;color:#F6E7E1}
+.emb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.emb-chips span{background:#F3A9B8;color:#5A0F14;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+@media (max-width:560px){.emb-hero{flex-direction:column;align-items:stretch;padding:10px}.emb-hero img{width:100%;max-width:none}.emb-hero-txt{padding:2px 6px 6px}}
 .emb-logo{display:block;text-align:center;margin-top:14px;text-decoration:none;line-height:1}
 .emb-logo .g{font-family:var(--font-gluten),cursive;color:#6E1018;font-size:1.05rem}
 .emb-logo .c{font-family:var(--font-caveat),cursive;color:#E8503C;font-size:1.2rem}

@@ -23,6 +23,15 @@ export default function EmbedTickets({ lang, src }: { lang: Lang; src: string })
 
   return (
     <div className="emb2" ref={box}>
+      <a className="emb-hero" href={link()} target="_top" rel="noopener">
+        <img src="/meetups/links-hero.jpg" alt={lang === "nl" ? "Meiden proosten met koffie aan tafel" : "Girls toasting with coffee at the table"} width={360} height={240} loading="lazy" />
+        <span className="emb-hero-txt">
+          <span className="emb-kick">women&apos;s meetups <i>in Amsterdam</i></span>
+          <strong>{lang === "nl" ? "Zes meiden. Eén tafel." : "Six girls. One table."}</strong>
+          <span className="emb-lead">{lang === "nl" ? "We matchen je via een korte quiz met vijf andere vrouwen, samen aan één tafel in een knus café. Met host en vragenkaartjes." : "A short quiz matches you with five other women, together at one table in a cosy café. With a host and conversation cards."}</span>
+          <span className="emb-chips"><span>☕ {lang === "nl" ? "eerste koffie van ons" : "first coffee on us"}</span><span>{lang === "nl" ? "NL & EN tafels" : "Dutch & English tables"}</span></span>
+        </span>
+      </a>
       <Events lang={lang} t={dict(lang)} events={EVENTS} linkTo={link} />
       <a className="emb-logo" href={link()} target="_top" rel="noopener" aria-label="Women's Meetups in Amsterdam">
         <span className="g">women&apos;s meetups</span> <span className="c">in Amsterdam</span>
