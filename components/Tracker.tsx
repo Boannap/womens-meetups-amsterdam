@@ -60,7 +60,7 @@ export default function Tracker() {
     if (ref === location.hostname.replace(/^www\./, "") || /womensmeetupsinamsterdam\.(nl|com)$|stripe\.com$/.test(ref)) ref = ""; // own domains and coming back from paying are not a source
     const q = new URLSearchParams(location.search);
     // Apps like Instagram and WhatsApp often send no referrer: then the utm_source of the link tells where she came from.
-    if (!ref && q.get("utm_source")) ref = q.get("utm_source")!.toLowerCase();
+    if (!ref && q.get("utm_source")) ref = q.get("utm_source")!.toLowerCase().replace(/^wa$/, "whatsapp"); // "wa" = short links (WhatsApp catalogue)
     // Still nothing: the in-app browsers of Instagram and Facebook show themselves in the user agent.
     // What is left on a phone, landing on the home or links page, is mostly the printed flyer QR (home + /links) or a link shared in WhatsApp.
     if (!ref) {
