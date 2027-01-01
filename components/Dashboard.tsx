@@ -321,7 +321,7 @@ export default function Dashboard() {
               return (
                 <div className="db-ev" key={e.id}>
                   <div className="db-ev-h"><b>{new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "long" }).format(new Date(e.date))}</b>
-                    <span>{tb.paid - (tb.guests ?? 0)} betaald{tb.guests ? ` · ${tb.guests} genodigd` : ""}{tb.pending ? ` · ${tb.pending} bezig met betalen` : ""}{tb.waitlist ? ` · ${tb.waitlist} wachtlijst` : ""}{e.soldOut ? " · uitverkocht (lancering)" : ""}</span></div>
+                    <span>{tb.paid - (tb.guests ?? 0)} betaald{tb.guests ? ` · ${tb.guests} genodigd` : ""}{tb.pending ? ` · ${tb.pending} bezig met betalen` : ""}{tb.waitlist ? ` · ${tb.waitlist} wachtlijst` : ""}{e.soldOut ? " · uitverkocht" : ""}</span></div>
                   <div className="db-tables">
                     {Array.from({ length: open }, (_, ti) => {
                       const invited = e.tables[ti]?.taken ?? 0; // seats filled by hand (e.g. invited girls at the launch)

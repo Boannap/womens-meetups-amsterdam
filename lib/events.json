@@ -45,14 +45,11 @@
         "taken": 0
       }
     ],
-    "urgency": {
-      "nl": "Laatste plekken!",
-      "en": "Last seats!"
-    },
     "window": [
       "10:00",
       "12:15"
-    ]
+    ],
+    "soldOut": true
   },
   {
     "id": "2027-02-07",
